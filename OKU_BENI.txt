@@ -1,0 +1,52 @@
+============================================================
+GammaSystems Web Sitesi — Hızlı Kullanım Rehberi
+============================================================
+
+1. TEK TIKLA AÇMA (Sunucu veya Kurulum Gerektirmez)
+------------------------------------------------------------
+ZIP dosyasını bir klasöre çıkardıktan sonra:
+- Windows:  SITE_AC.bat (veya doğrudan index.html) dosyasına çift tıklayın.
+- macOS:    SITE_AC.command (veya doğrudan index.html) dosyasına çift tıklayın.
+- Linux:    SITE_AC.sh (veya doğrudan index.html) dosyasını açın.
+
+Site kurulum veya internet sunucusu gerektirmeden doğrudan
+tarayıcınızda açılır.
+
+
+2. KLASÖR DÜZENİ
+------------------------------------------------------------
+GammaSystems-Web/
+├── SITE_AC.bat               -> Windows tek tıkla açıcı
+├── SITE_AC.command           -> macOS tek tıkla açıcı
+├── SITE_AC.sh                -> Linux tek tıkla açıcı
+├── index.html                -> Anasayfa (GammaSystems)
+├── about.html                -> Hakkımızda (gerçek bilgiler için boş/hazır)
+├── help.html                 -> Yardım & Demo İletişim
+├── privacy-policy.html       -> Block Master Gizlilik Politikası (TR/EN)
+├── games/
+│   └── block-master.html     -> Block Master özel temalı oyun sayfası
+├── css/
+│   ├── tokens.css            -> Ana site temaları (Aydınlık / Gece / Sıcak Taş)
+│   ├── base.css              -> Ortak tipografi, Apple menü & hover dropdown
+│   ├── sections.css          -> Sayfa bölümleri ve kartlar
+│   └── game-block-master.css -> Block Master özel safir/mercan tema dosyası
+├── js/
+│   ├── site-config.js        -> MERKEZİ AYAR DOSYASI (oyunlar, indirme linkleri, mailler)
+│   ├── nav.js                -> Üst menü, hover dropdown ve tema seçici
+│   ├── motion.js             -> Yumuşak animasyonlar, SSS, kopyala ve indirme modalı
+│   └── block-master.js       -> Block Master canlı 8 tema / 8 blok önizleyici
+└── assets/
+    └── images/               -> Block Master gerçek ikonu ve 3D görseller
+
+
+3. GERÇEK BİLGİLERİ EKLEME (Tam Sürüme Geçerken)
+------------------------------------------------------------
+- Mağaza / APK indirme linkleri ve gerçek e-postalar için:
+    js/site-config.js dosyasını düzenleyin.
+- Hakkımızda metinleri için:
+    about.html dosyasındaki #bilgiler bölümünü güncelleyin.
+- Yeni oyun eklemek için:
+    1) js/site-config.js içindeki "games" dizisine yeni oyunu ekleyin.
+    2) games/ altına yeni oyun HTML dosyasını ve css/ altına oyuna özel
+       tema renk dosyasını ekleyin.
+============================================================

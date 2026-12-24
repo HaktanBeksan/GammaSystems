@@ -1,0 +1,133 @@
+/* ==========================================================================
+   GammaSystems Design System Tokens
+   Apple-inspired minimalist palette with switchable main-site themes
+   and dedicated per-game theme palettes (starting with Block Master).
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Apple-style fluid motion curves */
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+  /* Layout metrics */
+  --nav-height: 52px;
+  --container-max: 1120px;
+  --container-narrow: 820px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Default Main Theme: Aydınlık (Apple Crisp White) */
+  --bg-page: #FBFBFD;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-hero-grad: linear-gradient(180deg, #FFFFFF 0%, #F5F5F7 100%);
+
+  --nav-bg: rgba(251, 251, 253, 0.80);
+  --nav-bg-open: rgba(255, 255, 255, 0.97);
+  --dropdown-bg: rgba(255, 255, 255, 0.98);
+  --backdrop-dim: rgba(15, 18, 24, 0.24);
+
+  --text-primary: #1D1D1F;
+  --text-secondary: #515154;
+  --text-tertiary: #86868B;
+
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --accent: #0071E3;
+  --accent-hover: #0077ED;
+  --accent-soft: rgba(0, 113, 227, 0.09);
+
+  --btn-primary-bg: #1D1D1F;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #333336;
+
+  --btn-secondary-bg: rgba(0, 0, 0, 0.05);
+  --btn-secondary-text: #1D1D1F;
+  --btn-secondary-hover: rgba(0, 0, 0, 0.09);
+
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.045);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.06);
+  --shadow-dropdown: 0 24px 54px rgba(0, 0, 0, 0.09);
+}
+
+/* Main Site Theme Variant: Gece (Apple Deep Charcoal — zero purple) */
+:root[data-site-theme='dark']:not([data-page-theme]) {
+  --bg-page: #0B0C0E;
+  --bg-surface: #131518;
+  --bg-subtle: #1A1D22;
+  --bg-elevated: #20242B;
+  --bg-hero-grad: linear-gradient(180deg, #0E1014 0%, #0B0C0E 100%);
+
+  --nav-bg: rgba(11, 12, 14, 0.80);
+  --nav-bg-open: rgba(18, 20, 24, 0.97);
+  --dropdown-bg: rgba(18, 20, 24, 0.98);
+  --backdrop-dim: rgba(0, 0, 0, 0.52);
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1A6;
+  --text-tertiary: #6E6E73;
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+
+  --accent: #2997FF;
+  --accent-hover: #4CA8FF;
+  --accent-soft: rgba(41, 151, 255, 0.14);
+
+  --btn-primary-bg: #F5F5F7;
+  --btn-primary-text: #0B0C0E;
+  --btn-primary-hover: #FFFFFF;
+
+  --btn-secondary-bg: rgba(255, 255, 255, 0.08);
+  --btn-secondary-text: #F5F5F7;
+  --btn-secondary-hover: rgba(255, 255, 255, 0.14);
+
+  --shadow-soft: 0 6px 26px rgba(0, 0, 0, 0.34);
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.44);
+  --shadow-dropdown: 0 28px 60px rgba(0, 0, 0, 0.56);
+}
+
+/* Main Site Theme Variant: Sıcak Taş (Apple Soft Alabaster) */
+:root[data-site-theme='warm']:not([data-page-theme]) {
+  --bg-page: #F6F4EF;
+  --bg-surface: #FDFCF9;
+  --bg-subtle: #ECE9E1;
+  --bg-elevated: #FFFFFF;
+  --bg-hero-grad: linear-gradient(180deg, #FDFCF9 0%, #EFECE4 100%);
+
+  --nav-bg: rgba(246, 244, 239, 0.82);
+  --nav-bg-open: rgba(253, 252, 249, 0.97);
+  --dropdown-bg: rgba(253, 252, 249, 0.98);
+  --backdrop-dim: rgba(28, 25, 21, 0.24);
+
+  --text-primary: #1F1D1A;
+  --text-secondary: #5B5750;
+  --text-tertiary: #8A847A;
+
+  --border-hairline: rgba(31, 29, 26, 0.09);
+  --border-strong: rgba(31, 29, 26, 0.16);
+
+  --accent: #0A66C2;
+  --accent-hover: #0055AB;
+  --accent-soft: rgba(10, 102, 194, 0.10);
+
+  --btn-primary-bg: #1F1D1A;
+  --btn-primary-text: #FDFCF9;
+  --btn-primary-hover: #36332E;
+
+  --btn-secondary-bg: rgba(31, 29, 26, 0.06);
+  --btn-secondary-text: #1F1D1A;
+  --btn-secondary-hover: rgba(31, 29, 26, 0.11);
+
+  --shadow-soft: 0 4px 24px rgba(31, 29, 26, 0.05);
+  --shadow-card: 0 14px 36px rgba(31, 29, 26, 0.07);
+  --shadow-dropdown: 0 24px 54px rgba(31, 29, 26, 0.11);
+}
