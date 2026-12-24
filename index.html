@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GammaSystems — Oyun Stüdyosu</title>
-  <meta name="description" content="GammaSystems oyun stüdyosu resmi web sitesi. Sade tasarım, akıcı oynanış ve doğrudan indirilebilir oyunlar." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='%231D1D1F'/%3E%3Cpath d='M8.2 8.2H15.8M8.2 8.2V15.8' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='14.6' cy='14.6' r='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <title>GammaGames (GG) — Oyun Stüdyosu</title>
+  <meta name="description" content="GammaGames (GG) oyun stüdyosu resmi web sitesi. Sade tasarım, akıcı oynanış ve doğrudan indirilebilir oyunlar." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='14' fill='%23FFFFFF' letter-spacing='-1'%3EGG%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet" />
@@ -21,7 +21,7 @@
     <section class="studio-hero" id="hero">
       <div class="container">
         <div class="studio-hero-inner hero-enter">
-          <div class="eyebrow" data-i18n="heroEyebrow">GammaSystems</div>
+          <div class="eyebrow" data-i18n="heroEyebrow">GammaGames • GG</div>
           <h1 class="display-title" data-i18n="heroTitle">Sade tasarım.<br />Akıcı oyun deneyimi.</h1>
           <p class="lead-copy" data-i18n="heroLead">
             Net mekanikler, hızlı tepki ve dikkat dağıtmayan arayüzlerle tasarlanmış oyunlar.
@@ -32,13 +32,12 @@
         </div>
       </div>
 
-      <!-- Seamless, borderless 3D silver & translucent glass block sculpture -->
       <div class="hero-3d-stage hero-enter-delay" aria-hidden="true">
         <canvas id="studio-3d-canvas" data-scene="studio"></canvas>
       </div>
     </section>
 
-    <!-- GAMES SECTION: COMPACT HOVER-REVEAL BLOCK MASTER + FUTURE PLANS -->
+    <!-- GAMES SECTION: COMPACT HOVER-REVEAL BLOCK MASTER + NEXT STEPS -->
     <section class="section-pad" id="oyunlarimiz">
       <div class="container">
         <div class="section-head reveal">
@@ -50,7 +49,6 @@
         </div>
 
         <div class="games-layout">
-          <!-- Compact Block Master Card: theme-colored Rubik title, extra info on hover only -->
           <article class="compact-game-card reveal" tabindex="0" aria-labelledby="bm-card-title" id="home-bm-card">
             <div class="compact-game-top">
               <img
@@ -67,7 +65,7 @@
                 </h3>
                 <div class="compact-game-sub">
                   <span data-i18n="bmGenre">Bulmaca • Arcade • 1v1</span>
-                  <span>v1.0.0</span>
+                  <span class="beta-chip" data-i18n="bmStage">Beta</span>
                 </div>
               </div>
             </div>
@@ -87,9 +85,10 @@
                 </div>
                 <div class="compact-actions">
                   <a href="./games/block-master.html" class="btn btn-bm-coral btn-sm" id="home-open-bm" data-i18n="btnViewGame">Oyunu İncele</a>
+                  <a href="./games/block-master.html#canli-demo" class="btn btn-bm-ghost btn-sm" data-i18n="btnLiveDemo">Canlı Demo</a>
                   <a
                     href="https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk"
-                    download="BlockMaster-debug.2.apk"
+                    download="BlockMaster-Beta.apk"
                     rel="noopener noreferrer"
                     class="btn btn-bm-ghost btn-sm"
                     id="home-dl-bm"
@@ -102,18 +101,17 @@
             </div>
           </article>
 
-          <!-- Upcoming Games Info -> Future Plans Redirect -->
           <div class="roadmap-callout reveal reveal-delay-1">
             <div>
-              <div class="eyebrow" data-i18n="upcomingEyebrow">Yol Haritası</div>
-              <h3 data-i18n="upcomingTitle">Yeni projelerimiz ve sıradaki adımlar</h3>
+              <div class="eyebrow" data-i18n="upcomingEyebrow">Sıradaki Adımlarımız</div>
+              <h3 data-i18n="upcomingTitle">Oyun güncellemeleri, yeni oyunlar ve stüdyo yol haritası</h3>
               <p data-i18n="upcomingDesc">
-                Block Master sonrasında üzerinde çalıştığımız yeni oyun fikirleri, platform hedefleri ve sürüm takvimimizi Gelecek Planlarımız sayfasında paylaşıyoruz.
+                Block Master için planlanan uzak mesafeli çevrimiçi çok oyunculu modu, yeni oyun modları ve GammaGames gelecek adımlarını ayrıntılı inceleyin.
               </p>
             </div>
             <div>
               <a href="./roadmap.html" class="text-link" id="home-roadmap-link">
-                <span data-i18n="upcomingBtn">Gelecek Planlarımız</span>
+                <span data-i18n="upcomingBtn">Sıradaki Adımlarımız</span>
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -131,7 +129,7 @@
       </div>
     </section>
 
-    <!-- STUDIO STANDARDS (PROFESSIONAL, GAMEPLAY-FOCUSED, CALM ANIMATION) -->
+    <!-- STUDIO STANDARDS -->
     <section class="section-pad-sm" id="yaklasim">
       <div class="container">
         <div class="section-head reveal">
@@ -160,7 +158,7 @@
             <div class="pillar-index">03</div>
             <h3 data-i18n="pillar3Title">Şeffaf Erişim &amp; Destek</h3>
             <p data-i18n="pillar3Desc">
-              Güncel sürümlere tek adımda doğrudan indirme, açık gizlilik ilkeleri ve kolay ulaşılabilir yardım merkezi.
+              Güncel Beta sürümlere doğrudan indirme, açık gizlilik ilkeleri ve kolay ulaşılabilir yardım merkezi.
             </p>
           </div>
         </div>

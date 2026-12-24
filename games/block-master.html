@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Block Master — GammaSystems</title>
-  <meta name="description" content="Block Master: 8×8 BLAST bulmaca, FALL arcade ve 1v1 modu. GammaSystems tarafından Android için doğrudan indirilebilir." />
+  <title>Block Master (Beta) — GammaGames</title>
+  <meta name="description" content="Block Master (Beta): 8×8 BLAST bulmaca, FALL arcade, 1v1 ve canlı oynanış demosu. GammaGames (GG) tarafından." />
   <link rel="icon" type="image/png" href="../assets/images/block-master-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +32,7 @@
                 height="64"
               />
               <div>
-                <div class="bm-version-line" data-i18n="bmPageVersion">GammaSystems • Sürüm 1.0.0</div>
+                <div class="bm-version-line" data-i18n="bmPageVersion">GammaGames • Beta</div>
                 <div class="bm-subtitle-strip" data-i18n="bmPageSub">BLAST • FALL • 1v1</div>
               </div>
             </div>
@@ -44,7 +44,13 @@
 
             <div class="bm-hero-actions">
               <a href="#indir" class="btn btn-primary" id="bm-hero-download" data-i18n="btnDownload">İndir</a>
-              <a href="#modlar" class="btn btn-secondary" id="bm-hero-modes" data-i18n="bmBtnModes">Oynanışı İncele</a>
+              <a href="#canli-demo" class="btn btn-secondary" id="bm-hero-demo" data-i18n="btnLiveDemo">Canlı Demo</a>
+              <a href="#modlar" class="text-link" id="bm-hero-modes">
+                <span data-i18n="bmBtnModes">Oynanışı İncele</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -73,17 +79,76 @@
             <div class="bm-fact-label" data-i18n="bmStat3Lbl">Kariyer Görevi</div>
           </div>
           <div class="bm-fact">
-            <div class="bm-fact-val" data-i18n="bmStat4Val">11 Dil</div>
-            <div class="bm-fact-label" data-i18n="bmStat4Lbl">Çoklu Dil Desteği</div>
+            <div class="bm-fact-val" data-i18n="bmStat4Val">Beta</div>
+            <div class="bm-fact-label" data-i18n="bmStat4Lbl">Aktif Sürüm</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CORE GAMEPLAY MODES (BLAST, FALL, 1v1, PROGRESSION) -->
+    <!-- INTERACTIVE LIVE GAMEPLAY & MODES DEMO -->
+    <section class="section-pad-sm" id="canli-demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow" data-i18n="demoEyebrow">Canlı Demo</div>
+          <h2 class="section-title" data-i18n="demoTitle">Oyun modlarını canlı dene.</h2>
+          <p class="lead-copy" data-i18n="demoLead">
+            BLAST, FALL ve 1v1 oynanış ritmini doğrudan tarayıcıda gerçek zamanlı olarak önizleyebilirsin.
+          </p>
+        </div>
+
+        <div class="bm-demo-shell reveal">
+          <div>
+            <div class="bm-demo-tabs" role="tablist" aria-label="Canlı demo oyun modları">
+              <button type="button" class="bm-demo-tab active" data-demo-mode="blast" id="demo-tab-blast" data-i18n="demoTabBlast">BLAST 8×8</button>
+              <button type="button" class="bm-demo-tab" data-demo-mode="fall" id="demo-tab-fall" data-i18n="demoTabFall">FALL</button>
+              <button type="button" class="bm-demo-tab" data-demo-mode="duel" id="demo-tab-1v1" data-i18n="demoTab1v1">1v1</button>
+            </div>
+
+            <div class="bm-demo-hud">
+              <div class="bm-hud-box">
+                <div class="bm-hud-label" data-i18n="demoScoreLabel">Skor</div>
+                <div class="bm-hud-val" id="bm-demo-score">120</div>
+              </div>
+              <div class="bm-hud-box">
+                <div class="bm-hud-label" data-i18n="demoLinesLabel">Satır</div>
+                <div class="bm-hud-val" id="bm-demo-lines">2</div>
+              </div>
+              <div class="bm-hud-box">
+                <div class="bm-hud-label" data-i18n="demoComboLabel">Kombo</div>
+                <div class="bm-hud-val" id="bm-demo-combo">x1</div>
+              </div>
+            </div>
+
+            <p class="bm-demo-hint" id="bm-demo-hint" data-i18n="demoHintBlast">
+              Tahtadaki boş bir kareye tıklayarak da blok yerleştirebilirsin.
+            </p>
+
+            <div class="bm-demo-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="bm-demo-auto" data-i18n="demoBtnPause">Duraklat</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="bm-demo-step" data-i18n="demoBtnStep">Hamle Yap</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="bm-demo-reset" data-i18n="demoBtnReset">Sıfırla</button>
+            </div>
+
+            <!-- Interactive Mini FALL Steering Controls -->
+            <div class="bm-demo-fall-ctrls" id="bm-demo-fall-ctrls">
+              <button type="button" class="bm-fall-key" id="bm-fall-left" aria-label="Sola">&#8592;</button>
+              <button type="button" class="bm-fall-key" id="bm-fall-rot" aria-label="Döndür">&#8635;</button>
+              <button type="button" class="bm-fall-key" id="bm-fall-right" aria-label="Sağa">&#8594;</button>
+              <button type="button" class="bm-fall-key" id="bm-fall-drop" aria-label="Hızlı indir">&#8595;</button>
+            </div>
+          </div>
+
+          <div class="bm-demo-stage">
+            <canvas id="bm-demo-canvas" aria-label="Block Master canlı oynanış demosu"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE GAMEPLAY MODES (BLAST, FALL, 1v1) -->
     <section class="section-pad-sm" id="modlar">
       <div class="container">
-        <!-- 1. BLAST -->
         <div class="bm-mode-row">
           <div class="bm-mode-copy reveal">
             <div class="eyebrow" data-i18n="bmBlastEyebrow">8×8 Strateji Modu</div>
@@ -92,27 +157,16 @@
               Parçaları 8×8 ızgaraya yerleştirerek satır ve sütunları temizle, kombolarla Fever hızını yakala. Çelik engelli statik ve dinamik sahnelerle stratejini sına.
             </p>
             <ul class="bm-feature-list">
-              <li>
-                <span class="bm-bullet-dot" style="background:#FF5E45"></span>
-                <span data-i18n="bmBlastPt1">6 farklı sahne dizilimi ve yok edilemez çelik engeller.</span>
-              </li>
-              <li>
-                <span class="bm-bullet-dot" style="background:#FBBF24"></span>
-                <span data-i18n="bmBlastPt2">Kolay, Orta, Zor ve özel zorluk seçenekleri.</span>
-              </li>
-              <li>
-                <span class="bm-bullet-dot" style="background:#38BDF8"></span>
-                <span data-i18n="bmBlastPt3">3×3 Bomba, Satır Lazeri ve Geri Al güçlendiricileri.</span>
-              </li>
+              <li><span class="bm-bullet-dot" style="background:#FF5E45"></span><span data-i18n="bmBlastPt1">6 farklı sahne dizilimi ve yok edilemez çelik engeller.</span></li>
+              <li><span class="bm-bullet-dot" style="background:#FBBF24"></span><span data-i18n="bmBlastPt2">Kolay, Orta, Zor ve özel zorluk seçenekleri.</span></li>
+              <li><span class="bm-bullet-dot" style="background:#38BDF8"></span><span data-i18n="bmBlastPt3">3×3 Bomba, Satır Lazeri ve Geri Al güçlendiricileri.</span></li>
             </ul>
           </div>
-
           <div class="bm-mode-visual reveal reveal-delay-1">
             <img src="../assets/images/block-master-blast.jpg" alt="Block Master BLAST 8x8" width="1200" height="900" />
           </div>
         </div>
 
-        <!-- 2. FALL -->
         <div class="bm-mode-row is-reversed">
           <div class="bm-mode-copy reveal">
             <div class="eyebrow" data-i18n="bmFallEyebrow">Arcade Modu</div>
@@ -121,23 +175,15 @@
               Düşen blokları 14 hız kademesinde yerleştir. Beklet (Hold), T-Spin ve Hızlı İndirme ile yüksek skorları zorla.
             </p>
             <ul class="bm-feature-list">
-              <li>
-                <span class="bm-bullet-dot" style="background:#38BDF8"></span>
-                <span data-i18n="bmFallPt1">Sürükleyip boyutlandırılabilen özel dokunmatik kontrol düzeni.</span>
-              </li>
-              <li>
-                <span class="bm-bullet-dot" style="background:#18C479"></span>
-                <span data-i18n="bmFallPt2">Tek veya çift döndürme ve kaydırma hareketleri.</span>
-              </li>
+              <li><span class="bm-bullet-dot" style="background:#38BDF8"></span><span data-i18n="bmFallPt1">Sürükleyip boyutlandırılabilen özel dokunmatik kontrol düzeni.</span></li>
+              <li><span class="bm-bullet-dot" style="background:#18C479"></span><span data-i18n="bmFallPt2">Tek veya çift döndürme ve kaydırma hareketleri.</span></li>
             </ul>
           </div>
-
           <div class="bm-mode-visual reveal reveal-delay-1">
             <img src="../assets/images/block-master-fall.jpg" alt="Block Master FALL" width="1200" height="900" />
           </div>
         </div>
 
-        <!-- 3. 1v1 -->
         <div class="bm-mode-row" id="duello">
           <div class="bm-mode-copy reveal">
             <div class="eyebrow" data-i18n="bmDuelEyebrow">Çok Oyunculu</div>
@@ -146,29 +192,52 @@
               Hesap açmadan yanındaki rakiple doğrudan eşleş. İki oyuncu da birebir aynı blok dizilimiyle BLAST veya FALL modunda yarışır.
             </p>
             <ul class="bm-feature-list">
-              <li>
-                <span class="bm-bullet-dot" style="background:#38BDF8"></span>
-                <span data-i18n="bmDuelPt1">İnternet sunucusu gerektirmeyen doğrudan 1v1 eşleşme.</span>
-              </li>
-              <li>
-                <span class="bm-bullet-dot" style="background:#FF5E45"></span>
-                <span data-i18n="bmDuelPt2">Canlı skor takibi ve hem BLAST hem FALL desteği.</span>
-              </li>
+              <li><span class="bm-bullet-dot" style="background:#38BDF8"></span><span data-i18n="bmDuelPt1">İnternet sunucusu gerektirmeyen doğrudan 1v1 eşleşme.</span></li>
+              <li><span class="bm-bullet-dot" style="background:#FF5E45"></span><span data-i18n="bmDuelPt2">Canlı skor takibi ve hem BLAST hem FALL desteği.</span></li>
             </ul>
           </div>
-
           <div class="bm-mode-visual reveal reveal-delay-1">
             <img src="../assets/images/block-master-duel.jpg" alt="Block Master 1v1" width="1200" height="900" />
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 4. Concise Progression Highlight -->
-        <div class="bm-prog-banner reveal">
-          <div class="eyebrow" data-i18n="bmProgEyebrow">İlerleme</div>
-          <h2 data-i18n="bmProgTitle">110 Görev, Başarımlar ve Güçlendiriciler.</h2>
-          <p class="body-copy" data-i18n="bmProgDesc">
-            11 kariyer bölümü, günlük ve haftalık görevler, 12 başarım ve 5 taktiksel güçlendirici ile her oyunda yeni hedefler.
+    <!-- UPCOMING PLANNED UPDATES (Online Long-Distance Multiplayer, New Modes & Improvements) -->
+    <section class="section-pad-sm" id="guncellemeler">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow" data-i18n="bmUpdEyebrow">Yakında Gelecek Güncellemeler</div>
+          <h2 class="section-title" data-i18n="bmUpdTitle">Block Master gelişmeye devam ediyor.</h2>
+          <p class="lead-copy" data-i18n="bmUpdLead">
+            Beta süreci boyunca yeni modlar, uzak mesafeli çevrimiçi çok oyunculu ve düzenli oynanış iyileştirmeleri planlanıyor.
           </p>
+        </div>
+
+        <div class="bm-updates-grid">
+          <article class="bm-update-card reveal">
+            <div class="bm-update-tag" data-i18n="bmUpd1Tag">Çok Oyunculu</div>
+            <h3 data-i18n="bmUpd1Title">İnternet Üzerinden Uzak Mesafeli Çok Oyunculu</h3>
+            <p data-i18n="bmUpd1Desc">
+              Mevcut yakın mesafe 1v1 deneyimine ek olarak, yakında internet üzerinden farklı konumlardaki oyuncularla uzaktan çevrimiçi karşılaşma modu eklenecek.
+            </p>
+          </article>
+
+          <article class="bm-update-card reveal reveal-delay-1">
+            <div class="bm-update-tag" data-i18n="bmUpd2Tag">Yeni Modlar</div>
+            <h3 data-i18n="bmUpd2Title">Yeni Oyun Modları &amp; Mücadeleler</h3>
+            <p data-i18n="bmUpd2Desc">
+              BLAST ve FALL dışında farklı tempo ve strateji sunan yeni oyun modları ve özel görev serileri geliştiriliyor.
+            </p>
+          </article>
+
+          <article class="bm-update-card reveal reveal-delay-2">
+            <div class="bm-update-tag" data-i18n="bmUpd3Tag">Geliştirmeler</div>
+            <h3 data-i18n="bmUpd3Title">Sürekli Denge &amp; Performans Güncellemeleri</h3>
+            <p data-i18n="bmUpd3Desc">
+              Beta test geri bildirimleriyle dokunmatik tepki, animasyon akıcılığı ve cihaz uyumluluğu düzenli olarak iyileştirilecek.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -180,7 +249,7 @@
       </div>
     </section>
 
-    <!-- DOWNLOAD HUB -->
+    <!-- DOWNLOAD HUB WITH HIGH-CRAFT ANDROID & APPLE LOGOS -->
     <section class="section-pad" id="indir">
       <div class="container">
         <div class="bm-download-panel reveal">
@@ -189,36 +258,40 @@
               <div class="eyebrow" data-i18n="dlEyebrow">İndirme Merkezi</div>
               <h2 class="section-title" data-i18n="dlTitle">Block Master'ı İndir</h2>
               <p class="lead-copy" style="margin-top:10px;max-width:560px" data-i18n="dlLead">
-                Aktif kurulum paketini doğrudan indirebilir veya mağaza yayın durumunu görebilirsin.
+                Aktif Beta Android paketini doğrudan indirebilir veya mağaza yayın durumunu görebilirsin.
               </p>
             </div>
             <a href="../privacy-policy.html" class="btn btn-secondary" data-i18n="navPrivacy">Gizlilik Politikası</a>
           </div>
 
           <div class="bm-download-grid">
-            <!-- Android / Google Play -->
+            <!-- Android (Sculpted High-Craft Android Mascot Brand Badge) -->
             <div class="bm-dl-card">
               <div>
                 <div class="bm-dl-platform">
-                  <span class="bm-dl-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.3 12.7l-3-3v-.2l3-3 .1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2-.1-.1zM15.8 15.2L12.7 12 3.6 21.1c.3.4.9.4 1.6 0l10.6-5.9zm0-6.4L5.2 2.9c-.7-.4-1.3-.4-1.6 0L12.7 12l3.1-3.2z"/></svg>
+                  <span class="bm-dl-brand-icon bm-dl-brand-android" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M17.523 15.341a.92.92 0 1 1 0-1.84.92.92 0 0 1 0 1.84m-11.046 0a.92.92 0 1 1 0-1.84.92.92 0 0 1 0 1.84m11.405-6.02 1.997-3.46a.416.416 0 1 0-.721-.416l-2.022 3.503a12.168 12.168 0 0 0-10.272 0L4.842 5.445a.416.416 0 1 0-.721.416l1.997 3.46C2.688 11.187.343 14.658 0 18.761h24c-.343-4.103-2.688-7.574-6.118-9.44z"/>
+                    </svg>
                   </span>
                   <div>
                     <h3 data-i18n="dlAndroidTitle">Android</h3>
                     <div class="bm-dl-status" data-i18n="dlAndroidSub">Google Play • Hazırlanıyor</div>
                   </div>
                 </div>
-                <p data-i18n="dlAndroidDesc">Google Play Store yayını için hazırlanan native Android paketi.</p>
+                <p data-i18n="dlAndroidDesc">Google Play Store yayını için hazırlanan native Android sürümü.</p>
               </div>
               <button type="button" class="btn btn-secondary" id="dl-btn-android" data-game-id="block-master" data-download-key="androidPlay" data-i18n="dlAndroidBtn">Google Play ile İndir</button>
             </div>
 
-            <!-- iOS / App Store -->
+            <!-- iPhone iOS (High-Precision Apple Brand Badge) -->
             <div class="bm-dl-card">
               <div>
                 <div class="bm-dl-platform">
-                  <span class="bm-dl-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.5-1.7-3.1-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.4-.9-2.4-3.3zM14.4 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
+                  <span class="bm-dl-brand-icon bm-dl-brand-ios" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.9-1.02 3.02 1.09.08 2.21-.53 2.88-1.36z"/>
+                    </svg>
                   </span>
                   <div>
                     <h3 data-i18n="dlIosTitle">iPhone (iOS)</h3>
@@ -230,23 +303,27 @@
               <button type="button" class="btn btn-secondary" id="dl-btn-ios" data-game-id="block-master" data-download-key="iosAppStore" data-i18n="dlIosBtn">App Store ile İndir</button>
             </div>
 
-            <!-- Direct APK Download -->
+            <!-- Direct Beta Download -->
             <div class="bm-dl-card">
               <div>
                 <div class="bm-dl-platform">
-                  <span class="bm-dl-icon" aria-hidden="true" style="background:rgba(24,196,121,0.16);color:#18C479">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span class="bm-dl-brand-icon bm-dl-brand-beta" aria-hidden="true">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v12"/>
+                      <path d="m7 11 5 5 5-5"/>
+                      <path d="M5 20h14"/>
+                    </svg>
                   </span>
                   <div>
-                    <h3 data-i18n="dlDirectTitle">Doğrudan APK İndir</h3>
-                    <div class="bm-dl-status" style="color:#18C479" data-i18n="dlDirectSub">Android APK • İndirmeye Hazır</div>
+                    <h3 data-i18n="dlDirectTitle">Block Master (Beta)</h3>
+                    <div class="bm-dl-status" style="color:#3DDC84" data-i18n="dlDirectSub">Android Paketi • İndirmeye Hazır</div>
                   </div>
                 </div>
-                <p data-i18n="dlDirectDesc">Android cihazlara doğrudan kurulum için hazır BlockMaster-debug.2.apk paketi.</p>
+                <p data-i18n="dlDirectDesc">Android cihazlara doğrudan kurulum için hazır Block Master Beta paketi.</p>
               </div>
               <a
                 href="https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk"
-                download="BlockMaster-debug.2.apk"
+                download="BlockMaster-Beta.apk"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
                 id="dl-btn-direct"
@@ -258,7 +335,7 @@
           </div>
 
           <div class="bm-dl-meta-bar">
-            <span data-i18n="dlMetaText">Sürüm: 1.0.0 • Çevrimdışı Yerel Kayıt • Hesap Gerektirmez</span>
+            <span data-i18n="dlMetaText">Sürüm: Beta • Çevrimdışı Yerel Kayıt • Hesap Gerektirmez</span>
             <a href="../help.html#sss" class="text-link" data-i18n="dlHelpLink">Kurulum &amp; Yardım</a>
           </div>
         </div>
@@ -296,6 +373,7 @@
   <script src="../js/search.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/scene3d.js"></script>
+  <script src="../js/block-master-demo.js"></script>
   <script src="../js/ads-slot.js"></script>
   <script src="../js/motion.js"></script>
 </body>

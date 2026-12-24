@@ -1,22 +1,17 @@
 /* ==========================================================================
-   GammaSystems — Merkezi Site, Oyun Kataloğu, Tema ve Reklam Yapılandırması
+   GammaGames (GG) — Merkezi Site, Oyun Kataloğu, Tema ve Reklam Yapılandırması
    ========================================================================== */
 
 window.GAMMA_CONFIG = {
-  studioName: 'GammaSystems',
+  studioName: 'GammaGames',
+  studioShort: 'GG',
   year: 2026,
 
   // İdarelik demo iletişim adresleri (tam sürümde gerçek adreslerle güncellenecek)
   contacts: {
-    general: {
-      email: 'iletisim@gammasystems.demo',
-    },
-    support: {
-      email: 'destek@gammasystems.demo',
-    },
-    privacy: {
-      email: 'gizlilik@gammasystems.demo',
-    },
+    general: { email: 'iletisim@gammagames.demo' },
+    support: { email: 'destek@gammagames.demo' },
+    privacy: { email: 'gizlilik@gammagames.demo' },
   },
 
   // Ana sayfa için 5 standart site teması (oyun sayfalarını etkilemez)
@@ -28,40 +23,40 @@ window.GAMMA_CONFIG = {
     { id: 'sage', nameKey: 'themeSage', dot: '#DCE8E2', accent: '#0F766E' },
   ],
 
-  // Gelecekte dış reklam ağı bağlamak için hazır yapılandırma
-  // adNetworkEnabled: false iken site ile uyumlu oyun & stüdyo döngüsü gösterilir
+  // Geleceğe hazır reklam / stüdyo vitrin döngüsü
   adSlots: {
     adNetworkEnabled: false,
     rotationIntervalMs: 6500,
     houseSlides: [
       {
-        id: 'bm-apk',
+        id: 'bm-beta',
         badgeKey: 'adHouseGame',
         titleKey: 'adSlideBmTitle',
         descKey: 'adSlideBmDesc',
         ctaKey: 'btnDirectDownload',
         href: 'https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk',
         externalDownload: true,
+        downloadName: 'BlockMaster-Beta.apk',
         iconPath: 'assets/images/block-master-icon.png',
         accent: '#FF5E45',
       },
       {
-        id: 'bm-play',
+        id: 'bm-demo',
         badgeKey: 'adHouseFeature',
         titleKey: 'adSlideModesTitle',
         descKey: 'adSlideModesDesc',
-        ctaKey: 'btnViewGame',
-        href: 'games/block-master.html',
+        ctaKey: 'btnLiveDemo',
+        href: 'games/block-master.html#canli-demo',
         externalDownload: false,
         iconPath: 'assets/images/block-master-icon.png',
         accent: '#38BDF8',
       },
       {
-        id: 'gs-roadmap',
+        id: 'gg-next',
         badgeKey: 'adHouseStudio',
         titleKey: 'adSlideRoadmapTitle',
         descKey: 'adSlideRoadmapDesc',
-        ctaKey: 'navRoadmap',
+        ctaKey: 'navNextSteps',
         href: 'roadmap.html',
         externalDownload: false,
         iconPath: '',
@@ -70,17 +65,16 @@ window.GAMMA_CONFIG = {
     ],
   },
 
-  // Aktif Oyun Kataloğu — Oyun Temaları menüsü buradan otomatik beslenir
+  // Aktif Oyun Kataloğu
   games: [
     {
       id: 'block-master',
       themeId: 'game-block-master',
       name: 'Block Master',
-      version: '1.0.0',
+      stage: 'Beta',
       pagePath: 'games/block-master.html',
       iconPath: 'assets/images/block-master-icon.png',
       themeSwatches: ['#0F2040', '#2563EB', '#FF5E45', '#FBBF24'],
-      // Oyun içi oynanışa odaklı temel 4 özellik (gereksiz kozmetik/tema detayı yok)
       coreFeatureKeys: ['bmFeatBlast', 'bmFeatFall', 'bmFeat1v1', 'bmFeatQuests'],
       downloads: {
         androidPlay: {
@@ -101,6 +95,7 @@ window.GAMMA_CONFIG = {
           platformKey: 'dlDirectTitle',
           statusKey: 'statusReadyApk',
           url: 'https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk',
+          downloadName: 'BlockMaster-Beta.apk',
           isDirectFile: true,
           detailsKey: 'dlDirectModal',
         },

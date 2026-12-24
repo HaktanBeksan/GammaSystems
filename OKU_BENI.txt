@@ -1,5 +1,5 @@
 ============================================================
-GammaSystems Web Sitesi — Hızlı Kullanım Rehberi
+GammaGames (GG) Web Sitesi — Hızlı Kullanım Rehberi
 ============================================================
 
 1. TEK TIKLA AÇMA (Sunucu veya Kurulum Gerektirmez)
@@ -10,15 +10,18 @@ GammaSystems Web Sitesi — Hızlı Kullanım Rehberi
 
 2. ÖNE ÇIKAN ÖZELLİKLER
 ------------------------------------------------------------
+- Marka: GammaGames (kısaltma: GG)
 - Kutusuz, sayfa kaydırıldıkça şekil/yön/konum değiştiren 3D blok
   animasyonları (Anasayfa & Block Master)
+- Block Master sayfasında canlı etkileşimli BLAST 8x8, FALL ve 1v1
+  oynanış demosu
+- Yakında Gelecek Güncellemeler (internet üzerinden uzak mesafeli
+  çevrimiçi çok oyunculu, yeni oyun modları ve geliştirmeler)
+- Üst menüde Yardım'ın yanında Sıradaki Adımlarımız (Oyun
+  Güncellemeleri, Yeni Oyunlarımız ve Firma Geleceği alt sekmeleri)
 - 11 dil desteği (TR, EN, 中文, HI, ES, FR, AR-RTL, BN, PT, RU, UR-RTL)
 - Sağ üst açılır menüde 5 ana site teması + ana sayfa için Oyun Temaları
-  (oyun sayfalarının kendi temasını etkilemez)
-- Site içi anlık arama (Ctrl+K veya üst çubuk arama ikonu)
-- Demo hesap açma, profil resmi, ad/şifre değiştirme, bildirim
-  tercihleri ve hesabı kalıcı silme ayarları
-- Geleceğe hazır, rahatsız etmeyen döngülü reklam / stüdyo vitrin şeridi
-- Kompakt hover-detaylı Block Master kartı ve Gelecek Planlarımız sayfası
-- Block Master doğrudan APK indirme bağlantısı (js/site-config.js)
+- Site içi anlık arama (Ctrl+K), demo hesap/profil/bildirim/hesap silme,
+  rahatsız etmeyen döngülü reklam/vitrin alanı ve Block Master Beta APK
+  doğrudan indirme bağlantısı
 ============================================================

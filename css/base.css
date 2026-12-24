@@ -192,6 +192,50 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 
 .brand-mark { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
 
+.gg-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7.5px;
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.gg-monogram-sm {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.beta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  margin-inline-start: 4px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.drawer-sub-link {
+  padding-inline-start: 22px !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+
 .nav-tabs {
   display: flex;
   align-items: center;

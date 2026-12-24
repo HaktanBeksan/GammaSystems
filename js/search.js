@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GammaSystems — Site İçi Anlık Arama (Apple Spotlight Tarzı)
+   GammaGames (GG) — Site İçi Anlık Arama (Apple Spotlight Tarzı)
    ========================================================================== */
 
 (function () {
@@ -10,46 +10,60 @@
     const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
     return [
       {
-        title: 'Block Master',
+        title: 'Block Master (Beta)',
         desc: t('bmShortDesc'),
         tag: t('navGames'),
         href: resolvePath('games/block-master.html'),
-        keywords: 'block master oyun blast fall 1v1 puzzle bulmaca arcade indir apk',
+        keywords: 'block master oyun beta blast fall 1v1 puzzle bulmaca arcade indir apk',
       },
       {
-        title: `${t('dlDirectTitle')} — Block Master`,
+        title: `${t('demoEyebrow')} — Block Master`,
+        desc: t('demoLead'),
+        tag: 'Block Master',
+        href: resolvePath('games/block-master.html#canli-demo'),
+        keywords: 'canlı demo oyna blast fall 1v1 önizleme oynanış',
+      },
+      {
+        title: `${t('dlDirectTitle')} — ${t('btnDirectDownload')}`,
         desc: t('dlDirectDesc'),
         tag: t('navDownloads'),
         href: resolvePath('games/block-master.html#indir'),
-        keywords: 'apk indir download android kurulum blockmaster debug',
+        keywords: 'apk indir download android beta kurulum',
       },
       {
-        title: 'BLAST & FALL',
-        desc: t('bmBlastDesc'),
-        tag: 'Block Master',
-        href: resolvePath('games/block-master.html#modlar'),
-        keywords: 'blast fall 8x8 mod kombo fever t-spin hold bomba lazer',
+        title: t('bmUpd1Title'),
+        desc: t('bmUpd1Desc'),
+        tag: t('navUpcomingUpdates'),
+        href: resolvePath('games/block-master.html#guncellemeler'),
+        keywords: 'internet çevrimiçi online uzak mesafe çok oyunculu multiplayer 1v1 güncelleme',
       },
       {
-        title: t('bmDuelTitle'),
-        desc: t('bmDuelDesc'),
-        tag: 'Block Master',
-        href: resolvePath('games/block-master.html#duello'),
-        keywords: '1v1 düello multiplayer çok oyunculu bluetooth yakın ağ',
+        title: `${t('navNextSteps')} — ${t('nsSubUpdates')}`,
+        desc: t('nsSubUpdatesDesc'),
+        tag: t('navNextSteps'),
+        href: resolvePath('roadmap.html#oyun-guncellemeleri'),
+        keywords: 'sıradaki adımlarımız oyun güncellemeleri yeni modlar çevrimiçi',
       },
       {
-        title: t('navRoadmap'),
-        desc: t('roadmapLead'),
-        tag: t('navGames'),
-        href: resolvePath('roadmap.html'),
-        keywords: 'gelecek planlarımız yol haritası roadmap yeni oyunlar mağaza',
+        title: `${t('navNextSteps')} — ${t('nsSubNewGames')}`,
+        desc: t('nsSubNewGamesDesc'),
+        tag: t('navNextSteps'),
+        href: resolvePath('roadmap.html#yeni-oyunlarimiz'),
+        keywords: 'yeni oyunlarımız prototip gelecek planlarımız',
+      },
+      {
+        title: `${t('navNextSteps')} — ${t('nsSubCompany')}`,
+        desc: t('nsSubCompanyDesc'),
+        tag: t('navNextSteps'),
+        href: resolvePath('roadmap.html#firma-gelecegi'),
+        keywords: 'firma geleceği gammagames gg stüdyo platform',
       },
       {
         title: t('navAbout'),
         desc: t('aboutLead'),
-        tag: 'GammaSystems',
+        tag: 'GammaGames',
         href: resolvePath('about.html'),
-        keywords: 'hakkımızda stüdyo ekip vizyon gammasystems',
+        keywords: 'hakkımızda stüdyo ekip vizyon gammagames gg',
       },
       {
         title: t('navFaq'),
@@ -60,7 +74,7 @@
       },
       {
         title: t('contactTitle'),
-        desc: 'iletisim@gammasystems.demo • destek@gammasystems.demo',
+        desc: 'iletisim@gammagames.demo • destek@gammagames.demo',
         tag: t('navHelp'),
         href: resolvePath('help.html#iletisim'),
         keywords: 'iletişim mail e-posta destek demo',
@@ -106,7 +120,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="search" id="gamma-search-input" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Oyun, indirme, 1v1, SSS ara..." />
+          <input type="search" id="gamma-search-input" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Oyun, canlı demo, Beta indir, 1v1, SSS ara..." />
           <button type="button" class="modal-close" id="gamma-search-close" aria-label="Kapat">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -143,9 +157,9 @@
       }
 
       resultsEl.innerHTML = matches
-        .map((item, idx) =>
+        .map((item) =>
           item.action
-            ? `<button type="button" class="search-result-item" data-search-action="${item.action}" data-idx="${idx}">
+            ? `<button type="button" class="search-result-item" data-search-action="${item.action}">
                 <div class="search-res-main">
                   <span class="search-res-title">${item.title}</span>
                   <span class="search-res-desc">${item.desc}</span>

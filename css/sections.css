@@ -270,6 +270,59 @@ main { padding-top: var(--nav-height); }
   gap: 22px;
 }
 
+.roadmap-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ns-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  margin-top: 26px;
+}
+
+.ns-tab {
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ns-tab:hover { color: var(--text-primary); }
+.ns-tab.active {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ns-section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  scroll-margin-top: 72px;
+}
+.ns-section:last-of-type { border-bottom: none; }
+.ns-section.is-hidden { display: none; }
+
+.ns-section-head {
+  margin-bottom: 28px;
+  max-width: 640px;
+}
+.ns-section-head h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
 .roadmap-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
@@ -400,6 +453,7 @@ main { padding-top: var(--nav-height); }
   .games-layout,
   .pillars-grid,
   .roadmap-grid,
+  .roadmap-grid-2,
   .slot-grid,
   .contact-grid { grid-template-columns: 1fr; }
 }

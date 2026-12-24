@@ -123,7 +123,7 @@
 
     if (btn.tagName === 'A' && entry?.url && entry.url.trim() !== '') {
       btn.setAttribute('href', entry.url);
-      if (entry.isDirectFile) btn.setAttribute('download', '');
+      if (entry.isDirectFile) btn.setAttribute('download', entry.downloadName || 'BlockMaster-Beta.apk');
     }
 
     btn.addEventListener('click', (e) => {
@@ -137,7 +137,7 @@
           const link = document.createElement('a');
           link.href = entry.url;
           link.rel = 'noopener noreferrer';
-          link.setAttribute('download', '');
+          link.setAttribute('download', entry.downloadName || 'BlockMaster-Beta.apk');
           document.body.appendChild(link);
           link.click();
           link.remove();

@@ -41,7 +41,7 @@
   }
 
   function getInitials(name) {
-    const clean = (name || 'GS').trim();
+    const clean = (name || 'GG').trim();
     const parts = clean.split(/\s+/);
     return (parts.length > 1 ? parts[0][0] + parts[1][0] : clean.slice(0, 2)).toUpperCase();
   }

@@ -27,11 +27,7 @@
       const iconHtml = slide.iconPath
         ? `<img src="${resolvePath(slide.iconPath)}" alt="" class="promo-slot-icon" width="44" height="44" />`
         : `<span class="promo-slot-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.9"/>
-              <path d="M8.2 8.2H15.8M8.2 8.2V15.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-              <circle cx="14.6" cy="14.6" r="2" fill="${slide.accent}"/>
-            </svg>
+            <span class="gg-monogram-sm">GG</span>
            </span>`;
 
       slotEl.innerHTML = `
@@ -50,7 +46,7 @@
           <div class="promo-slot-right">
             <a
               href="${href}"
-              ${slide.externalDownload ? 'download="BlockMaster-debug.2.apk" rel="noopener noreferrer"' : ''}
+              ${slide.externalDownload ? `download="${slide.downloadName || 'BlockMaster-Beta.apk'}" rel="noopener noreferrer"` : ''}
               class="btn btn-secondary btn-sm promo-slot-cta"
             >${t(slide.ctaKey)}</a>
             <div class="promo-slot-dots" role="tablist" aria-label="Vitrin slaytları">
