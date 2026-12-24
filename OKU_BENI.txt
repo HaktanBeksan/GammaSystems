@@ -4,49 +4,21 @@ GammaSystems Web Sitesi — Hızlı Kullanım Rehberi
 
 1. TEK TIKLA AÇMA (Sunucu veya Kurulum Gerektirmez)
 ------------------------------------------------------------
-ZIP dosyasını bir klasöre çıkardıktan sonra:
-- Windows:  SITE_AC.bat (veya doğrudan index.html) dosyasına çift tıklayın.
-- macOS:    SITE_AC.command (veya doğrudan index.html) dosyasına çift tıklayın.
-- Linux:    SITE_AC.sh (veya doğrudan index.html) dosyasını açın.
+- Windows:  SITE_AC.bat (veya doğrudan index.html)
+- macOS:    SITE_AC.command (veya doğrudan index.html)
+- Linux:    SITE_AC.sh (veya doğrudan index.html)
 
-Site kurulum veya internet sunucusu gerektirmeden doğrudan
-tarayıcınızda açılır.
-
-
-2. KLASÖR DÜZENİ
+2. ÖNE ÇIKAN ÖZELLİKLER
 ------------------------------------------------------------
-GammaSystems-Web/
-├── SITE_AC.bat               -> Windows tek tıkla açıcı
-├── SITE_AC.command           -> macOS tek tıkla açıcı
-├── SITE_AC.sh                -> Linux tek tıkla açıcı
-├── index.html                -> Anasayfa (GammaSystems)
-├── about.html                -> Hakkımızda (gerçek bilgiler için boş/hazır)
-├── help.html                 -> Yardım & Demo İletişim
-├── privacy-policy.html       -> Block Master Gizlilik Politikası (TR/EN)
-├── games/
-│   └── block-master.html     -> Block Master özel temalı oyun sayfası
-├── css/
-│   ├── tokens.css            -> Ana site temaları (Aydınlık / Gece / Sıcak Taş)
-│   ├── base.css              -> Ortak tipografi, Apple menü & hover dropdown
-│   ├── sections.css          -> Sayfa bölümleri ve kartlar
-│   └── game-block-master.css -> Block Master özel safir/mercan tema dosyası
-├── js/
-│   ├── site-config.js        -> MERKEZİ AYAR DOSYASI (oyunlar, indirme linkleri, mailler)
-│   ├── nav.js                -> Üst menü, hover dropdown ve tema seçici
-│   ├── motion.js             -> Yumuşak animasyonlar, SSS, kopyala ve indirme modalı
-│   └── block-master.js       -> Block Master canlı 8 tema / 8 blok önizleyici
-└── assets/
-    └── images/               -> Block Master gerçek ikonu ve 3D görseller
-
-
-3. GERÇEK BİLGİLERİ EKLEME (Tam Sürüme Geçerken)
-------------------------------------------------------------
-- Mağaza / APK indirme linkleri ve gerçek e-postalar için:
-    js/site-config.js dosyasını düzenleyin.
-- Hakkımızda metinleri için:
-    about.html dosyasındaki #bilgiler bölümünü güncelleyin.
-- Yeni oyun eklemek için:
-    1) js/site-config.js içindeki "games" dizisine yeni oyunu ekleyin.
-    2) games/ altına yeni oyun HTML dosyasını ve css/ altına oyuna özel
-       tema renk dosyasını ekleyin.
+- Kutusuz, sayfa kaydırıldıkça şekil/yön/konum değiştiren 3D blok
+  animasyonları (Anasayfa & Block Master)
+- 11 dil desteği (TR, EN, 中文, HI, ES, FR, AR-RTL, BN, PT, RU, UR-RTL)
+- Sağ üst açılır menüde 5 ana site teması + ana sayfa için Oyun Temaları
+  (oyun sayfalarının kendi temasını etkilemez)
+- Site içi anlık arama (Ctrl+K veya üst çubuk arama ikonu)
+- Demo hesap açma, profil resmi, ad/şifre değiştirme, bildirim
+  tercihleri ve hesabı kalıcı silme ayarları
+- Geleceğe hazır, rahatsız etmeyen döngülü reklam / stüdyo vitrin şeridi
+- Kompakt hover-detaylı Block Master kartı ve Gelecek Planlarımız sayfası
+- Block Master doğrudan APK indirme bağlantısı (js/site-config.js)
 ============================================================

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GammaSystems — Oyun Stüdyosu</title>
-  <meta name="description" content="GammaSystems oyun stüdyosu resmi web sitesi. İlk oyunumuz Block Master'ı keşfedin." />
+  <meta name="description" content="GammaSystems oyun stüdyosu resmi web sitesi. Sade tasarım, akıcı oynanış ve doğrudan indirilebilir oyunlar." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='%231D1D1F'/%3E%3Cpath d='M8.2 8.2H15.8M8.2 8.2V15.8' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='14.6' cy='14.6' r='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/sections.css" />
@@ -17,139 +17,150 @@
   <div id="site-nav-mount"></div>
 
   <main>
-    <!-- STUDIO HERO -->
+    <!-- FRAMELESS SEAMLESS STUDIO HERO WITH SCROLL-REACTIVE 3D BLOCKS -->
     <section class="studio-hero" id="hero">
       <div class="container">
         <div class="studio-hero-inner hero-enter">
-          <div class="eyebrow">GammaSystems</div>
-          <h1 class="display-title">Sade tasarım.<br />Akıcı oyun deneyimi.</h1>
-          <p class="lead-copy">
-            Her oyun kendi atmosferine ve renk dünyasına sahiptir. İlk oyunumuz Block Master ile başlayan
-            kataloğumuzu keşfedin.
+          <div class="eyebrow" data-i18n="heroEyebrow">GammaSystems</div>
+          <h1 class="display-title" data-i18n="heroTitle">Sade tasarım.<br />Akıcı oyun deneyimi.</h1>
+          <p class="lead-copy" data-i18n="heroLead">
+            Net mekanikler, hızlı tepki ve dikkat dağıtmayan arayüzlerle tasarlanmış oyunlar.
           </p>
           <div class="hero-actions">
-            <a href="./games/block-master.html" class="btn btn-primary" id="hero-cta-block-master">Block Master'ı Keşfet</a>
-            <a href="./games/block-master.html#indir" class="btn btn-secondary" id="hero-cta-download">İndirme Seçenekleri</a>
+            <a href="#oyunlarimiz" class="btn btn-primary" id="hero-cta-explore" data-i18n="heroCtaExplore">Oyunları Keşfet</a>
           </div>
         </div>
+      </div>
 
-        <div class="hero-stage hero-enter-delay">
-          <img
-            src="./assets/images/studio-hero.jpg"
-            alt="GammaSystems minimalist 3D geometrik stüdyo görseli"
-            width="1600"
-            height="900"
-          />
-        </div>
+      <!-- Seamless, borderless 3D silver & translucent glass block sculpture -->
+      <div class="hero-3d-stage hero-enter-delay" aria-hidden="true">
+        <canvas id="studio-3d-canvas" data-scene="studio"></canvas>
       </div>
     </section>
 
-    <!-- FEATURED GAMES SECTION -->
+    <!-- GAMES SECTION: COMPACT HOVER-REVEAL BLOCK MASTER + FUTURE PLANS -->
     <section class="section-pad" id="oyunlarimiz">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">Oyunlarımız</div>
-          <h2 class="section-title">Her oyun, kendi renk dünyasında.</h2>
-          <p class="lead-copy">
-            Üst menüdeki <strong>Oyunlarımız</strong> sekmesinden veya aşağıdan bir oyuna geçtiğinizde,
-            tüm sayfa o oyunun ana tema renklerine bürünür.
+          <div class="eyebrow" data-i18n="gamesEyebrow">Oyunlarımız</div>
+          <h2 class="section-title" data-i18n="gamesTitle">Geliştirdiğimiz oyunlar.</h2>
+          <p class="lead-copy" data-i18n="gamesLead">
+            Oynanışa odaklanan yapımlarımızı inceleyin ve doğrudan indirin.
           </p>
         </div>
 
-        <!-- Block Master Spotlight Card -->
-        <article class="game-spotlight reveal" aria-labelledby="spotlight-bm-title">
-          <div class="spotlight-content">
-            <div class="spotlight-identity">
+        <div class="games-layout">
+          <!-- Compact Block Master Card: theme-colored Rubik title, extra info on hover only -->
+          <article class="compact-game-card reveal" tabindex="0" aria-labelledby="bm-card-title" id="home-bm-card">
+            <div class="compact-game-top">
               <img
                 src="./assets/images/block-master-icon.png"
-                alt="Block Master resmi uygulama ikonu"
-                class="spotlight-icon"
-                width="64"
-                height="64"
+                alt="Block Master"
+                class="compact-game-icon"
+                width="54"
+                height="54"
               />
               <div>
-                <div class="spotlight-kicker">İlk Oyun &bull; v1.0.0</div>
-                <h3 class="spotlight-title" id="spotlight-bm-title">Block Master</h3>
+                <h3 class="bm-wordmark" id="bm-card-title">
+                  <span class="bm-word-a">BLOCK</span>
+                  <span class="bm-word-b">MASTER</span>
+                </h3>
+                <div class="compact-game-sub">
+                  <span data-i18n="bmGenre">Bulmaca • Arcade • 1v1</span>
+                  <span>v1.0.0</span>
+                </div>
               </div>
             </div>
 
-            <p class="spotlight-desc">
-              8×8 taktil <strong>BLAST</strong> bulmaca modu, klasik düşen bloklar <strong>FALL</strong> arcade deneyimi ve
-              sunucusuz <strong>1v1 Bluetooth / Yakın Ağ</strong> düellosu tek bir oyunda buluşuyor.
-            </p>
+            <div class="compact-hover-cue" data-i18n="bmHoverHint">Detaylar için üzerine gel</div>
 
-            <div class="spotlight-facts">
-              <span><i style="background:#38BDF8"></i> BLAST &amp; FALL Modları</span>
-              <span><i style="background:#FF5E45"></i> 1v1 Bluetooth Düello</span>
-              <span><i style="background:#FBBF24"></i> 110 Kariyer Görevi</span>
-              <span><i style="background:#18C479"></i> 11 Dil Desteği</span>
+            <div class="compact-game-extra">
+              <div class="compact-game-extra-inner">
+                <p class="compact-game-desc" data-i18n="bmShortDesc">
+                  8×8 BLAST bulmaca, klasik FALL düşen bloklar ve birebir 1v1 maçlar tek oyunda.
+                </p>
+                <div class="compact-feats">
+                  <span data-i18n="bmFeatBlast">BLAST 8×8</span>
+                  <span data-i18n="bmFeatFall">FALL Arcade</span>
+                  <span data-i18n="bmFeat1v1">1v1</span>
+                  <span data-i18n="bmFeatQuests">110 Görev</span>
+                </div>
+                <div class="compact-actions">
+                  <a href="./games/block-master.html" class="btn btn-bm-coral btn-sm" id="home-open-bm" data-i18n="btnViewGame">Oyunu İncele</a>
+                  <a
+                    href="https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk"
+                    download="BlockMaster-debug.2.apk"
+                    rel="noopener noreferrer"
+                    class="btn btn-bm-ghost btn-sm"
+                    id="home-dl-bm"
+                    data-game-id="block-master"
+                    data-download-key="directDownload"
+                    data-i18n="btnDirectDownload"
+                  >Doğrudan İndir</a>
+                </div>
+              </div>
             </div>
+          </article>
 
-            <div class="spotlight-actions">
-              <a href="./games/block-master.html" class="btn btn-bm-coral" id="home-open-bm">Oyun Sayfasına Git</a>
-              <a href="./games/block-master.html#indir" class="btn btn-bm-ghost" id="home-dl-bm">İndir</a>
+          <!-- Upcoming Games Info -> Future Plans Redirect -->
+          <div class="roadmap-callout reveal reveal-delay-1">
+            <div>
+              <div class="eyebrow" data-i18n="upcomingEyebrow">Yol Haritası</div>
+              <h3 data-i18n="upcomingTitle">Yeni projelerimiz ve sıradaki adımlar</h3>
+              <p data-i18n="upcomingDesc">
+                Block Master sonrasında üzerinde çalıştığımız yeni oyun fikirleri, platform hedefleri ve sürüm takvimimizi Gelecek Planlarımız sayfasında paylaşıyoruz.
+              </p>
+            </div>
+            <div>
+              <a href="./roadmap.html" class="text-link" id="home-roadmap-link">
+                <span data-i18n="upcomingBtn">Gelecek Planlarımız</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
             </div>
           </div>
-
-          <div class="spotlight-visual">
-            <img
-              src="./assets/images/block-master-hero.jpg"
-              alt="Block Master 3D blok görseli"
-              width="1600"
-              height="900"
-            />
-          </div>
-        </article>
-
-        <!-- Clean Honest Future Catalog Strip (No Fake Games) -->
-        <div class="catalog-future-strip reveal reveal-delay-1">
-          <div>
-            <h3>Yeni oyunlar zamanla burada yer alacak</h3>
-            <p>Şu an katalogda yalnızca Block Master bulunuyor. Yeni projeler geliştirildikçe kendi tema renkleriyle eklenecek.</p>
-          </div>
-          <a href="./help.html#iletisim" class="text-link">
-            İletişime Geç
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- STUDIO ARCHITECTURE / SITE EXPERIENCE -->
+    <!-- COMPACT UNOBTRUSIVE AD / STUDIO PROMO SLOT -->
+    <section class="promo-slot-wrap reveal" aria-label="Vitrin ve reklam alanı">
+      <div class="container">
+        <div data-ad-slot="home-mid"></div>
+      </div>
+    </section>
+
+    <!-- STUDIO STANDARDS (PROFESSIONAL, GAMEPLAY-FOCUSED, CALM ANIMATION) -->
     <section class="section-pad-sm" id="yaklasim">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">Tasarım Yapısı</div>
-          <h2 class="section-title">Sade gezinme, oyuna özel atmosfer.</h2>
+          <div class="eyebrow" data-i18n="pillarsEyebrow">Yaklaşımımız</div>
+          <h2 class="section-title" data-i18n="pillarsTitle">Gereksiz karmaşadan uzak, oynanış odaklı.</h2>
         </div>
 
         <div class="pillars-grid">
           <div class="pillar-card reveal">
             <div class="pillar-index">01</div>
-            <h3>Değiştirilebilir Ana Tema</h3>
-            <p>
-              Üst çubuktaki tema seçiciyle GammaSystems ana sayfalarını <strong>Aydınlık</strong>,
-              <strong>Gece</strong> veya <strong>Sıcak Taş</strong> görünümüyle kullanabilirsiniz.
+            <h3 data-i18n="pillar1Title">Akıcı Mekanikler</h3>
+            <p data-i18n="pillar1Desc">
+              Hızlı açılış, hassas dokunmatik kontroller ve her hamlede net geri bildirim sunan çekirdek oynanış.
             </p>
           </div>
 
           <div class="pillar-card reveal reveal-delay-1">
             <div class="pillar-index">02</div>
-            <h3>Oyuna Özel Sayfa Teması</h3>
-            <p>
-              Bir oyunun sayfasına girdiğinizde renk paleti, düğmeler ve üst gezinme çubuğu otomatik olarak
-              o oyunun kendi ana tema renklerine geçer.
+            <h3 data-i18n="pillar2Title">Çevrimdışı ve 1v1</h3>
+            <p data-i18n="pillar2Desc">
+              Hesap zorunluluğu olmadan her yerde oynayabilme ve arkadaşlarla doğrudan 1v1 rekabet imkânı.
             </p>
           </div>
 
           <div class="pillar-card reveal reveal-delay-2">
             <div class="pillar-index">03</div>
-            <h3>Doğrudan İndirme &amp; Destek</h3>
-            <p>
-              Her oyun sayfasında Android, iOS ve doğrudan indirme bağlantıları için ayrılmış butonlar ile
-              güncel yardım ve gizlilik belgeleri yer alır.
+            <h3 data-i18n="pillar3Title">Şeffaf Erişim &amp; Destek</h3>
+            <p data-i18n="pillar3Desc">
+              Güncel sürümlere tek adımda doğrudan indirme, açık gizlilik ilkeleri ve kolay ulaşılabilir yardım merkezi.
             </p>
           </div>
         </div>
@@ -160,7 +171,12 @@
   <div id="site-footer-mount"></div>
 
   <script src="./js/site-config.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/account.js"></script>
+  <script src="./js/search.js"></script>
   <script src="./js/nav.js"></script>
+  <script src="./js/scene3d.js"></script>
+  <script src="./js/ads-slot.js"></script>
   <script src="./js/motion.js"></script>
 </body>
 </html>

@@ -1,9 +1,11 @@
 /* ==========================================================================
-   GammaSystems Soft Scroll-Reveal, FAQ Accordion, Copy & Download Modal
+   GammaSystems — Soft Scroll-Reveal, Download Hub, FAQ, Copy & Demo Form
    ========================================================================== */
 
 (function () {
-  /* 1. Scroll Reveal Observer */
+  const t = () => (window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k);
+
+  /* 1. Ultra-Smooth Progressive Scroll Reveal (no abrupt popping) */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
     const io = new IntersectionObserver(
@@ -15,14 +17,14 @@
           }
         });
       },
-      { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -12px 0px' }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* 2. Toast Helper */
+  /* 2. Toast Feedback */
   let toastTimer = null;
   window.showGammaToast = function (msg) {
     let el = document.getElementById('gamma-toast');
@@ -37,16 +39,17 @@
     el.textContent = msg;
     el.classList.add('is-visible');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
+    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2800);
   };
 
-  /* 3. Copy-to-Clipboard Buttons (Demo Emails — works on both HTTPS and file://) */
+  /* 3. Copy-to-Clipboard Buttons (HTTPS + file:// fallback) */
   document.querySelectorAll('[data-copy-text]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const val = btn.getAttribute('data-copy-text') || '';
+      const prefix = t()('toastCopied');
       try {
         await navigator.clipboard.writeText(val);
-        window.showGammaToast(`Kopyalandı: ${val}`);
+        window.showGammaToast(`${prefix} ${val}`);
       } catch {
         const ta = document.createElement('textarea');
         ta.value = val;
@@ -56,7 +59,7 @@
         ta.select();
         try {
           document.execCommand('copy');
-          window.showGammaToast(`Kopyalandı: ${val}`);
+          window.showGammaToast(`${prefix} ${val}`);
         } catch {
           window.showGammaToast(val);
         }
@@ -79,12 +82,20 @@
   if (supportForm) {
     supportForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      window.showGammaToast('Demo form kaydedildi — tam sürümde destek e-postasına iletilecek.');
+      window.showGammaToast(t()('toastFormDemo'));
       supportForm.reset();
     });
   }
 
-  /* 6. Shared Download Modal Logic */
+  /* 6. Compact Game Card Mobile Tap Support */
+  document.querySelectorAll('.compact-game-card').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      card.classList.toggle('is-expanded');
+    });
+  });
+
+  /* 7. Shared Download Modal & Native Direct APK Link Sync */
   const modal = document.getElementById('download-modal');
   const modalTitle = document.getElementById('dl-modal-title');
   const modalStatus = document.getElementById('dl-modal-status');
@@ -110,25 +121,19 @@
     const game = window.GAMMA_CONFIG?.games.find((g) => g.id === gameId);
     const entry = game?.downloads?.[dlKey];
 
-    // <a> bağlantısıysa href bilgisini site-config.js ile otomatik eşle
     if (btn.tagName === 'A' && entry?.url && entry.url.trim() !== '') {
       btn.setAttribute('href', entry.url);
-      if (entry.isDirectFile) {
-        btn.setAttribute('download', '');
-      }
+      if (entry.isDirectFile) btn.setAttribute('download', '');
     }
 
     btn.addEventListener('click', (e) => {
       if (!entry) return;
+      const tr = t();
 
-      // Gerçek mağaza/dosya bağlantısı tanımlanmışsa doğrudan yönlendir veya indir
       if (entry.url && entry.url.trim() !== '') {
         if (entry.isDirectFile) {
-          window.showGammaToast(`${game.name} indirme başlatılıyor...`);
-          // Yerel <a> etiketi zaten doğrudan indirmeyi başlatır; çift indirmeyi önle
-          if (btn.tagName === 'A') {
-            return;
-          }
+          window.showGammaToast(`${game.name} ${tr('toastDownloading')}`);
+          if (btn.tagName === 'A') return;
           const link = document.createElement('a');
           link.href = entry.url;
           link.rel = 'noopener noreferrer';
@@ -137,20 +142,17 @@
           link.click();
           link.remove();
         } else {
-          if (btn.tagName === 'A') {
-            return;
-          }
+          if (btn.tagName === 'A') return;
           window.open(entry.url, '_blank', 'noopener,noreferrer');
         }
         return;
       }
 
-      // Henüz canlı link girilmemişse şeffaf indirme bilgi modalını aç
       e.preventDefault();
       if (modal && modalTitle && modalStatus && modalBody) {
-        modalTitle.textContent = `${game.name} — ${entry.platform}`;
-        modalStatus.textContent = entry.status;
-        modalBody.textContent = entry.details;
+        modalTitle.textContent = `${game.name} — ${tr(entry.platformKey)}`;
+        modalStatus.textContent = tr(entry.statusKey);
+        modalBody.textContent = tr(entry.detailsKey);
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
       }

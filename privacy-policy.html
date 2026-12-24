@@ -17,7 +17,7 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
-      padding: 44px;
+      padding: 42px;
       box-shadow: var(--shadow-soft);
     }
     .policy-lang-bar {
@@ -27,7 +27,7 @@
       border-radius: var(--radius-pill);
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .policy-lang-btn {
       padding: 7px 16px;
@@ -35,7 +35,7 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-secondary);
-      transition: all 0.22s var(--ease-apple);
+      transition: all 0.24s var(--ease-apple);
     }
     .policy-lang-btn.active {
       background-color: var(--bg-surface);
@@ -44,26 +44,10 @@
     }
     .policy-doc { display: none; }
     .policy-doc.active { display: block; }
-    .policy-doc h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin: 26px 0 8px;
-      letter-spacing: -0.015em;
-    }
-    .policy-doc p {
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: var(--text-secondary);
-    }
-    .policy-meta {
-      font-size: 0.84rem;
-      color: var(--text-tertiary);
-      margin: 10px 0 20px;
-    }
-    @media (max-width: 640px) {
-      .policy-card { padding: 26px 20px; }
-    }
+    .policy-doc h2 { font-size: 1.12rem; font-weight: 600; color: var(--text-primary); margin: 24px 0 8px; }
+    .policy-doc p { font-size: 0.94rem; line-height: 1.7; color: var(--text-secondary); }
+    .policy-meta { font-size: 0.83rem; color: var(--text-tertiary); margin: 10px 0 18px; }
+    @media (max-width: 640px) { .policy-card { padding: 26px 20px; } }
   </style>
 </head>
 <body>
@@ -72,34 +56,34 @@
   <main>
     <section class="section-pad-sm">
       <div class="container-narrow">
-        <div style="margin-bottom:22px">
+        <div style="margin-bottom:20px">
           <a href="./games/block-master.html" class="text-link">
-            &larr; Block Master Sayfasına Dön
+            &larr; <span data-i18n="btnBackBm">Block Master Sayfasına Dön</span>
           </a>
         </div>
 
-        <div class="policy-card reveal is-visible">
+        <div class="policy-card hero-enter">
           <div class="policy-lang-bar" role="tablist" aria-label="Belge dili">
             <button type="button" class="policy-lang-btn active" id="pol-btn-tr" onclick="setPolicyLang('tr')">Türkçe</button>
             <button type="button" class="policy-lang-btn" id="pol-btn-en" onclick="setPolicyLang('en')">English</button>
           </div>
 
           <article id="pol-tr" class="policy-doc active">
-            <h1 class="section-title" style="font-size:2rem">Block Master — Gizlilik Politikası</h1>
+            <h1 class="section-title" style="font-size:1.95rem">Block Master — Gizlilik Politikası</h1>
             <div class="policy-meta">Son Güncelleme: 2026 &bull; Geliştirici: GammaSystems</div>
             <p>Bu Gizlilik Politikası, <strong>Block Master</strong> mobil oyununu kullandığınızda hangi verilerin nasıl işlendiğini açıklar.</p>
 
             <h2>1. Yerel Oyun Verileri</h2>
-            <p>Skorlarınız, kozmetikleriniz, görev ilerlemeniz, ses/dil tercihleriniz ve kontrol düzeniniz yalnızca cihazınızda yerel olarak saklanır. Oynamak için hesap oluşturmanız veya kişisel kimlik bilgisi paylaşmanız gerekmez.</p>
+            <p>Skorlarınız, görev ilerlemeniz, ses/dil tercihleriniz ve kontrol düzeniniz yalnızca cihazınızda yerel olarak saklanır. Oynamak için hesap oluşturmanız veya kişisel kimlik bilgisi paylaşmanız gerekmez.</p>
 
             <h2>2. Reklamlar ve Onay (Google AdMob &amp; UMP / GDPR)</h2>
             <p>Uygulama, ücretsiz oynanışı desteklemek amacıyla <strong>Google AdMob</strong> reklam hizmetini kullanır. Avrupa Ekonomik Alanı (EEA) ve Birleşik Krallık kullanıcılarından açılışta <strong>Google UMP (User Messaging Platform)</strong> aracılığıyla reklam onayı alınır.</p>
 
             <h2>3. Oyun İçi Satın Almalar (Google Play Billing, App Store &amp; RevenueCat)</h2>
-            <p>Oyun içi paketler (Reklamsız Paket, Elmas paketleri, Kraliyet Sandığı vb.) ilgili uygulama mağazası faturalandırma altyapısı ve <strong>RevenueCat</strong> üzerinden doğrulanır. Ödeme kartı veya finansal bilgileriniz tarafımızca görülmez ve saklanmaz.</p>
+            <p>Oyun içi paketler ilgili uygulama mağazası faturalandırma altyapısı ve <strong>RevenueCat</strong> üzerinden doğrulanır. Ödeme kartı veya finansal bilgileriniz tarafımızca görülmez ve saklanmaz.</p>
 
             <h2>4. Analitik (Firebase Analytics)</h2>
-            <p>Oyun dengesini, zorluk eğrisini ve kararlılığı iyileştirmek için anonim oyun olayları (ör. oyun başlangıcı, seviye ilerlemesi ve çökme tanıları) Firebase Analytics aracılığıyla toplanabilir.</p>
+            <p>Oyun dengesini, zorluk eğrisini ve kararlılığı iyileştirmek için anonim oyun olayları Firebase Analytics aracılığıyla toplanabilir.</p>
 
             <h2>5. Çocukların Gizliliği</h2>
             <p>Uygulama 13 yaş altındaki çocuklardan bilerek kişisel veri toplamaz. Bu kapsamda bir veri işlendiğini düşünüyorsanız bizimle iletişime geçebilirsiniz.</p>
@@ -109,12 +93,12 @@
           </article>
 
           <article id="pol-en" class="policy-doc">
-            <h1 class="section-title" style="font-size:2rem">Block Master — Privacy Policy</h1>
+            <h1 class="section-title" style="font-size:1.95rem">Block Master — Privacy Policy</h1>
             <div class="policy-meta">Last Updated: 2026 &bull; Developer: GammaSystems</div>
             <p>This Privacy Policy explains how <strong>Block Master</strong> handles data when you play our mobile game.</p>
 
             <h2>1. Local Gameplay Storage</h2>
-            <p>Your high scores, unlocked cosmetics, mission progress, language/audio settings, and custom control layouts are stored locally on your device. No account registration or personally identifiable information is required to play.</p>
+            <p>Your high scores, mission progress, language/audio settings, and custom control layouts are stored locally on your device. No account registration or personally identifiable information is required to play.</p>
 
             <h2>2. Advertising &amp; Consent (Google AdMob &amp; UMP / GDPR)</h2>
             <p>Block Master displays optional rewarded videos and limited game-over interstitials via <strong>Google AdMob</strong>. Where required by law (EEA/UK/GDPR), consent is collected at launch via <strong>Google UMP (User Messaging Platform)</strong>.</p>
@@ -123,7 +107,7 @@
             <p>In-app purchases are processed securely by the respective app store billing service and validated via <strong>RevenueCat</strong>. We never access or store your payment card or financial credentials.</p>
 
             <h2>4. Analytics (Firebase Analytics)</h2>
-            <p>Anonymous gameplay telemetry (such as match starts, level progress, and stability diagnostics) may be logged via Firebase Analytics solely to improve game balance and performance.</p>
+            <p>Anonymous gameplay telemetry may be logged via Firebase Analytics solely to improve game balance and stability.</p>
 
             <h2>5. Children's Privacy</h2>
             <p>We do not knowingly collect personal information from children under 13 (or the applicable age of digital consent).</p>
@@ -139,11 +123,13 @@
   <div id="site-footer-mount"></div>
 
   <script src="./js/site-config.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/account.js"></script>
+  <script src="./js/search.js"></script>
   <script src="./js/nav.js"></script>
   <script src="./js/motion.js"></script>
   <script>
     function setPolicyLang(lang) {
-      document.documentElement.lang = lang;
       document.getElementById('pol-tr').classList.toggle('active', lang === 'tr');
       document.getElementById('pol-en').classList.toggle('active', lang === 'en');
       document.getElementById('pol-btn-tr').classList.toggle('active', lang === 'tr');

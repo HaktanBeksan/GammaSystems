@@ -1,78 +1,108 @@
 /* ==========================================================================
-   GammaSystems — Merkezi Site & Oyun Kataloğu Yapılandırması
-   Yeni oyun eklemek veya gerçek mağaza/indirme linklerini ve e-postaları
-   tanımlamak için yalnızca bu dosyayı güncellemeniz yeterlidir.
+   GammaSystems — Merkezi Site, Oyun Kataloğu, Tema ve Reklam Yapılandırması
    ========================================================================== */
 
 window.GAMMA_CONFIG = {
   studioName: 'GammaSystems',
   year: 2026,
 
-  // İdarelik demo iletişim bilgileri — tam sürüme geçerken gerçek adreslerle değiştirin
+  // İdarelik demo iletişim adresleri (tam sürümde gerçek adreslerle güncellenecek)
   contacts: {
     general: {
-      label: 'Genel İletişim',
       email: 'iletisim@gammasystems.demo',
-      note: 'Demo e-posta — tam sürümde güncellenecek',
     },
     support: {
-      label: 'Oyuncu Desteği',
       email: 'destek@gammasystems.demo',
-      note: 'Demo e-posta — teknik destek ve geri bildirimler için',
     },
     privacy: {
-      label: 'Gizlilik & Veri Talepleri',
       email: 'gizlilik@gammasystems.demo',
-      note: 'Demo e-posta — gizlilik politikası ve veri hakları için',
     },
   },
 
-  // Ana site için değiştirilebilir tema seçenekleri
+  // Ana sayfa için 5 standart site teması (oyun sayfalarını etkilemez)
   siteThemes: [
-    { id: 'light', label: 'Aydınlık', dot: '#F5F5F7' },
-    { id: 'dark', label: 'Gece', dot: '#16181D' },
-    { id: 'warm', label: 'Sıcak Taş', dot: '#EAE5DA' },
+    { id: 'light', nameKey: 'themeLight', dot: '#F5F5F7', accent: '#0071E3' },
+    { id: 'dark', nameKey: 'themeDark', dot: '#131518', accent: '#2997FF' },
+    { id: 'warm', nameKey: 'themeWarm', dot: '#EAE5DA', accent: '#0A66C2' },
+    { id: 'nordic', nameKey: 'themeNordic', dot: '#0F1B2E', accent: '#38BDF8' },
+    { id: 'sage', nameKey: 'themeSage', dot: '#DCE8E2', accent: '#0F766E' },
   ],
 
-  // Oyun Kataloğu — Her oyun kendi sayfasına ve kendi ana tema renklerine sahiptir
+  // Gelecekte dış reklam ağı bağlamak için hazır yapılandırma
+  // adNetworkEnabled: false iken site ile uyumlu oyun & stüdyo döngüsü gösterilir
+  adSlots: {
+    adNetworkEnabled: false,
+    rotationIntervalMs: 6500,
+    houseSlides: [
+      {
+        id: 'bm-apk',
+        badgeKey: 'adHouseGame',
+        titleKey: 'adSlideBmTitle',
+        descKey: 'adSlideBmDesc',
+        ctaKey: 'btnDirectDownload',
+        href: 'https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk',
+        externalDownload: true,
+        iconPath: 'assets/images/block-master-icon.png',
+        accent: '#FF5E45',
+      },
+      {
+        id: 'bm-play',
+        badgeKey: 'adHouseFeature',
+        titleKey: 'adSlideModesTitle',
+        descKey: 'adSlideModesDesc',
+        ctaKey: 'btnViewGame',
+        href: 'games/block-master.html',
+        externalDownload: false,
+        iconPath: 'assets/images/block-master-icon.png',
+        accent: '#38BDF8',
+      },
+      {
+        id: 'gs-roadmap',
+        badgeKey: 'adHouseStudio',
+        titleKey: 'adSlideRoadmapTitle',
+        descKey: 'adSlideRoadmapDesc',
+        ctaKey: 'navRoadmap',
+        href: 'roadmap.html',
+        externalDownload: false,
+        iconPath: '',
+        accent: '#0071E3',
+      },
+    ],
+  },
+
+  // Aktif Oyun Kataloğu — Oyun Temaları menüsü buradan otomatik beslenir
   games: [
     {
       id: 'block-master',
+      themeId: 'game-block-master',
       name: 'Block Master',
       version: '1.0.0',
-      genre: 'Blok Bulmaca • Arcade • 1v1 Düello',
-      shortDesc: 'BLAST ve FALL modları, sunucusuz 1v1 Bluetooth düellosu ve 8 farklı blok temasıyla taktil mobil bulmaca oyunu.',
       pagePath: 'games/block-master.html',
       iconPath: 'assets/images/block-master-icon.png',
-      themeName: 'Block Master — Safir & Mercan',
-      themeSwatches: ['#0F2040', '#2563EB', '#FF5E45', '#FBBF24', '#18C479'],
-
-      // Gerçek mağaza veya doğrudan indirme linkleri hazır olduğunda URL alanlarını doldurun.
-      // URL boş ('') bırakıldığında buton sahte kırık linke gitmez; indirme bilgi penceresini açar.
+      themeSwatches: ['#0F2040', '#2563EB', '#FF5E45', '#FBBF24'],
+      // Oyun içi oynanışa odaklı temel 4 özellik (gereksiz kozmetik/tema detayı yok)
+      coreFeatureKeys: ['bmFeatBlast', 'bmFeatFall', 'bmFeat1v1', 'bmFeatQuests'],
       downloads: {
         androidPlay: {
-          platform: 'Android — Google Play',
-          status: 'Yayın Hazırlığında',
-          buttonLabel: 'Google Play ile İndir',
-          url: '', // Örn: 'https://play.google.com/store/apps/details?id=com.blockmaster.puzzle'
+          platformKey: 'dlAndroidTitle',
+          statusKey: 'statusPreparing',
+          url: '',
           isDirectFile: false,
-          details: 'Block Master (v1.0.0) Capacitor Android projesi hazır durumda. Google Play Store kapalı test ve canlı yayın bağlantısı aktif olduğunda bu buton sizi doğrudan mağaza sayfasına yönlendirecektir.',
+          detailsKey: 'dlAndroidModal',
         },
         iosAppStore: {
-          platform: 'iOS — App Store',
-          status: 'Yayın Hazırlığında',
-          buttonLabel: 'App Store ile İndir',
-          url: '', // Örn: 'https://apps.apple.com/app/id0000000000'
+          platformKey: 'dlIosTitle',
+          statusKey: 'statusPreparing',
+          url: '',
           isDirectFile: false,
-          details: 'Block Master, native iOS (Xcode / Capacitor 9 Swift) ve Apple MultipeerConnectivity (Bluetooth + Yakın Wi-Fi 1v1) desteğiyle hazırlanmıştır. App Store yayını açıldığında bu buton doğrudan mağazaya yönlendirir.',
+          detailsKey: 'dlIosModal',
         },
         directDownload: {
-          platform: 'Doğrudan İndirme (Android APK)',
-          status: 'Android APK • İndirmeye Hazır',
-          buttonLabel: 'Doğrudan İndir',
+          platformKey: 'dlDirectTitle',
+          statusKey: 'statusReadyApk',
           url: 'https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk',
           isDirectFile: true,
-          details: 'Block Master Android kurulum paketi (BlockMaster-debug.2.apk) GitHub Releases üzerinden doğrudan indirilir.',
+          detailsKey: 'dlDirectModal',
         },
       },
     },

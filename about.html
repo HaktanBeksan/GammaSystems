@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hakkımızda — GammaSystems</title>
-  <meta name="description" content="GammaSystems hakkında bilgiler. Bu bölüm gerçek stüdyo bilgileri paylaşıldığında güncellenecektir." />
+  <meta name="description" content="GammaSystems hakkında bilgiler. Gerçek stüdyo bilgileri paylaşıldığında güncellenecektir." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='%231D1D1F'/%3E%3Cpath d='M8.2 8.2H15.8M8.2 8.2V15.8' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='14.6' cy='14.6' r='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,10 +20,10 @@
     <section class="page-hero">
       <div class="container">
         <div class="section-head hero-enter" style="margin-bottom:0">
-          <div class="eyebrow">Hakkımızda</div>
+          <div class="eyebrow" data-i18n="aboutEyebrow">Hakkımızda</div>
           <h1 class="display-title">GammaSystems</h1>
-          <p class="lead-copy">
-            Stüdyo bilgileri şu an için boş bırakılmıştır. Gerçek bilgiler sağlandığında bu sayfa doğrudan güncellenecektir.
+          <p class="lead-copy" data-i18n="aboutLead">
+            Stüdyo bilgileri şu an için boş bırakılmıştır. Gerçek bilgiler sağlandığında bu sayfa güncellenecektir.
           </p>
         </div>
       </div>
@@ -32,33 +32,32 @@
     <section class="section-pad" id="bilgiler">
       <div class="container">
         <div class="empty-state-card reveal">
-          <h2>Bilgiler Bölümü Hazır Bekliyor</h2>
-          <p>
-            Sahte veya uydurma bilgi kullanılmaması için bu alan şimdilik boş bırakıldı.
-            Stüdyo hikâyesi, ekip tanıtımı ve vizyon metinleri hazır olduğunda buraya eklenecektir.
+          <h2 data-i18n="aboutEmptyTitle">Bilgiler Bölümü Hazır Bekliyor</h2>
+          <p data-i18n="aboutEmptyDesc">
+            Sahte bilgi kullanılmaması için bu alan şimdilik boş bırakıldı. Gerçek stüdyo hikâyesi, ekip ve vizyon bilgileri hazır olduğunda eklenecektir.
           </p>
 
           <div class="slot-grid">
             <div class="slot-box">
-              <span class="slot-tag">Boş Alan 01</span>
-              <h3>Stüdyo Hikâyesi</h3>
-              <p>Kuruluş ve odak alanları eklendiğinde burada görünecek.</p>
+              <span class="slot-tag" data-i18n="aboutSlot1Tag">Alan 01</span>
+              <h3 data-i18n="aboutSlot1Title">Stüdyo Hikâyesi</h3>
+              <p data-i18n="aboutSlot1Desc">Kuruluş ve odak alanları eklendiğinde burada yer alacak.</p>
             </div>
             <div class="slot-box">
-              <span class="slot-tag">Boş Alan 02</span>
-              <h3>Ekip</h3>
-              <p>Geliştirici ve tasarımcı bilgileri paylaşıldığında burada yer alacak.</p>
+              <span class="slot-tag" data-i18n="aboutSlot2Tag">Alan 02</span>
+              <h3 data-i18n="aboutSlot2Title">Ekip</h3>
+              <p data-i18n="aboutSlot2Desc">Geliştirici ve tasarımcı bilgileri paylaşıldığında eklenecek.</p>
             </div>
             <div class="slot-box">
-              <span class="slot-tag">Boş Alan 03</span>
-              <h3>Vizyon &amp; Projeler</h3>
-              <p>GammaSystems yol haritası ve yeni oyun duyuruları için ayrıldı.</p>
+              <span class="slot-tag" data-i18n="aboutSlot3Tag">Alan 03</span>
+              <h3 data-i18n="aboutSlot3Title">Vizyon</h3>
+              <p data-i18n="aboutSlot3Desc">GammaSystems uzun vadeli hedefleri için ayrıldı.</p>
             </div>
           </div>
 
-          <div style="margin-top:34px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
-            <a href="./games/block-master.html" class="btn btn-primary">Block Master'ı İncele</a>
-            <a href="./help.html#iletisim" class="btn btn-secondary">İletişim (Demo)</a>
+          <div style="margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+            <a href="./games/block-master.html" class="btn btn-primary" data-i18n="btnViewGame">Oyunu İncele</a>
+            <a href="./roadmap.html" class="btn btn-secondary" data-i18n="navRoadmap">Gelecek Planlarımız</a>
           </div>
         </div>
       </div>
@@ -68,6 +67,9 @@
   <div id="site-footer-mount"></div>
 
   <script src="./js/site-config.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/account.js"></script>
+  <script src="./js/search.js"></script>
   <script src="./js/nav.js"></script>
   <script src="./js/motion.js"></script>
 </body>
