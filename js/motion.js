@@ -105,24 +105,41 @@
   });
 
   document.querySelectorAll('[data-download-key]').forEach((btn) => {
+    const gameId = btn.getAttribute('data-game-id') || 'block-master';
+    const dlKey = btn.getAttribute('data-download-key');
+    const game = window.GAMMA_CONFIG?.games.find((g) => g.id === gameId);
+    const entry = game?.downloads?.[dlKey];
+
+    // <a> bağlantısıysa href bilgisini site-config.js ile otomatik eşle
+    if (btn.tagName === 'A' && entry?.url && entry.url.trim() !== '') {
+      btn.setAttribute('href', entry.url);
+      if (entry.isDirectFile) {
+        btn.setAttribute('download', '');
+      }
+    }
+
     btn.addEventListener('click', (e) => {
-      const gameId = btn.getAttribute('data-game-id') || 'block-master';
-      const dlKey = btn.getAttribute('data-download-key');
-      const game = window.GAMMA_CONFIG?.games.find((g) => g.id === gameId);
-      const entry = game?.downloads?.[dlKey];
       if (!entry) return;
 
       // Gerçek mağaza/dosya bağlantısı tanımlanmışsa doğrudan yönlendir veya indir
       if (entry.url && entry.url.trim() !== '') {
         if (entry.isDirectFile) {
+          window.showGammaToast(`${game.name} indirme başlatılıyor...`);
+          // Yerel <a> etiketi zaten doğrudan indirmeyi başlatır; çift indirmeyi önle
+          if (btn.tagName === 'A') {
+            return;
+          }
           const link = document.createElement('a');
           link.href = entry.url;
+          link.rel = 'noopener noreferrer';
           link.setAttribute('download', '');
           document.body.appendChild(link);
           link.click();
           link.remove();
-          window.showGammaToast(`${game.name} indirme başlatılıyor...`);
         } else {
+          if (btn.tagName === 'A') {
+            return;
+          }
           window.open(entry.url, '_blank', 'noopener,noreferrer');
         }
         return;

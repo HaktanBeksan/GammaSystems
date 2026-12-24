@@ -67,12 +67,12 @@ window.GAMMA_CONFIG = {
           details: 'Block Master, native iOS (Xcode / Capacitor 9 Swift) ve Apple MultipeerConnectivity (Bluetooth + Yakın Wi-Fi 1v1) desteğiyle hazırlanmıştır. App Store yayını açıldığında bu buton doğrudan mağazaya yönlendirir.',
         },
         directDownload: {
-          platform: 'Doğrudan İndirme (APK / PWA)',
-          status: 'Kurulum Paketi / Web',
+          platform: 'Doğrudan İndirme (Android APK)',
+          status: 'Android APK • İndirmeye Hazır',
           buttonLabel: 'Doğrudan İndir',
-          url: '', // Örn: '../downloads/BlockMaster-v1.0.0.apk' veya canlı PWA URL'si
+          url: 'https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk',
           isDirectFile: true,
-          details: 'İmzalı Android APK paketi veya canlı Web PWA sürümü sunucuya yüklendiğinde bu buton üzerinden doğrudan indirme veya tarayıcıda tam ekran PWA kurulumu başlatılacaktır.',
+          details: 'Block Master Android kurulum paketi (BlockMaster-debug.2.apk) GitHub Releases üzerinden doğrudan indirilir.',
         },
       },
     },
