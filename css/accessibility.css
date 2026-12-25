@@ -470,8 +470,8 @@ html[data-a11y-contrast='high'] .btn-secondary,
 html[data-a11y-contrast='high'] .pillar-card,
 html[data-a11y-contrast='high'] .compact-game-card,
 html[data-a11y-contrast='high'] .roadmap-callout,
-html[data-a11y-contrast='high'] .promo-slot-card,
-html[data-a11y-contrast='high'] .ad-rail-card,
+html[data-a11y-contrast='high'] .promo-slot-wrap,
+html[data-a11y-contrast='high'] .ad-rail,
 html[data-a11y-contrast='high'] .faq-item,
 html[data-a11y-contrast='high'] .drawer-acc-group {
   border-width: 2px !important;
@@ -536,7 +536,7 @@ html[data-a11y-cvd='protanopia'] main,
 html[data-a11y-cvd='protanopia'] .site-footer,
 html[data-a11y-cvd='protanopia'] .site-header,
 html[data-a11y-cvd='protanopia'] .nav-curtain,
-html[data-a11y-cvd='protanopia'] .ad-rail-card,
+html[data-a11y-cvd='protanopia'] .ad-rail-inner,
 html[data-a11y-cvd='protanopia'] .modal-card {
   filter: url(#gamma-cvd-protanopia);
 }
@@ -545,7 +545,7 @@ html[data-a11y-cvd='deuteranopia'] main,
 html[data-a11y-cvd='deuteranopia'] .site-footer,
 html[data-a11y-cvd='deuteranopia'] .site-header,
 html[data-a11y-cvd='deuteranopia'] .nav-curtain,
-html[data-a11y-cvd='deuteranopia'] .ad-rail-card,
+html[data-a11y-cvd='deuteranopia'] .ad-rail-inner,
 html[data-a11y-cvd='deuteranopia'] .modal-card {
   filter: url(#gamma-cvd-deuteranopia);
 }
@@ -554,7 +554,7 @@ html[data-a11y-cvd='tritanopia'] main,
 html[data-a11y-cvd='tritanopia'] .site-footer,
 html[data-a11y-cvd='tritanopia'] .site-header,
 html[data-a11y-cvd='tritanopia'] .nav-curtain,
-html[data-a11y-cvd='tritanopia'] .ad-rail-card,
+html[data-a11y-cvd='tritanopia'] .ad-rail-inner,
 html[data-a11y-cvd='tritanopia'] .modal-card {
   filter: url(#gamma-cvd-tritanopia);
 }
@@ -563,7 +563,7 @@ html[data-a11y-cvd='monochrome'] main,
 html[data-a11y-cvd='monochrome'] .site-footer,
 html[data-a11y-cvd='monochrome'] .site-header,
 html[data-a11y-cvd='monochrome'] .nav-curtain,
-html[data-a11y-cvd='monochrome'] .ad-rail-card,
+html[data-a11y-cvd='monochrome'] .ad-rail-inner,
 html[data-a11y-cvd='monochrome'] .modal-card {
   filter: grayscale(100%) contrast(1.12);
 }

@@ -1,10 +1,10 @@
 /* ==========================================================================
-   GammaGames (GG) — Geleceğe Hazır Reklam & Stüdyo Haber/Vitrin Motoru
+   GammaGames (GG) — Standart Boydan Boya Reklam & Stüdyo Vitrin Motoru
    Destekler:
-     1. Anasayfa Sol & Sağ Sabit Kenar Şeritleri ([data-ad-rail="left"|"right"])
-     2. Sayfa İçi Yatay Vitrin Şeridi ([data-ad-slot="..."])
-   Harici reklam tanımlıysa onu, yoksa oyun ve site haberlerini uyumlu özel
-   görsellerle sakin ve profesyonel biçimde döndürür.
+     1. Anasayfa Sol & Sağ Boydan Boya Skyscraper Sütunları ([data-ad-rail])
+     2. Sayfa İçi Tam Genişlik Yatay Vitrin Şeridi ([data-ad-slot])
+   Gerçek harici reklam tanımlıysa onu, yoksa oyun/stüdyo haber ve görsellerini
+   sade, profesyonel ve erişilebilir şekilde döndürür.
    ========================================================================== */
 
 (function () {
@@ -15,13 +15,17 @@
   const adCfg = window.GAMMA_CONFIG.adSlots;
   const t = (k) => (window.GAMMA_I18N ? window.GAMMA_I18N.t(k) : k);
 
-  /* Crisp curated mini-artwork headers for each house news/game card */
+  /* Tall editorial skyscraper poster artworks tailored to full-height side columns */
   function renderRailArtwork(slide) {
     if (slide.visual === 'bm-beta') {
       return `
         <div class="rail-art rail-art-bm">
           <div class="rail-art-glow"></div>
-          <img src="${resolvePath(slide.iconPath)}" alt="Block Master" class="rail-art-icon" width="44" height="44" />
+          <img src="${resolvePath(slide.iconPath)}" alt="Block Master" class="rail-art-icon" width="58" height="58" />
+          <div class="rail-art-bm-word" aria-hidden="true">
+            <span>BLOCK</span>
+            <span>MASTER</span>
+          </div>
           <span class="rail-art-pill">BETA v1.1.1</span>
         </div>
       `;
@@ -42,6 +46,14 @@
             <span style="background:#FBBF24"></span>
             <span style="background:#38BDF8"></span>
             <span style="background:#2563EB"></span>
+            <span style="background:#18C479"></span>
+            <span class="empty"></span>
+            <span style="background:#FF5E45"></span>
+            <span style="background:#FBBF24"></span>
+            <span style="background:#2563EB"></span>
+            <span style="background:#38BDF8"></span>
+            <span style="background:#FF5E45"></span>
+            <span class="empty"></span>
           </div>
           <span class="rail-art-pill rail-pill-sky">BLAST &bull; FALL &bull; 1v1</span>
         </div>
@@ -50,12 +62,13 @@
     if (slide.visual === 'bm-online') {
       return `
         <div class="rail-art rail-art-online" aria-hidden="true">
-          <svg width="86" height="48" viewBox="0 0 86 48" fill="none">
-            <path d="M18 30 C 32 10, 54 10, 68 30" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
-            <path d="M18 30 C 34 38, 52 38, 68 30" stroke="#18C479" stroke-width="1.6" stroke-opacity="0.7" stroke-linecap="round"/>
-            <circle cx="18" cy="30" r="7" fill="#2563EB" stroke="#BAE6FD" stroke-width="1.6"/>
-            <circle cx="43" cy="14" r="5" fill="#18C479" stroke="#D1FAE5" stroke-width="1.4"/>
-            <circle cx="68" cy="30" r="7" fill="#FF5E45" stroke="#FED7AA" stroke-width="1.6"/>
+          <svg width="112" height="106" viewBox="0 0 112 106" fill="none">
+            <circle cx="56" cy="53" r="40" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M26 70 C 42 26, 70 26, 86 70" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+            <path d="M26 70 C 46 84, 66 84, 86 70" stroke="#18C479" stroke-width="1.8" stroke-opacity="0.75" stroke-linecap="round"/>
+            <circle cx="26" cy="70" r="10" fill="#2563EB" stroke="#BAE6FD" stroke-width="1.8"/>
+            <circle cx="56" cy="24" r="7" fill="#18C479" stroke="#D1FAE5" stroke-width="1.6"/>
+            <circle cx="86" cy="70" r="10" fill="#FF5E45" stroke="#FED7AA" stroke-width="1.8"/>
           </svg>
           <span class="rail-art-pill rail-pill-emerald">ONLINE 1v1</span>
         </div>
@@ -65,35 +78,38 @@
       return `
         <div class="rail-art rail-art-studio" aria-hidden="true">
           <div class="rail-art-gg">GG</div>
-          <div class="rail-art-steps">
+          <div class="rail-art-vsteps">
             <span class="done"></span>
-            <span class="line"></span>
+            <span class="vline"></span>
             <span class="active"></span>
-            <span class="line"></span>
+            <span class="vline"></span>
             <span></span>
           </div>
+          <span class="rail-art-pill rail-pill-neutral">GAMMAGAMES</span>
         </div>
       `;
     }
     if (slide.visual === 'gg-themes') {
       return `
         <div class="rail-art rail-art-themes" aria-hidden="true">
-          <div class="rail-orbs">
-            <span style="background:#0071E3"></span>
-            <span style="background:#0F766E"></span>
-            <span style="background:#D95B26"></span>
-            <span style="background:#C92A57"></span>
-            <span style="background:#A78BFA"></span>
-            <span style="background:#F59E0B"></span>
+          <div class="rail-theme-stack">
+            <span style="background:#F5F5F7"></span>
+            <span style="background:#131518"></span>
+            <span style="background:#E2F1F8"></span>
+            <span style="background:#151026"></span>
+            <span style="background:#F7E7DA"></span>
+            <span style="background:#1D1814"></span>
+            <span style="background:#F5E4EA"></span>
+            <span style="background:#0F1B2E"></span>
           </div>
-          <span class="rail-art-pill rail-pill-neutral">10+ TEMA &bull; 11 DİL</span>
+          <span class="rail-art-pill rail-pill-neutral">10 TEMA &bull; 11 DİL</span>
         </div>
       `;
     }
     return `
       <div class="rail-art rail-art-a11y" aria-hidden="true">
         <div class="rail-a11y-emblem">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="4.5" r="2"></circle>
             <path d="M5 9.5l7 1.5 7-1.5"></path>
             <path d="M12 11v5"></path>
@@ -109,28 +125,31 @@
     const label = adObj.label || t('adBadge');
     if (adObj.html) {
       return `
-        <div class="${isRail ? 'ad-rail-card' : 'promo-slot-card'}">
-          <div class="ad-rail-top"><span class="promo-slot-badge">${label}</span></div>
+        <div class="${isRail ? 'ad-rail-inner' : 'promo-slot-card'}">
+          <div class="ad-rail-top"><span class="ad-rail-kicker">${label}</span></div>
           <div class="external-ad-body">${adObj.html}</div>
         </div>
       `;
     }
     return `
-      <a class="${isRail ? 'ad-rail-card' : 'promo-slot-card'}" href="${adObj.href || '#'}" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="ad-rail-top"><span class="promo-slot-badge">${label}</span></div>
-        ${adObj.imageUrl ? `<img src="${adObj.imageUrl}" alt="${adObj.alt || label}" class="external-ad-img" />` : ''}
+      <a class="${isRail ? 'ad-rail-inner' : 'promo-slot-card'}" href="${adObj.href || '#'}" target="_blank" rel="noopener noreferrer sponsored">
+        <div class="ad-rail-top"><span class="ad-rail-kicker">${label}</span></div>
+        <div class="external-ad-body">
+          ${adObj.imageUrl ? `<img src="${adObj.imageUrl}" alt="${adObj.alt || label}" class="external-ad-img" />` : ''}
+        </div>
         ${adObj.title ? `<div class="ad-rail-title">${adObj.title}</div>` : ''}
       </a>
     `;
   }
 
   /* ========================================================================
-     1. Left & Right Minimal Homepage Side Rails
+     1. Full-Height Standard Left & Right Homepage Skyscraper Ad Columns
      ======================================================================== */
   const rails = Array.from(document.querySelectorAll('[data-ad-rail]'));
   rails.forEach((railEl) => {
     const side = railEl.getAttribute('data-ad-rail');
     const slotKey = side === 'right' ? 'home-right' : 'home-left';
+    const hiddenClass = side === 'right' ? 'rail-right-hidden' : 'rail-left-hidden';
     const slides = side === 'right' ? (adCfg.rightRailSlides || []) : (adCfg.leftRailSlides || []);
     const externalAd = adCfg.adNetworkEnabled ? adCfg.externalAds?.[slotKey] : null;
     if (!externalAd && !slides.length) return;
@@ -143,10 +162,12 @@
     function renderRail() {
       if (dismissed) {
         railEl.classList.add('is-dismissed');
+        document.documentElement.classList.add(hiddenClass);
         railEl.innerHTML = '';
         return;
       }
       railEl.classList.remove('is-dismissed');
+      document.documentElement.classList.remove(hiddenClass);
 
       if (externalAd) {
         railEl.innerHTML = renderExternalAd(externalAd, true);
@@ -156,6 +177,7 @@
       const slide = slides[idx % slides.length];
       const href = resolvePath(slide.href);
       const isAction = Boolean(slide.action);
+      const chips = (slide.highlightKeys || []).map((k) => `<span class="ad-rail-chip">${t(k)}</span>`).join('');
 
       const transitionTarget =
         isAction || slide.externalDownload
@@ -167,7 +189,7 @@
               : '';
 
       railEl.innerHTML = `
-        <div class="ad-rail-card" data-rail-slide="${slide.id}">
+        <div class="ad-rail-inner" data-rail-slide="${slide.id}">
           <div class="ad-rail-top">
             <span class="ad-rail-kicker">${t('adRailLabel')}</span>
             <button type="button" class="rail-dismiss-btn" aria-label="${t('adRailHide')}" title="${t('adRailHide')}">
@@ -181,26 +203,30 @@
             <div class="ad-rail-tag" style="color:${slide.accent}">${t(slide.badgeKey)}</div>
             <div class="ad-rail-title">${t(slide.titleKey)}</div>
             <p class="ad-rail-desc">${t(slide.descKey)}</p>
+            ${chips ? `<div class="ad-rail-highlights">${chips}</div>` : ''}
           </div>
 
           <div class="ad-rail-foot">
             ${
               isAction
-                ? `<button type="button" class="ad-rail-cta" data-rail-action="${slide.action}">${t(slide.ctaKey)} &rarr;</button>`
+                ? `<button type="button" class="ad-rail-cta-btn" data-rail-action="${slide.action}">${t(slide.ctaKey)} &rarr;</button>`
                 : `<a
                     href="${href}"
                     ${transitionTarget}
                     ${slide.externalDownload ? `download="${slide.downloadName || 'BlockMaster-Beta.apk'}" rel="noopener noreferrer"` : ''}
-                    class="ad-rail-cta"
+                    class="ad-rail-cta-btn"
                   >${t(slide.ctaKey)} &rarr;</a>`
             }
-            <div class="ad-rail-dots" role="tablist" aria-label="${t('adRailLabel')}">
-              ${slides
-                .map(
-                  (_, i) =>
-                    `<button type="button" class="rail-dot ${i === idx ? 'active' : ''}" data-rail-idx="${i}" aria-label="Haber ${i + 1}"></button>`
-                )
-                .join('')}
+            <div class="ad-rail-meta-row">
+              <span class="ad-rail-brand-foot">GammaGames &bull; GG</span>
+              <div class="ad-rail-dots" role="tablist" aria-label="${t('adRailLabel')}">
+                ${slides
+                  .map(
+                    (_, i) =>
+                      `<button type="button" class="rail-dot ${i === idx ? 'active' : ''}" data-rail-idx="${i}" aria-label="Haber ${i + 1}"></button>`
+                  )
+                  .join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -244,7 +270,6 @@
     railEl.addEventListener('focusout', () => { paused = false; });
 
     renderRail();
-    // Stagger right rail so left and right never change simultaneously
     if (side === 'right') {
       setTimeout(resetRailTimer, Math.round((adCfg.rotationIntervalMs || 7200) * 0.5));
     } else {
@@ -255,7 +280,7 @@
   });
 
   /* ========================================================================
-     2. Inline Horizontal Ad / Studio Showcase Strip (Responsive Fallback + Mid)
+     2. Full-Bleed Horizontal Mid-Page Ad / Studio Showcase Band
      ======================================================================== */
   const slots = Array.from(document.querySelectorAll('[data-ad-slot]'));
   const slides = adCfg.houseSlides || [];
