@@ -95,8 +95,9 @@
       'wheel',
       (e) => {
         if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+        if (window.GAMMA_A11Y?.isReducedMotion?.()) return;
         if (document.documentElement.classList.contains('is-card-exiting')) return;
-        if (document.querySelector('.modal-overlay.is-open, .settings-drawer.is-open')) return;
+        if (document.querySelector('.modal-overlay.is-open, .settings-drawer.is-open, .a11y-panel.is-open')) return;
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2) return;
 
         let raw = e.deltaY;
@@ -144,6 +145,12 @@
       const destY = typeof target === 'number'
         ? Math.max(0, Math.min(maxScrollY(), target))
         : getElementTargetY(target);
+
+      if (window.GAMMA_A11Y?.isReducedMotion?.()) {
+        currentY = targetY = destY;
+        window.scrollTo(0, destY);
+        return;
+      }
 
       const startY = window.scrollY || 0;
       const dist = destY - startY;
@@ -285,7 +292,7 @@
 
     function launchCardTransition(sourceCard, targetType, href) {
       if (!href) return;
-      if (isTransitioning) {
+      if (isTransitioning || window.GAMMA_A11Y?.isReducedMotion?.()) {
         window.location.href = href;
         return;
       }
@@ -499,8 +506,9 @@
     }
     el.textContent = msg;
     el.classList.add('is-visible');
+    const duration = window.GAMMA_A11Y?.onToast ? window.GAMMA_A11Y.onToast(msg) : 2800;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+    toastTimer = setTimeout(() => el.classList.remove('is-visible'), duration);
   };
 
   /* ========================================================================

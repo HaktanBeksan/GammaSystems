@@ -35,6 +35,13 @@ GammaGames (GG) Web Sitesi — Hızlı Kullanım Rehberi
   Yap / Hesabı Sil) üst menüdeki Hesap butonunun altında; hesap
   açıldıktan sonra doğrudan buton altından açılır menüyle yönetilir
 - İnce üst kaydırma ilerleme çubuğu ve yumuşak "Yukarı dön" butonu
+- Erişilebilirlik Merkezi (sol alt Erişilebilirlik butonu / Alt+A):
+  Görme (yazı ölçeği %100-%145, yüksek kontrast, okunabilir aralık,
+  okuma kılavuzu, sesli okuma), Renk Körlüğü (Protanopi, Deuteranopi,
+  Tritanopi, Monokrom + renk dışı işaret ve blok sembolleri), Motor
+  (48px+ büyük tıklama alanları, hareketi azaltma, güçlü klavye odağı,
+  büyük imleç, 1.2 sn bekleyerek tıklama) ve İşitme (canlı görsel
+  altyazı çubuğu, görsel uyarı parlaması, uzun bildirim süresi)
 - Site içi anlık arama (Ctrl+K), rahatsız etmeyen döngülü reklam/vitrin
   alanı ve Block Master Beta APK doğrudan indirme bağlantısı
 ============================================================

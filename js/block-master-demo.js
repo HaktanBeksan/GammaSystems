@@ -10,6 +10,8 @@
   if (!ctx) return;
 
   const COLORS = ['#FF5E45', '#FBBF24', '#18C479', '#2563EB', '#38BDF8'];
+  // Scientifically validated Okabe-Ito colorblind-safe palette
+  const CVD_COLORS = ['#E69F00', '#56B4E9', '#009E73', '#F0E442', '#CC79A7'];
   const scoreEl = document.getElementById('bm-demo-score');
   const linesEl = document.getElementById('bm-demo-lines');
   const comboEl = document.getElementById('bm-demo-combo');
@@ -32,7 +34,47 @@
     else ctx.rect(x, y, w, h);
   }
 
-  function paintBlock(x, y, sz, col, flash) {
+  function paintCvdSymbol(cx, cy, r, idx) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(11, 21, 40, 0.82)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.lineWidth = Math.max(1.2, r * 0.24);
+    ctx.beginPath();
+    const s = idx % 5;
+    if (s === 0) {
+      // Circle
+      ctx.arc(cx, cy, r * 0.72, 0, Math.PI * 2);
+    } else if (s === 1) {
+      // Triangle
+      ctx.moveTo(cx, cy - r * 0.8);
+      ctx.lineTo(cx + r * 0.78, cy + r * 0.66);
+      ctx.lineTo(cx - r * 0.78, cy + r * 0.66);
+      ctx.closePath();
+    } else if (s === 2) {
+      // Square
+      ctx.rect(cx - r * 0.62, cy - r * 0.62, r * 1.24, r * 1.24);
+    } else if (s === 3) {
+      // Diamond
+      ctx.moveTo(cx, cy - r * 0.82);
+      ctx.lineTo(cx + r * 0.75, cy);
+      ctx.lineTo(cx, cy + r * 0.82);
+      ctx.lineTo(cx - r * 0.75, cy);
+      ctx.closePath();
+    } else {
+      // Plus / Cross
+      const w = r * 0.32;
+      ctx.rect(cx - w, cy - r * 0.75, w * 2, r * 1.5);
+      ctx.rect(cx - r * 0.75, cy - w, r * 1.5, w * 2);
+    }
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function paintBlock(x, y, sz, colOrIdx, flash) {
+    const cvdOn = Boolean(window.GAMMA_A11Y?.isCvdActive?.());
+    const idx = typeof colOrIdx === 'number' ? colOrIdx % COLORS.length : Math.max(0, COLORS.indexOf(colOrIdx));
+    const col = cvdOn ? CVD_COLORS[idx] : (typeof colOrIdx === 'number' ? COLORS[idx] : colOrIdx);
     const pad = Math.max(1.2, sz * 0.055);
     const bs = sz - pad * 2;
     const rad = Math.max(3, bs * 0.24);
@@ -53,7 +95,11 @@
     ctx.fillStyle = 'rgba(255, 255, 255, 0.40)';
     ctx.fill();
 
-    if (flash > 0.02) {
+    if (cvdOn && bs >= 12) {
+      paintCvdSymbol(bx + bs * 0.5, by + bs * 0.52, bs * 0.26, idx);
+    }
+
+    if (flash > 0.02 && !window.GAMMA_A11Y?.isReducedMotion?.()) {
       rrect(bx, by, bs, bs, rad);
       ctx.fillStyle = `rgba(254, 240, 138, ${Math.min(0.85, flash).toFixed(2)})`;
       ctx.fill();
@@ -133,12 +179,21 @@
       fullCols.forEach((c) => {
         for (let r = 0; r < 8; r++) if (state.grid[r][c] !== -1) state.grid[r][c] = null;
       });
+      const gained = total * 120 * state.combo;
       state.lines += total;
       state.combo = Math.min(8, state.combo + 1);
-      state.score += total * 120 * state.combo;
+      state.score += gained;
       state.flashRows = fullRows;
       state.flashCols = fullCols;
       state.flashAlpha = 1;
+      if (window.GAMMA_A11Y) {
+        const modeTag = mode === 'duel' ? '1v1' : 'BLAST';
+        window.GAMMA_A11Y.caption(
+          `${modeTag}: +${gained} ${t('demoScoreLabel')} • ${total} ${t('demoLinesLabel')} • ${t('demoComboLabel')} x${state.combo}`,
+          t('a11yCcDemoTag')
+        );
+        window.GAMMA_A11Y.flash();
+      }
     } else {
       state.combo = 1;
     }
@@ -467,7 +522,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const stepInterval = mode === 'fall' ? 320 : 1050;
+    const reduced = Boolean(window.GAMMA_A11Y?.isReducedMotion?.());
+    const stepInterval = mode === 'fall' ? (reduced ? 680 : 320) : (reduced ? 1850 : 1050);
     if (autoPlay && now - lastTick >= stepInterval) {
       lastTick = now;
       if (mode === 'blast') stepBlast(blast);
@@ -511,6 +567,7 @@
       mode = btn.getAttribute('data-demo-mode') || 'blast';
       tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
       syncHud();
+      window.GAMMA_A11Y?.caption?.(`${btn.textContent?.trim() || mode} — ${hintEl?.textContent || ''}`, t('a11yCcDemoTag'));
     });
   });
 

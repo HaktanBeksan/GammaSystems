@@ -747,6 +747,7 @@
   function openDrawer() {
     closeLangMenu();
     closeAccountMenu();
+    window.GAMMA_A11Y?.close?.();
     drawerOpen = true;
     document.getElementById('settings-drawer')?.classList.add('is-open');
     document.getElementById('settings-drawer')?.setAttribute('aria-hidden', 'false');

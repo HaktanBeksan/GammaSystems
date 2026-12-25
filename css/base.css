@@ -807,10 +807,12 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 .drawer-scroll {
   padding: 12px;
   overflow-y: auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+.drawer-scroll > * { flex-shrink: 0; }
 
 /* Compact Collapsible Accordion Group */
 .drawer-acc-group {

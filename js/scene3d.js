@@ -196,11 +196,22 @@
     const lightLen = Math.hypot(...lightDir);
     const L = lightDir.map((v) => v / lightLen);
 
+    let rafId = null;
+    const isReduced = () => Boolean(prefersReduced || window.GAMMA_A11Y?.isReducedMotion?.());
+
     function drawFrame(nowMs) {
-      const t = prefersReduced ? 0 : nowMs * 0.001;
-      smoothScroll += (targetScroll - smoothScroll) * 0.085;
-      smoothPtrX += (ptrX - smoothPtrX) * 0.06;
-      smoothPtrY += (ptrY - smoothPtrY) * 0.06;
+      rafId = null;
+      const reduced = isReduced();
+      const t = reduced ? 0 : nowMs * 0.001;
+      if (reduced) {
+        smoothScroll = 0;
+        smoothPtrX = 0;
+        smoothPtrY = 0;
+      } else {
+        smoothScroll += (targetScroll - smoothScroll) * 0.085;
+        smoothPtrX += (ptrX - smoothPtrX) * 0.06;
+        smoothPtrY += (ptrY - smoothPtrY) * 0.06;
+      }
 
       ctx.clearRect(0, 0, width, height);
 
@@ -357,12 +368,20 @@
         ctx.stroke();
       });
 
-      if (!prefersReduced) {
-        requestAnimationFrame(drawFrame);
+      if (!isReduced()) {
+        rafId = requestAnimationFrame(drawFrame);
       }
     }
 
-    requestAnimationFrame(drawFrame);
+    function scheduleScene() {
+      if (!rafId) rafId = requestAnimationFrame(drawFrame);
+    }
+
+    window.GAMMA_A11Y?.onChange?.(() => {
+      scheduleScene();
+    });
+
+    scheduleScene();
   }
 
   canvases.forEach(initScene);

@@ -107,6 +107,13 @@
         action: 'open-lang',
         keywords: 'dil language türkçe english español français arabic chinese hindi',
       },
+      {
+        title: t('a11yTitle'),
+        desc: t('a11ySearchDesc'),
+        tag: t('a11yLabel'),
+        action: 'open-a11y',
+        keywords: 'erişilebilirlik accessibility görme işitme motor renk körü protanopi deuteranopi tritanopi kontrast sesli oku altyazı dwell',
+      },
     ];
   }
 
@@ -190,6 +197,7 @@
           if (act === 'open-account' && window.GAMMA_ACCOUNT) window.GAMMA_ACCOUNT.open();
           if (act === 'open-drawer' && window.GAMMA_NAV) window.GAMMA_NAV.openDrawer();
           if (act === 'open-lang' && window.GAMMA_NAV) window.GAMMA_NAV.openLangMenu();
+          if (act === 'open-a11y' && window.GAMMA_A11Y) window.GAMMA_A11Y.open();
         });
       });
 

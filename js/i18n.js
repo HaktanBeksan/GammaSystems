@@ -364,6 +364,73 @@
     toastDeleted: 'Demo hesap kalıcı olarak silindi.',
     toastNotifSaved: 'Bildirim tercihleri güncellendi.',
     toastNotifSent: 'GammaGames (GG): Block Master Beta indirmeye hazır!',
+
+    // Accessibility (Erişilebilirlik)
+    a11yLabel: 'Erişilebilirlik',
+    a11yTitle: 'Erişilebilirlik Merkezi',
+    a11ySkipContent: 'Ana içeriğe atla',
+    a11yReset: 'Sıfırla',
+    a11yEnabled: 'Açık',
+    a11yQuickProfiles: 'Hızlı Profiller',
+    a11yPresetVision: 'Görme',
+    a11yPresetVisionSub: 'Büyük yazı & kontrast',
+    a11yPresetCvd: 'Renk Körü',
+    a11yPresetCvdSub: 'Renk filtresi & sembol',
+    a11yPresetMotor: 'Motor',
+    a11yPresetMotorSub: '48px hedef & sakin UI',
+    a11yPresetHearing: 'İşitme',
+    a11yPresetHearingSub: 'Altyazı & görsel uyarı',
+    a11yCatVision: 'Görme Desteği',
+    a11yTextSize: 'Yazı Boyutu',
+    a11yHighContrast: 'Yüksek Kontrast',
+    a11yHighContrastDesc: 'Net siyah/beyaz yüzeyler ve kalın kenarlıklar.',
+    a11yReadableSpacing: 'Okunabilir Aralık',
+    a11yReadableSpacingDesc: 'Geniş harf/satır aralığı ve altı çizili bağlantılar.',
+    a11yReadingGuide: 'Okuma Kılavuzu',
+    a11yReadingGuideDesc: 'İmleci izleyen yatay odak çizgisi gösterir.',
+    a11yClickToRead: 'Tıklananı Sesli Oku',
+    a11yClickToReadDesc: 'Tıklanan veya odaklanılan metinleri seslendirir.',
+    a11yReadPage: 'Sayfayı Sesli Oku',
+    a11yStopReading: 'Okumayı Durdur',
+    a11yCatCvd: 'Renk Körlüğü',
+    a11yCvdNone: 'Normal (Kapalı)',
+    a11yCvdNoneSub: 'Standart renkler',
+    a11yCvdProtan: 'Protanopi',
+    a11yCvdProtanSub: 'Kırmızı zayıflığı',
+    a11yCvdDeutan: 'Deuteranopi',
+    a11yCvdDeutanSub: 'Yeşil zayıflığı',
+    a11yCvdTritan: 'Tritanopi',
+    a11yCvdTritanSub: 'Mavi-sarı zayıflığı',
+    a11yCvdMono: 'Monokrom',
+    a11yCvdMonoSub: 'Gri tonlama & kontrast',
+    a11yCvdShapes: 'Renk Dışı İşaret & Semboller',
+    a11yCvdShapesDesc: 'Bağlantı çizgisi, net çerçeveler ve oyun bloklarında şekil sembolleri.',
+    a11yCatMotor: 'Motor & Hareket Desteği',
+    a11yLargeTargets: 'Büyük Tıklama Alanları',
+    a11yLargeTargetsDesc: 'Tüm buton ve bağlantıları en az 48px yapar, kartları açık tutar.',
+    a11yReduceMotion: 'Hareketi & Animasyonu Azalt',
+    a11yReduceMotionDesc: '3D blok hareketi, kaydırma ivmesi ve geçiş animasyonlarını durdurur.',
+    a11yStrongFocus: 'Güçlü Klavye Odağı',
+    a11yStrongFocusDesc: 'Tab ile gezinirken belirgin çift çerçeve gösterir.',
+    a11yLargeCursor: 'Büyük İmleç',
+    a11yLargeCursorDesc: 'Yüksek kontrastlı, kolay takip edilen geniş fare imleci.',
+    a11yDwellClick: 'Bekleyerek Tıkla (1.2 sn)',
+    a11yDwellClickDesc: 'Tıklamadan butonun üzerinde 1.2 sn bekleyerek otomatik seçer.',
+    a11yCatHearing: 'İşitme Desteği',
+    a11yVisualCaptions: 'Canlı Görsel Altyazı',
+    a11yVisualCaptionsDesc: 'Oyun demosu ve site bildirimlerini alt çubukta metinle gösterir.',
+    a11yVisualFlash: 'Görsel Uyarı Parlaması',
+    a11yVisualFlashDesc: 'Yeni uyarı geldiğinde ekran kenarında yumuşak parlama verir.',
+    a11yLongAlerts: 'Uzun Bildirim Süresi',
+    a11yLongAlertsDesc: 'Uyarı mesajlarını daha büyük ve 6.5 saniye görünür tutar.',
+    a11yShortcutHint: 'Kısayol: Alt + A',
+    a11yActiveCount: 'aktif ayar',
+    a11yAllDefault: 'Varsayılan görünüm',
+    a11yToastReset: 'Tüm erişilebilirlik ayarları sıfırlandı.',
+    a11yCaptionWelcome: 'Görsel altyazı etkin — site bildirimleri ve canlı oyun olayları burada gösterilir.',
+    a11yCcAlertTag: 'UYARI',
+    a11yCcDemoTag: 'OYUN',
+    a11ySearchDesc: 'Görme, renk körlüğü, motor hareket ve işitme erişilebilirlik seçenekleri.',
   };
 
   const EN = {
@@ -690,6 +757,72 @@
     toastDeleted: 'Demo account permanently deleted.',
     toastNotifSaved: 'Notification preferences updated.',
     toastNotifSent: 'GammaGames (GG): Block Master Beta is ready to download!',
+
+    a11yLabel: 'Accessibility',
+    a11yTitle: 'Accessibility Center',
+    a11ySkipContent: 'Skip to main content',
+    a11yReset: 'Reset',
+    a11yEnabled: 'On',
+    a11yQuickProfiles: 'Quick Profiles',
+    a11yPresetVision: 'Vision',
+    a11yPresetVisionSub: 'Larger text & contrast',
+    a11yPresetCvd: 'Colorblind',
+    a11yPresetCvdSub: 'Color filter & symbols',
+    a11yPresetMotor: 'Motor',
+    a11yPresetMotorSub: '48px targets & calm UI',
+    a11yPresetHearing: 'Hearing',
+    a11yPresetHearingSub: 'Captions & visual cues',
+    a11yCatVision: 'Vision Support',
+    a11yTextSize: 'Text Size',
+    a11yHighContrast: 'High Contrast',
+    a11yHighContrastDesc: 'Crisp black/white surfaces and strong borders.',
+    a11yReadableSpacing: 'Readable Spacing',
+    a11yReadableSpacingDesc: 'Wider letter/line spacing and underlined links.',
+    a11yReadingGuide: 'Reading Guide',
+    a11yReadingGuideDesc: 'Horizontal focus bar following your pointer.',
+    a11yClickToRead: 'Click / Focus Read Aloud',
+    a11yClickToReadDesc: 'Speaks clicked or focused text using browser speech.',
+    a11yReadPage: 'Read Page Aloud',
+    a11yStopReading: 'Stop Reading',
+    a11yCatCvd: 'Color Vision (Colorblind)',
+    a11yCvdNone: 'Standard (Off)',
+    a11yCvdNoneSub: 'Default palette',
+    a11yCvdProtan: 'Protanopia',
+    a11yCvdProtanSub: 'Red-weak enhancement',
+    a11yCvdDeutan: 'Deuteranopia',
+    a11yCvdDeutanSub: 'Green-weak enhancement',
+    a11yCvdTritan: 'Tritanopia',
+    a11yCvdTritanSub: 'Blue-yellow enhancement',
+    a11yCvdMono: 'Monochrome',
+    a11yCvdMonoSub: 'High-clarity grayscale',
+    a11yCvdShapes: 'Non-Color Cues & Block Symbols',
+    a11yCvdShapesDesc: 'Link underlines, distinct frames, and geometric shapes on demo blocks.',
+    a11yCatMotor: 'Motor & Mobility Support',
+    a11yLargeTargets: 'Large Click Targets',
+    a11yLargeTargetsDesc: 'Enlarges controls to at least 48px and keeps cards expanded.',
+    a11yReduceMotion: 'Reduce Motion & Animations',
+    a11yReduceMotionDesc: 'Stops 3D block drift, scroll inertia, and page splash transitions.',
+    a11yStrongFocus: 'Strong Keyboard Focus',
+    a11yStrongFocusDesc: 'High-visibility dual focus ring for Tab navigation.',
+    a11yLargeCursor: 'Large Pointer Cursor',
+    a11yLargeCursorDesc: 'Oversized high-contrast pointer for easier tracking.',
+    a11yDwellClick: 'Dwell Click (1.2s)',
+    a11yDwellClickDesc: 'Automatically clicks buttons after hovering steadily for 1.2s.',
+    a11yCatHearing: 'Hearing Support',
+    a11yVisualCaptions: 'Live Visual Captions',
+    a11yVisualCaptionsDesc: 'Shows live text captions for game events and site alerts.',
+    a11yVisualFlash: 'Visual Alert Edge Flash',
+    a11yVisualFlashDesc: 'Gentle screen-edge highlight whenever a notification fires.',
+    a11yLongAlerts: 'Extended Alert Duration',
+    a11yLongAlertsDesc: 'Keeps alert banners larger and visible for 6.5 seconds.',
+    a11yShortcutHint: 'Shortcut: Alt + A',
+    a11yActiveCount: 'active',
+    a11yAllDefault: 'Default view',
+    a11yToastReset: 'All accessibility settings have been reset.',
+    a11yCaptionWelcome: 'Visual captions active — site notifications and live demo events appear here.',
+    a11yCcAlertTag: 'ALERT',
+    a11yCcDemoTag: 'GAME',
+    a11ySearchDesc: 'Vision, colorblindness, motor mobility, and hearing accessibility tools.',
   };
 
   const ZH = {
@@ -711,7 +844,8 @@
     dlEyebrow: '下载中心', dlTitle: '获取 Block Master', dlDirectTitle: 'Block Master (Beta)',
     roadmapEyebrow: '下一步计划', roadmapTitle: '游戏更新、新作与工作室未来。',
     aboutEyebrow: '关于我们', helpEyebrow: '帮助中心', helpTitle: '我们需要如何帮助您？',
-    searchTitle: '站内搜索', accSignInTitle: '创建账户或登录', introScrollCue: '向下滚动探索', footerRights: '保留所有权利。',
+    searchTitle: '站内搜索', accSignInTitle: '创建账户或登录', introScrollCue: '向下滚动探索',
+    a11yLabel: '无障碍', a11yTitle: '无障碍中心', footerRights: '保留所有权利。',
   };
 
   const HI = {
@@ -726,7 +860,8 @@
     demoEyebrow: 'लाइव डेमो', demoTitle: 'गेम मोड लाइव देखें।',
     bmUpdEyebrow: 'आगामी अपडेट', bmUpd1Title: 'ऑनलाइन दूरस्थ मल्टीप्लेयर',
     roadmapEyebrow: 'अगले कदम', aboutEyebrow: 'हमारे बारे में', helpEyebrow: 'सहायता केंद्र',
-    searchTitle: 'साइट खोजें', introScrollCue: 'देखने के लिए नीचे स्क्रॉल करें', footerRights: 'सर्वाधिकार सुरक्षित।',
+    searchTitle: 'साइट खोजें', introScrollCue: 'देखने के लिए नीचे स्क्रॉल करें',
+    a11yLabel: 'सुगम्यता', a11yTitle: 'सुगम्यता केंद्र', footerRights: 'सर्वाधिकार सुरक्षित।',
   };
 
   const ES = {
@@ -743,7 +878,8 @@
     demoEyebrow: 'Demo en Vivo', demoTitle: 'Prueba los modos en directo.',
     bmUpdEyebrow: 'Próximas Actualizaciones', bmUpd1Title: 'Multijugador Online a Distancia',
     roadmapEyebrow: 'Próximos Pasos', aboutEyebrow: 'Nosotros', helpEyebrow: 'Centro de Ayuda',
-    searchTitle: 'Buscar', introScrollCue: 'Desplázate hacia abajo para explorar', footerRights: 'Todos los derechos reservados.',
+    searchTitle: 'Buscar', introScrollCue: 'Desplázate hacia abajo para explorar',
+    a11yLabel: 'Accesibilidad', a11yTitle: 'Centro de Accesibilidad', footerRights: 'Todos los derechos reservados.',
   };
 
   const FR = {
@@ -758,7 +894,8 @@
     demoEyebrow: 'Démo en Direct', demoTitle: 'Essayez les modes en direct.',
     bmUpdEyebrow: 'Prochaines Mises à Jour', bmUpd1Title: 'Multijoueur en Ligne à Distance',
     roadmapEyebrow: 'Prochaines Étapes', aboutEyebrow: 'À Propos', helpEyebrow: 'Centre d’Aide',
-    searchTitle: 'Rechercher', introScrollCue: 'Faites défiler pour explorer', footerRights: 'Tous droits réservés.',
+    searchTitle: 'Rechercher', introScrollCue: 'Faites défiler pour explorer',
+    a11yLabel: 'Accessibilité', a11yTitle: 'Centre d’Accessibilité', footerRights: 'Tous droits réservés.',
   };
 
   const AR = {
@@ -775,7 +912,8 @@
     demoEyebrow: 'عرض حي', demoTitle: 'جرّب أوضاع اللعب مباشرة.',
     bmUpdEyebrow: 'التحديثات القادمة', bmUpd1Title: 'لعب جماعي عبر الإنترنت عن بُعد',
     roadmapEyebrow: 'خطواتنا القادمة', aboutEyebrow: 'من نحن', helpEyebrow: 'مركز المساعدة',
-    searchTitle: 'بحث في الموقع', introScrollCue: 'مرر للأسفل للاستكشاف', footerRights: 'جميع الحقوق محفوظة.',
+    searchTitle: 'بحث في الموقع', introScrollCue: 'مرر للأسفل للاستكشاف',
+    a11yLabel: 'إمكانية الوصول', a11yTitle: 'مركز إمكانية الوصول', footerRights: 'جميع الحقوق محفوظة.',
   };
 
   const BN = {
@@ -787,7 +925,8 @@
     heroTitle: 'সহজ ডিজাইন।\nমসৃণ গেমপ্লে।', heroCtaExplore: 'গেম দেখুন',
     btnLiveDemo: 'লাইভ ডেমো', btnDirectDownload: 'সরাসরি ডাউনলোড',
     demoEyebrow: 'লাইভ ডেমো', bmUpdEyebrow: 'আসন্ন আপডেট', roadmapEyebrow: 'পরবর্তী ধাপ',
-    searchTitle: 'অনুসন্ধান', introScrollCue: 'দেখতে নিচে স্ক্রল করুন', footerRights: 'সর্বস্বত্ব সংরক্ষিত।',
+    searchTitle: 'অনুসন্ধান', introScrollCue: 'দেখতে নিচে স্ক্রল করুন',
+    a11yLabel: 'অ্যাক্সেসিবিলিটি', a11yTitle: 'অ্যাক্সেসিবিলিটি সেন্টার', footerRights: 'সর্বস্বত্ব সংরক্ষিত।',
   };
 
   const PT = {
@@ -802,7 +941,8 @@
     demoEyebrow: 'Demo ao Vivo', demoTitle: 'Experimente os modos ao vivo.',
     bmUpdEyebrow: 'Próximas Atualizações', bmUpd1Title: 'Multiplayer Online à Distância',
     roadmapEyebrow: 'Próximos Passos', aboutEyebrow: 'Sobre', helpEyebrow: 'Central de Ajuda',
-    searchTitle: 'Pesquisar', introScrollCue: 'Role para baixo para explorar', footerRights: 'Todos os direitos reservados.',
+    searchTitle: 'Pesquisar', introScrollCue: 'Role para baixo para explorar',
+    a11yLabel: 'Acessibilidade', a11yTitle: 'Central de Acessibilidade', footerRights: 'Todos os direitos reservados.',
   };
 
   const RU = {
@@ -817,7 +957,8 @@
     demoEyebrow: 'Живое демо', demoTitle: 'Попробуйте режимы вживую.',
     bmUpdEyebrow: 'Скоро в обновлениях', bmUpd1Title: 'Онлайн-мультиплеер на расстоянии',
     roadmapEyebrow: 'Следующие шаги', aboutEyebrow: 'О нас', helpEyebrow: 'Центр помощи',
-    searchTitle: 'Поиск', introScrollCue: 'Прокрутите вниз для обзора', footerRights: 'Все права защищены.',
+    searchTitle: 'Поиск', introScrollCue: 'Прокрутите вниз для обзора',
+    a11yLabel: 'Доступность', a11yTitle: 'Центр доступности', footerRights: 'Все права защищены.',
   };
 
   const UR = {
@@ -829,7 +970,8 @@
     heroTitle: 'سادہ ڈیزائن۔\nرواں گیم پلے۔', heroCtaExplore: 'گیمز دیکھیں',
     btnLiveDemo: 'لائیو ڈیمو', btnDirectDownload: 'براہ راست ڈاؤن لوڈ',
     demoEyebrow: 'لائیو ڈیمو', bmUpdEyebrow: 'آنے والی اپ ڈیٹس', roadmapEyebrow: 'اگلے اقدامات',
-    searchTitle: 'تلاش کریں', introScrollCue: 'دیکھنے کے لیے نیچے سکرول کریں', footerRights: 'جملہ حقوق محفوظ ہیں۔',
+    searchTitle: 'تلاش کریں', introScrollCue: 'دیکھنے کے لیے نیچے سکرول کریں',
+    a11yLabel: 'رسائی', a11yTitle: 'رسائی مرکز', footerRights: 'جملہ حقوق محفوظ ہیں۔',
   };
 
   const DICTS = { tr: TR, en: EN, zh: ZH, hi: HI, es: ES, fr: FR, ar: AR, bn: BN, pt: PT, ru: RU, ur: UR };
