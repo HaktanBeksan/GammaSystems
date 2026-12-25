@@ -34,7 +34,7 @@ window.GAMMA_CONFIG = {
         titleKey: 'adSlideBmTitle',
         descKey: 'adSlideBmDesc',
         ctaKey: 'btnDirectDownload',
-        href: 'https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk',
+        href: 'https://haktanbeksan.github.io/GammaSystems/downloads/BlockMaster-Beta.apk',
         externalDownload: true,
         downloadName: 'BlockMaster-Beta.apk',
         iconPath: 'assets/images/block-master-icon.png',
@@ -94,7 +94,7 @@ window.GAMMA_CONFIG = {
         directDownload: {
           platformKey: 'dlDirectTitle',
           statusKey: 'statusReadyApk',
-          url: 'https://github.com/HaktanBeksan/GammaSystems/releases/download/Oyun/BlockMaster-debug.2.apk',
+          url: 'https://haktanbeksan.github.io/GammaSystems/downloads/BlockMaster-Beta.apk',
           downloadName: 'BlockMaster-Beta.apk',
           isDirectFile: true,
           detailsKey: 'dlDirectModal',
