@@ -13,11 +13,50 @@
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/sections.css" />
   <link rel="stylesheet" href="../css/game-block-master.css" />
+  <script>
+    try {
+      var raw = sessionStorage.getItem('gamma_card_transition');
+      if (raw && !window.location.hash) {
+        var data = JSON.parse(raw);
+        if (data && data.target === 'block-master' && Date.now() - data.ts < 8000) {
+          document.documentElement.classList.add('has-card-intro');
+        }
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div id="site-nav-mount"></div>
 
   <main>
+    <!-- FULL-SCREEN THEMED INTRO STAGE (ONLY WHEN ENTERING FROM LARGE CARD) -->
+    <section class="page-intro-stage page-intro-bm" id="page-intro-stage" aria-label="Block Master giriş">
+      <div class="page-intro-sticky">
+        <div class="page-intro-center">
+          <img
+            src="../assets/images/block-master-icon.png"
+            alt="Block Master"
+            class="intro-bm-icon"
+            width="78"
+            height="78"
+          />
+          <div class="intro-bm-wordmark" aria-hidden="true">
+            <span class="bm-word-a">BLOCK</span>
+            <span class="bm-word-b">MASTER</span>
+          </div>
+          <div class="intro-bm-sub"><span data-i18n="bmPageSub">BLAST • FALL • 1v1</span> &bull; <span data-i18n="bmStage">Beta</span></div>
+        </div>
+
+        <button type="button" class="page-intro-scroll-cue" id="page-intro-scroll-btn">
+          <span data-i18n="introScrollCue">Keşfetmek için aşağı kaydır</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="page-intro-content">
     <!-- BLOCK MASTER HERO WITH FRAMELESS SCROLL-REACTIVE 3D BLOCKS -->
     <section class="bm-hero" id="genel-bakis">
       <div class="container">
@@ -341,6 +380,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- DOWNLOAD INFO MODAL -->

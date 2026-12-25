@@ -30,6 +30,14 @@
             <span class="gg-monogram-sm">GG</span>
            </span>`;
 
+      const transitionTarget = slide.externalDownload
+        ? ''
+        : slide.href.includes('block-master') && !slide.href.includes('#')
+          ? 'data-card-transition="block-master"'
+          : slide.href.includes('roadmap') && !slide.href.includes('#')
+            ? 'data-card-transition="roadmap"'
+            : '';
+
       slotEl.innerHTML = `
         <div class="promo-slot-card">
           <div class="promo-slot-left">
@@ -46,6 +54,7 @@
           <div class="promo-slot-right">
             <a
               href="${href}"
+              ${transitionTarget}
               ${slide.externalDownload ? `download="${slide.downloadName || 'BlockMaster-Beta.apk'}" rel="noopener noreferrer"` : ''}
               class="btn btn-secondary btn-sm promo-slot-cta"
             >${t(slide.ctaKey)}</a>

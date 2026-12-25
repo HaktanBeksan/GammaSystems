@@ -12,11 +12,43 @@
   <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/sections.css" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('gammagames_site_theme');
+      if (savedTheme) document.documentElement.setAttribute('data-site-theme', savedTheme);
+      var raw = sessionStorage.getItem('gamma_card_transition');
+      if (raw && !window.location.hash) {
+        var data = JSON.parse(raw);
+        if (data && data.target === 'roadmap' && Date.now() - data.ts < 8000) {
+          document.documentElement.classList.add('has-card-intro');
+        }
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div id="site-nav-mount"></div>
 
   <main>
+    <!-- FULL-SCREEN THEMED INTRO STAGE (ONLY WHEN ENTERING FROM LARGE CARD) -->
+    <section class="page-intro-stage page-intro-roadmap" id="page-intro-stage" aria-label="Sıradaki Adımlarımız giriş">
+      <div class="page-intro-sticky">
+        <div class="page-intro-center">
+          <div class="intro-roadmap-eyebrow">GammaGames &bull; GG</div>
+          <div class="intro-roadmap-title" data-i18n="navNextSteps">Sıradaki Adımlarımız</div>
+          <p class="intro-roadmap-sub" data-i18n="roadmapTitle">Oyunlar, güncellemeler ve stüdyo geleceği.</p>
+        </div>
+
+        <button type="button" class="page-intro-scroll-cue" id="page-intro-scroll-btn">
+          <span data-i18n="introScrollCue">Keşfetmek için aşağı kaydır</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="page-intro-content">
     <section class="page-hero">
       <div class="container">
         <div class="section-head hero-enter" style="margin-bottom:0">
@@ -139,6 +171,7 @@
         <div data-ad-slot="roadmap-mid"></div>
       </div>
     </section>
+    </div>
   </main>
 
   <div id="site-footer-mount"></div>
@@ -169,7 +202,12 @@
         if (['oyun-guncellemeleri', 'yeni-oyunlarimiz', 'firma-gelecegi'].includes(h)) {
           applyFilter('all');
           const el = document.getElementById(h);
-          if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60);
+          if (el) {
+            setTimeout(() => {
+              if (window.GAMMA_SCROLL) window.GAMMA_SCROLL.scrollTo(el, 900);
+              else el.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          }
         }
       }
       window.addEventListener('hashchange', syncFromHash);

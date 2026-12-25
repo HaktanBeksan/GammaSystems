@@ -100,6 +100,7 @@
     btnDirectDownload: 'Doğrudan İndir',
     btnDownload: 'İndir',
     btnBackBm: 'Block Master Sayfasına Dön',
+    introScrollCue: 'Keşfetmek için aşağı kaydır',
 
     // Upcoming Games -> Next Steps Callout
     upcomingEyebrow: 'Sıradaki Adımlarımız',
@@ -431,6 +432,7 @@
     btnDirectDownload: 'Direct Download',
     btnDownload: 'Download',
     btnBackBm: 'Back to Block Master',
+    introScrollCue: 'Scroll down to explore',
 
     upcomingEyebrow: 'Next Steps',
     upcomingTitle: 'Game updates, new titles, and studio roadmap',
@@ -691,7 +693,7 @@
     dlEyebrow: '下载中心', dlTitle: '获取 Block Master', dlDirectTitle: 'Block Master (Beta)',
     roadmapEyebrow: '下一步计划', roadmapTitle: '游戏更新、新作与工作室未来。',
     aboutEyebrow: '关于我们', helpEyebrow: '帮助中心', helpTitle: '我们需要如何帮助您？',
-    searchTitle: '站内搜索', accSignInTitle: '创建账户或登录', footerRights: '保留所有权利。',
+    searchTitle: '站内搜索', accSignInTitle: '创建账户或登录', introScrollCue: '向下滚动探索', footerRights: '保留所有权利。',
   };
 
   const HI = {
@@ -706,7 +708,7 @@
     demoEyebrow: 'लाइव डेमो', demoTitle: 'गेम मोड लाइव देखें।',
     bmUpdEyebrow: 'आगामी अपडेट', bmUpd1Title: 'ऑनलाइन दूरस्थ मल्टीप्लेयर',
     roadmapEyebrow: 'अगले कदम', aboutEyebrow: 'हमारे बारे में', helpEyebrow: 'सहायता केंद्र',
-    searchTitle: 'साइट खोजें', footerRights: 'सर्वाधिकार सुरक्षित।',
+    searchTitle: 'साइट खोजें', introScrollCue: 'देखने के लिए नीचे स्क्रॉल करें', footerRights: 'सर्वाधिकार सुरक्षित।',
   };
 
   const ES = {
@@ -723,7 +725,7 @@
     demoEyebrow: 'Demo en Vivo', demoTitle: 'Prueba los modos en directo.',
     bmUpdEyebrow: 'Próximas Actualizaciones', bmUpd1Title: 'Multijugador Online a Distancia',
     roadmapEyebrow: 'Próximos Pasos', aboutEyebrow: 'Nosotros', helpEyebrow: 'Centro de Ayuda',
-    searchTitle: 'Buscar', footerRights: 'Todos los derechos reservados.',
+    searchTitle: 'Buscar', introScrollCue: 'Desplázate hacia abajo para explorar', footerRights: 'Todos los derechos reservados.',
   };
 
   const FR = {
@@ -738,7 +740,7 @@
     demoEyebrow: 'Démo en Direct', demoTitle: 'Essayez les modes en direct.',
     bmUpdEyebrow: 'Prochaines Mises à Jour', bmUpd1Title: 'Multijoueur en Ligne à Distance',
     roadmapEyebrow: 'Prochaines Étapes', aboutEyebrow: 'À Propos', helpEyebrow: 'Centre d’Aide',
-    searchTitle: 'Rechercher', footerRights: 'Tous droits réservés.',
+    searchTitle: 'Rechercher', introScrollCue: 'Faites défiler pour explorer', footerRights: 'Tous droits réservés.',
   };
 
   const AR = {
@@ -755,7 +757,7 @@
     demoEyebrow: 'عرض حي', demoTitle: 'جرّب أوضاع اللعب مباشرة.',
     bmUpdEyebrow: 'التحديثات القادمة', bmUpd1Title: 'لعب جماعي عبر الإنترنت عن بُعد',
     roadmapEyebrow: 'خطواتنا القادمة', aboutEyebrow: 'من نحن', helpEyebrow: 'مركز المساعدة',
-    searchTitle: 'بحث في الموقع', footerRights: 'جميع الحقوق محفوظة.',
+    searchTitle: 'بحث في الموقع', introScrollCue: 'مرر للأسفل للاستكشاف', footerRights: 'جميع الحقوق محفوظة.',
   };
 
   const BN = {
@@ -767,7 +769,7 @@
     heroTitle: 'সহজ ডিজাইন।\nমসৃণ গেমপ্লে।', heroCtaExplore: 'গেম দেখুন',
     btnLiveDemo: 'লাইভ ডেমো', btnDirectDownload: 'সরাসরি ডাউনলোড',
     demoEyebrow: 'লাইভ ডেমো', bmUpdEyebrow: 'আসন্ন আপডেট', roadmapEyebrow: 'পরবর্তী ধাপ',
-    searchTitle: 'অনুসন্ধান', footerRights: 'সর্বস্বত্ব সংরক্ষিত।',
+    searchTitle: 'অনুসন্ধান', introScrollCue: 'দেখতে নিচে স্ক্রল করুন', footerRights: 'সর্বস্বত্ব সংরক্ষিত।',
   };
 
   const PT = {
@@ -782,7 +784,7 @@
     demoEyebrow: 'Demo ao Vivo', demoTitle: 'Experimente os modos ao vivo.',
     bmUpdEyebrow: 'Próximas Atualizações', bmUpd1Title: 'Multiplayer Online à Distância',
     roadmapEyebrow: 'Próximos Passos', aboutEyebrow: 'Sobre', helpEyebrow: 'Central de Ajuda',
-    searchTitle: 'Pesquisar', footerRights: 'Todos os direitos reservados.',
+    searchTitle: 'Pesquisar', introScrollCue: 'Role para baixo para explorar', footerRights: 'Todos os direitos reservados.',
   };
 
   const RU = {
@@ -797,7 +799,7 @@
     demoEyebrow: 'Живое демо', demoTitle: 'Попробуйте режимы вживую.',
     bmUpdEyebrow: 'Скоро в обновлениях', bmUpd1Title: 'Онлайн-мультиплеер на расстоянии',
     roadmapEyebrow: 'Следующие шаги', aboutEyebrow: 'О нас', helpEyebrow: 'Центр помощи',
-    searchTitle: 'Поиск', footerRights: 'Все права защищены.',
+    searchTitle: 'Поиск', introScrollCue: 'Прокрутите вниз для обзора', footerRights: 'Все права защищены.',
   };
 
   const UR = {
@@ -809,7 +811,7 @@
     heroTitle: 'سادہ ڈیزائن۔\nرواں گیم پلے۔', heroCtaExplore: 'گیمز دیکھیں',
     btnLiveDemo: 'لائیو ڈیمو', btnDirectDownload: 'براہ راست ڈاؤن لوڈ',
     demoEyebrow: 'لائیو ڈیمو', bmUpdEyebrow: 'آنے والی اپ ڈیٹس', roadmapEyebrow: 'اگلے اقدامات',
-    searchTitle: 'تلاش کریں', footerRights: 'جملہ حقوق محفوظ ہیں۔',
+    searchTitle: 'تلاش کریں', introScrollCue: 'دیکھنے کے لیے نیچے سکرول کریں', footerRights: 'جملہ حقوق محفوظ ہیں۔',
   };
 
   const DICTS = { tr: TR, en: EN, zh: ZH, hi: HI, es: ES, fr: FR, ar: AR, bn: BN, pt: PT, ru: RU, ur: UR };
