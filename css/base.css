@@ -956,12 +956,12 @@ html.is-card-exiting {
   pointer-events: all;
   will-change: top, left, width, height, border-radius;
   transition:
-    top 0.78s var(--ease-portal),
-    left 0.78s var(--ease-portal),
-    width 0.78s var(--ease-portal),
-    height 0.78s var(--ease-portal),
-    border-radius 0.72s var(--ease-portal),
-    box-shadow 0.72s var(--ease-portal);
+    top 0.86s var(--ease-portal),
+    left 0.86s var(--ease-portal),
+    width 0.86s var(--ease-portal),
+    height 0.86s var(--ease-portal),
+    border-radius 0.8s var(--ease-portal),
+    box-shadow 0.8s var(--ease-portal);
 }
 
 .gamma-card-portal.portal-bm {
@@ -984,7 +984,7 @@ html.is-card-exiting {
   inset: -10%;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.85s var(--ease-silk);
+  transition: opacity 0.92s var(--ease-silk);
 }
 
 .gamma-card-portal.portal-bm::before {
@@ -1019,11 +1019,11 @@ html.is-card-exiting {
   align-items: center;
   justify-content: center;
   gap: 18px;
-  transform: scale(0.56);
-  opacity: 0.9;
+  transform: scale(0.46);
+  opacity: 0.85;
   transition:
-    transform 0.82s var(--ease-portal),
-    opacity 0.6s var(--ease-silk);
+    transform 0.88s var(--ease-portal),
+    opacity 0.65s var(--ease-silk);
 }
 
 .gamma-card-portal.is-fullscreen .portal-inner {

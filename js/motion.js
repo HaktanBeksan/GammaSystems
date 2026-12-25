@@ -88,8 +88,8 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
       lastTs = now;
 
-      // Frame-rate independent exponential silky damping
-      const alpha = 1 - Math.exp(-7.6 * dt);
+      // Frame-rate independent exponential velvety damping (Lenis-like glide)
+      const alpha = 1 - Math.exp(-5.4 * dt);
       currentY += (targetY - currentY) * alpha;
 
       if (Math.abs(targetY - currentY) < 0.35) {
@@ -288,7 +288,7 @@
 
       setTimeout(() => {
         window.location.href = href;
-      }, 790);
+      }, 880);
     }
 
     document.addEventListener('click', (e) => {

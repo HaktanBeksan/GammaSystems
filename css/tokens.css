@@ -8,11 +8,11 @@
   --font-game-bm: 'Rubik', 'Plus Jakarta Sans', -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Calm, unhurried Apple-grade motion curves (gentle start, silky settle) */
+  /* Calm, unhurried Apple-grade motion curves (zero whip, velvety settle) */
   --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
-  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-silk: cubic-bezier(0.32, 0.06, 0.2, 1);
-  --ease-portal: cubic-bezier(0.36, 0.02, 0.16, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-silk: cubic-bezier(0.33, 0.08, 0.42, 1);
+  --ease-portal: cubic-bezier(0.28, 0.08, 0.22, 1);
 
   --nav-height: 54px;
   --container-max: 1120px;
