@@ -87,18 +87,25 @@
         keywords: 'gizlilik politikası privacy policy gdpr veri silme',
       },
       {
-        title: t('drawerAccountSection'),
+        title: `${t('navAccount')} — ${t('accMenuProfile')}`,
         desc: t('accSignInDesc'),
         tag: t('navAccount'),
         action: 'open-account',
-        keywords: 'hesap profil şifre bildirim sil demo ayarlar',
+        keywords: 'hesap profil şifre avatar sil demo giriş kayıt account profile security',
       },
       {
         title: t('drawerTitle'),
-        desc: `${t('drawerSiteThemes')} • ${t('drawerGameThemes')} • ${t('drawerLanguage')}`,
+        desc: `${t('drawerSiteThemes')} • ${t('drawerGameThemes')} • ${t('drawerNotifSection')}`,
         tag: t('navMenu'),
         action: 'open-drawer',
-        keywords: 'tema renk koyu aydınlık dil language 11',
+        keywords: 'tema renk koyu aydınlık oyun teması bildirim notification ayarlar settings',
+      },
+      {
+        title: t('drawerLanguage'),
+        desc: 'Türkçe • English • 中文 • Español • Français • العربية (11)',
+        tag: '11',
+        action: 'open-lang',
+        keywords: 'dil language türkçe english español français arabic chinese hindi',
       },
     ];
   }
@@ -182,6 +189,7 @@
           closeSearch();
           if (act === 'open-account' && window.GAMMA_ACCOUNT) window.GAMMA_ACCOUNT.open();
           if (act === 'open-drawer' && window.GAMMA_NAV) window.GAMMA_NAV.openDrawer();
+          if (act === 'open-lang' && window.GAMMA_NAV) window.GAMMA_NAV.openLangMenu();
         });
       });
 

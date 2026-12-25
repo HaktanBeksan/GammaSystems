@@ -1,10 +1,17 @@
 /* ==========================================================================
-   GammaSystems — Demo Hesap, Profil Resmi, Bildirim, Şifre & Hesap Silme
+   GammaGames (GG) — Demo Hesap, Profil Resmi, Şifre, Hesap Silme & Bildirim Tercihleri
    (Tamamen tarayıcı içi yerel demo hesap — sunucuya veri göndermez)
    ========================================================================== */
 
 (function () {
   const ACC_KEY = 'gammasystems_demo_account_v1';
+  const NOTIF_KEY = 'gammagames_notif_prefs_v1';
+
+  const DEFAULT_NOTIFS = {
+    newGames: true,
+    updates: true,
+    roadmap: true,
+  };
 
   const AVATAR_PRESETS = [
     { id: 'cobalt', bg: 'linear-gradient(135deg,#2563EB,#38BDF8)', color: '#FFFFFF' },
@@ -25,12 +32,69 @@
     }
   }
 
+  function loadNotifications() {
+    const acc = loadAccount();
+    if (acc && acc.notifications) {
+      return { ...DEFAULT_NOTIFS, ...acc.notifications };
+    }
+    try {
+      const raw = localStorage.getItem(NOTIF_KEY);
+      return raw ? { ...DEFAULT_NOTIFS, ...JSON.parse(raw) } : { ...DEFAULT_NOTIFS };
+    } catch {
+      return { ...DEFAULT_NOTIFS };
+    }
+  }
+
+  function saveNotifications(prefs) {
+    const next = { ...DEFAULT_NOTIFS, ...prefs };
+    try {
+      localStorage.setItem(NOTIF_KEY, JSON.stringify(next));
+    } catch { /* ignore */ }
+    const acc = loadAccount();
+    if (acc) {
+      acc.notifications = next;
+      try {
+        localStorage.setItem(ACC_KEY, JSON.stringify(acc));
+      } catch { /* ignore */ }
+    }
+    notify();
+  }
+
+  function setNotification(key, value) {
+    const cur = loadNotifications();
+    cur[key] = Boolean(value);
+    saveNotifications(cur);
+    const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
+    toast(t('toastNotifSaved'));
+  }
+
+  function sendTestNotification() {
+    const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
+    toast(t('toastNotifSent'));
+  }
+
   function saveAccount(acc) {
     try {
-      if (acc) localStorage.setItem(ACC_KEY, JSON.stringify(acc));
-      else localStorage.removeItem(ACC_KEY);
+      if (acc) {
+        localStorage.setItem(ACC_KEY, JSON.stringify(acc));
+        if (acc.notifications) {
+          localStorage.setItem(NOTIF_KEY, JSON.stringify({ ...DEFAULT_NOTIFS, ...acc.notifications }));
+        }
+      } else {
+        localStorage.removeItem(ACC_KEY);
+      }
     } catch { /* ignore */ }
     notify();
+  }
+
+  function signOutAccount() {
+    const cur = loadAccount();
+    if (!cur) return;
+    cur.signedIn = false;
+    saveAccount(cur);
+    activeAuthTab = 'login';
+    const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
+    toast(t('toastSignedOut'));
   }
 
   function notify() {
@@ -182,7 +246,7 @@
           });
           activeSettingsTab = 'profile';
           toast(t('toastAccountCreated'));
-          renderModalContent();
+          closeAccount();
         });
       }
 
@@ -197,7 +261,7 @@
             existing.signedIn = true;
             saveAccount(existing);
             toast(t('toastLoggedIn'));
-            renderModalContent();
+            closeAccount();
           } else {
             toast(t('toastLoginError'));
           }
@@ -206,7 +270,11 @@
       return;
     }
 
-    // SIGNED-IN PROFILE & SETTINGS VIEW
+    // SIGNED-IN ACCOUNT SETTINGS VIEW (Profile & Security — Notifications live in Settings Drawer!)
+    if (activeSettingsTab !== 'profile' && activeSettingsTab !== 'security') {
+      activeSettingsTab = 'profile';
+    }
+
     body.innerHTML = `
       <div class="modal-header">
         <div style="display:flex;align-items:center;gap:14px">
@@ -224,7 +292,6 @@
 
       <div class="acc-tabs">
         <button type="button" class="acc-tab ${activeSettingsTab === 'profile' ? 'active' : ''}" data-set-tab="profile">${t('accProfileTab')}</button>
-        <button type="button" class="acc-tab ${activeSettingsTab === 'notify' ? 'active' : ''}" data-set-tab="notify">${t('accNotifyTab')}</button>
         <button type="button" class="acc-tab ${activeSettingsTab === 'security' ? 'active' : ''}" data-set-tab="security">${t('accSecurityTab')}</button>
       </div>
 
@@ -254,31 +321,6 @@
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%">${t('accSaveProfile')}</button>
             </form>`
-          : activeSettingsTab === 'notify'
-          ? `<div class="acc-form">
-              <label class="acc-toggle-item">
-                <div>
-                  <strong>${t('accNotifNewGames')}</strong>
-                  <p>${t('accNotifNewGamesDesc')}</p>
-                </div>
-                <input type="checkbox" data-notif-key="newGames" ${acc.notifications?.newGames ? 'checked' : ''} />
-              </label>
-              <label class="acc-toggle-item">
-                <div>
-                  <strong>${t('accNotifUpdates')}</strong>
-                  <p>${t('accNotifUpdatesDesc')}</p>
-                </div>
-                <input type="checkbox" data-notif-key="updates" ${acc.notifications?.updates ? 'checked' : ''} />
-              </label>
-              <label class="acc-toggle-item">
-                <div>
-                  <strong>${t('accNotifRoadmap')}</strong>
-                  <p>${t('accNotifRoadmapDesc')}</p>
-                </div>
-                <input type="checkbox" data-notif-key="roadmap" ${acc.notifications?.roadmap ? 'checked' : ''} />
-              </label>
-              <button type="button" class="btn btn-secondary" id="acc-test-notif" style="width:100%;margin-top:6px">${t('accTestNotif')}</button>
-            </div>`
           : `<div class="acc-form">
               <form id="acc-pass-form" class="acc-form">
                 <div class="field">
@@ -369,22 +411,6 @@
       renderModalContent();
     });
 
-    // Notification handlers
-    body.querySelectorAll('[data-notif-key]').forEach((chk) => {
-      chk.addEventListener('change', () => {
-        const cur = loadAccount();
-        if (!cur) return;
-        cur.notifications = cur.notifications || {};
-        cur.notifications[chk.getAttribute('data-notif-key')] = chk.checked;
-        saveAccount(cur);
-        toast(t('toastProfileSaved'));
-      });
-    });
-
-    body.querySelector('#acc-test-notif')?.addEventListener('click', () => {
-      toast(t('toastNotifSent'));
-    });
-
     // Security handlers
     body.querySelector('#acc-pass-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -407,12 +433,7 @@
     });
 
     body.querySelector('#acc-signout-btn')?.addEventListener('click', () => {
-      const cur = loadAccount();
-      if (!cur) return;
-      cur.signedIn = false;
-      saveAccount(cur);
-      activeAuthTab = 'login';
-      toast(t('toastSignedOut'));
+      signOutAccount();
       renderModalContent();
     });
 
@@ -453,9 +474,12 @@
     return overlay;
   }
 
-  function openAccount() {
+  function openAccount(initialTab) {
     ensureModal();
     confirmingDelete = false;
+    if (initialTab === 'profile' || initialTab === 'security') {
+      activeSettingsTab = initialTab;
+    }
     renderModalContent();
     const overlay = document.getElementById('gamma-account-modal');
     overlay.classList.add('is-open');
@@ -483,7 +507,11 @@
   window.GAMMA_ACCOUNT = {
     open: openAccount,
     close: closeAccount,
+    signOut: signOutAccount,
     get: loadAccount,
+    getNotifications: loadNotifications,
+    setNotification,
+    sendTestNotification,
     renderAvatarHtml,
     onChange: (fn) => listeners.add(fn),
   };

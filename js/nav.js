@@ -90,18 +90,52 @@
     </svg>
   `;
 
+  const bellIconSvg = `
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+    </svg>
+  `;
+
+  const userIconSvg = `
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"></path>
+    </svg>
+  `;
+
+  const shieldIconSvg = `
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+    </svg>
+  `;
+
+  const signOutIconSvg = `
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+      <polyline points="16 17 21 12 16 7"></polyline>
+      <line x1="21" y1="12" x2="9" y2="12"></line>
+    </svg>
+  `;
+
   const checkSvg = `
     <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   `;
 
+  const escHtml = (str) =>
+    String(str ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
   let drawerOpen = false;
   let langMenuOpen = false;
+  let accountMenuOpen = false;
+  let suppressNavRerender = false;
   const drawerAccState = {
     nav: false,
     siteThemes: false,
     gameThemes: false,
+    notifications: false,
   };
 
   function getActiveThemeMeta(t) {
@@ -133,13 +167,21 @@
   }
 
   function renderNavAndFooter() {
+    if (suppressNavRerender) return;
     const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
     const langs = window.GAMMA_I18N ? window.GAMMA_I18N.LANGUAGES : [{ code: 'tr', name: 'Türkçe', short: 'TR' }];
     const curLang = window.GAMMA_I18N ? window.GAMMA_I18N.getLang() : 'tr';
     const curLangInfo = window.GAMMA_I18N ? window.GAMMA_I18N.getLangInfo() : { short: 'TR', name: 'Türkçe' };
     const acc = window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.get() : null;
+    const signedIn = Boolean(acc && acc.signedIn);
+    if (!signedIn) accountMenuOpen = false;
     const avatarHtml = window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.renderAvatarHtml(acc, 24) : '';
-    const drawerAvatarHtml = window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.renderAvatarHtml(acc, 30) : '';
+    const popAvatarHtml = signedIn && window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.renderAvatarHtml(acc, 34) : '';
+    const notifs = window.GAMMA_ACCOUNT
+      ? window.GAMMA_ACCOUNT.getNotifications()
+      : { newGames: true, updates: true, roadmap: true };
+    const activeNotifCount = [notifs.newGames, notifs.updates, notifs.roadmap].filter(Boolean).length;
+    const notifBadgeText = activeNotifCount > 0 ? `${activeNotifCount}/3` : t('notifOff');
     const activeThemeMeta = getActiveThemeMeta(t);
 
     const renderGamesCards = (prefix) =>
@@ -250,10 +292,57 @@
                 </div>
               </div>
 
-              <button type="button" class="nav-account-btn" id="nav-account-btn" aria-label="${t('navAccount')}" title="${t('navAccount')}">
-                ${avatarHtml}
-                <span class="nav-account-name">${acc && acc.signedIn ? acc.name : t('navAccount')}</span>
-              </button>
+              <!-- TOP-BAR ACCOUNT BUTTON (OPENS AUTH WHEN SIGNED OUT, DROPDOWN ACCOUNT SETTINGS WHEN SIGNED IN) -->
+              <div class="nav-account-wrap" id="nav-account-wrap">
+                <button
+                  type="button"
+                  class="nav-account-btn ${signedIn ? 'is-signed-in' : ''} ${signedIn && accountMenuOpen ? 'is-open' : ''}"
+                  id="nav-account-btn"
+                  aria-label="${t('navAccount')}"
+                  aria-haspopup="${signedIn ? 'menu' : 'dialog'}"
+                  aria-expanded="${signedIn ? accountMenuOpen : false}"
+                  title="${signedIn ? escHtml(acc.name) : t('navAccount')}"
+                >
+                  ${avatarHtml}
+                  <span class="nav-account-name">${signedIn ? escHtml(acc.name) : t('navAccount')}</span>
+                  ${signedIn ? chevronSvg : ''}
+                </button>
+
+                ${
+                  signedIn
+                    ? `<div
+                        class="account-popover ${accountMenuOpen ? 'is-open' : ''}"
+                        id="account-popover"
+                        role="menu"
+                        aria-label="${t('navAccount')}"
+                        aria-hidden="${!accountMenuOpen}"
+                      >
+                        <div class="acc-pop-head">
+                          ${popAvatarHtml}
+                          <div class="acc-pop-user">
+                            <div class="acc-pop-name">${escHtml(acc.name)}</div>
+                            <div class="acc-pop-email">${escHtml(acc.email)}</div>
+                          </div>
+                        </div>
+                        <div class="acc-pop-list">
+                          <button type="button" class="acc-pop-item" role="menuitem" id="acc-pop-profile">
+                            <span class="acc-pop-icon">${userIconSvg}</span>
+                            <span>${t('accMenuProfile')}</span>
+                          </button>
+                          <button type="button" class="acc-pop-item" role="menuitem" id="acc-pop-security">
+                            <span class="acc-pop-icon">${shieldIconSvg}</span>
+                            <span>${t('accMenuSecurity')}</span>
+                          </button>
+                          <div class="acc-pop-divider"></div>
+                          <button type="button" class="acc-pop-item acc-pop-danger" role="menuitem" id="acc-pop-signout">
+                            <span class="acc-pop-icon">${signOutIconSvg}</span>
+                            <span>${t('accSignOutBtn')}</span>
+                          </button>
+                        </div>
+                      </div>`
+                    : ''
+                }
+              </div>
 
               <button type="button" class="nav-hamburger-btn" id="nav-drawer-toggle" aria-label="${t('drawerTitle')}" aria-expanded="${drawerOpen}" title="${t('drawerTitle')}">
                 ${menuSvg}
@@ -521,19 +610,50 @@
               </div>
             </div>
 
-            <!-- 3. COMPACT ACCOUNT & NOTIFICATIONS ROW -->
-            <button type="button" class="drawer-account-row" id="drawer-open-account">
-              <span class="drawer-acc-left">
-                ${drawerAvatarHtml}
-                <span class="drawer-account-copy">
-                  <span class="drawer-acc-title">${t('drawerAccountSection')}</span>
-                  <span class="drawer-account-sub">${acc && acc.signedIn ? `${acc.name} • ${t('accProfileTab')}` : t('accSignInTitle')}</span>
+            <!-- 3. COLLAPSIBLE: BİLDİRİMLER (Stays compact inside Settings Drawer; Account Settings moved under top-bar Account button) -->
+            <div class="drawer-acc-group ${drawerAccState.notifications ? 'is-open' : ''}" data-acc-group="notifications">
+              <button type="button" class="drawer-acc-trigger" id="acc-notifs-btn" data-drawer-acc="notifications" aria-expanded="${drawerAccState.notifications}">
+                <span class="drawer-acc-left">
+                  <span class="drawer-acc-icon">${bellIconSvg}</span>
+                  <span class="drawer-acc-title">${t('drawerNotifSection')}</span>
                 </span>
-              </span>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:var(--text-tertiary);flex-shrink:0">
-                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
+                <span class="drawer-acc-right">
+                  <span class="drawer-acc-pill ${activeNotifCount > 0 ? 'is-active' : ''}" id="drawer-notif-pill">${notifBadgeText}</span>
+                  ${accChevronSvg}
+                </span>
+              </button>
+              <div class="drawer-acc-panel">
+                <div class="drawer-acc-inner">
+                  <div class="drawer-notif-list">
+                    <label class="drawer-notif-row">
+                      <span class="drawer-notif-copy">
+                        <strong>${t('accNotifNewGames')}</strong>
+                        <span>${t('accNotifNewGamesDesc')}</span>
+                      </span>
+                      <input type="checkbox" class="drawer-switch" data-drawer-notif="newGames" ${notifs.newGames ? 'checked' : ''} />
+                    </label>
+                    <label class="drawer-notif-row">
+                      <span class="drawer-notif-copy">
+                        <strong>${t('accNotifUpdates')}</strong>
+                        <span>${t('accNotifUpdatesDesc')}</span>
+                      </span>
+                      <input type="checkbox" class="drawer-switch" data-drawer-notif="updates" ${notifs.updates ? 'checked' : ''} />
+                    </label>
+                    <label class="drawer-notif-row">
+                      <span class="drawer-notif-copy">
+                        <strong>${t('accNotifRoadmap')}</strong>
+                        <span>${t('accNotifRoadmapDesc')}</span>
+                      </span>
+                      <input type="checkbox" class="drawer-switch" data-drawer-notif="roadmap" ${notifs.roadmap ? 'checked' : ''} />
+                    </label>
+                  </div>
+                  <button type="button" class="drawer-notif-test-btn" id="drawer-test-notif">
+                    ${bellIconSvg}
+                    <span>${t('accTestNotif')}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </aside>
       `;
@@ -591,6 +711,7 @@
   }
 
   function openLangMenu() {
+    closeAccountMenu();
     langMenuOpen = true;
     document.getElementById('lang-popover')?.classList.add('is-open');
     document.getElementById('lang-popover')?.setAttribute('aria-hidden', 'false');
@@ -606,8 +727,26 @@
     document.getElementById('nav-lang-btn')?.setAttribute('aria-expanded', 'false');
   }
 
+  function openAccountMenu() {
+    closeLangMenu();
+    accountMenuOpen = true;
+    document.getElementById('account-popover')?.classList.add('is-open');
+    document.getElementById('account-popover')?.setAttribute('aria-hidden', 'false');
+    document.getElementById('nav-account-btn')?.classList.add('is-open');
+    document.getElementById('nav-account-btn')?.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeAccountMenu() {
+    accountMenuOpen = false;
+    document.getElementById('account-popover')?.classList.remove('is-open');
+    document.getElementById('account-popover')?.setAttribute('aria-hidden', 'true');
+    document.getElementById('nav-account-btn')?.classList.remove('is-open');
+    document.getElementById('nav-account-btn')?.setAttribute('aria-expanded', 'false');
+  }
+
   function openDrawer() {
     closeLangMenu();
+    closeAccountMenu();
     drawerOpen = true;
     document.getElementById('settings-drawer')?.classList.add('is-open');
     document.getElementById('settings-drawer')?.setAttribute('aria-hidden', 'false');
@@ -637,6 +776,7 @@
 
     function openMenu(name) {
       closeLangMenu();
+      closeAccountMenu();
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       if (activeMenu === name) return;
       activeMenu = name;
@@ -687,6 +827,7 @@
     document.getElementById('nav-search-btn')?.addEventListener('click', () => {
       closeMenu();
       closeLangMenu();
+      closeAccountMenu();
       closeDrawer();
       window.GAMMA_SEARCH?.open();
     });
@@ -694,6 +835,7 @@
     document.getElementById('nav-lang-btn')?.addEventListener('click', (e) => {
       e.stopPropagation();
       closeMenu();
+      closeAccountMenu();
       closeDrawer();
       if (langMenuOpen) closeLangMenu();
       else openLangMenu();
@@ -703,27 +845,49 @@
       e.stopPropagation();
     });
 
-    document.getElementById('nav-account-btn')?.addEventListener('click', () => {
+    document.getElementById('nav-account-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
       closeMenu();
       closeLangMenu();
       closeDrawer();
-      window.GAMMA_ACCOUNT?.open();
+      const curAcc = window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.get() : null;
+      if (curAcc && curAcc.signedIn) {
+        if (accountMenuOpen) closeAccountMenu();
+        else openAccountMenu();
+      } else {
+        window.GAMMA_ACCOUNT?.open();
+      }
+    });
+
+    document.getElementById('account-popover')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    document.getElementById('acc-pop-profile')?.addEventListener('click', () => {
+      closeAccountMenu();
+      window.GAMMA_ACCOUNT?.open('profile');
+    });
+
+    document.getElementById('acc-pop-security')?.addEventListener('click', () => {
+      closeAccountMenu();
+      window.GAMMA_ACCOUNT?.open('security');
+    });
+
+    document.getElementById('acc-pop-signout')?.addEventListener('click', () => {
+      closeAccountMenu();
+      window.GAMMA_ACCOUNT?.signOut();
     });
 
     document.getElementById('nav-drawer-toggle')?.addEventListener('click', () => {
       closeMenu();
       closeLangMenu();
+      closeAccountMenu();
       if (drawerOpen) closeDrawer();
       else openDrawer();
     });
 
     document.getElementById('drawer-close-btn')?.addEventListener('click', closeDrawer);
     document.getElementById('drawer-backdrop')?.addEventListener('click', closeDrawer);
-
-    document.getElementById('drawer-open-account')?.addEventListener('click', () => {
-      closeDrawer();
-      window.GAMMA_ACCOUNT?.open();
-    });
 
     // Collapsible accordion toggles inside settings drawer
     document.querySelectorAll('[data-drawer-acc]').forEach((btn) => {
@@ -736,6 +900,32 @@
         group?.classList.toggle('is-open', nextOpen);
         btn.setAttribute('aria-expanded', String(nextOpen));
       });
+    });
+
+    // Notification toggles inside settings drawer (smooth in-place switch + live badge sync)
+    document.querySelectorAll('[data-drawer-notif]').forEach((chk) => {
+      chk.addEventListener('change', () => {
+        const key = chk.getAttribute('data-drawer-notif');
+        if (!key || !window.GAMMA_ACCOUNT) return;
+        suppressNavRerender = true;
+        try {
+          window.GAMMA_ACCOUNT.setNotification(key, chk.checked);
+        } finally {
+          suppressNavRerender = false;
+        }
+        const latest = window.GAMMA_ACCOUNT.getNotifications();
+        const cnt = [latest.newGames, latest.updates, latest.roadmap].filter(Boolean).length;
+        const pill = document.getElementById('drawer-notif-pill');
+        if (pill) {
+          const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
+          pill.textContent = cnt > 0 ? `${cnt}/3` : t('notifOff');
+          pill.classList.toggle('is-active', cnt > 0);
+        }
+      });
+    });
+
+    document.getElementById('drawer-test-notif')?.addEventListener('click', () => {
+      window.GAMMA_ACCOUNT?.sendTestNotification();
     });
 
     // Theme picker buttons (Site + Game themes)
@@ -776,12 +966,16 @@
     if (langMenuOpen && !e.target.closest('#nav-lang-wrap')) {
       closeLangMenu();
     }
+    if (accountMenuOpen && !e.target.closest('#nav-account-wrap')) {
+      closeAccountMenu();
+    }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDrawer();
       closeLangMenu();
+      closeAccountMenu();
     }
   });
 
@@ -790,5 +984,5 @@
   if (window.GAMMA_I18N) window.GAMMA_I18N.onChange(renderNavAndFooter);
   if (window.GAMMA_ACCOUNT) window.GAMMA_ACCOUNT.onChange(renderNavAndFooter);
 
-  window.GAMMA_NAV = { openDrawer, closeDrawer, openLangMenu, closeLangMenu };
+  window.GAMMA_NAV = { openDrawer, closeDrawer, openLangMenu, closeLangMenu, openAccountMenu, closeAccountMenu };
 })();

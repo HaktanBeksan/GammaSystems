@@ -71,7 +71,11 @@
     drawerGamePageLock: 'Bu oyun sayfası kendi temasını kullanır. Seçtiğin tema ana sayfalara uygulanır.',
     drawerLanguage: 'Dil Seçimi',
     drawerAccountSection: 'Hesap & Bildirimler',
+    drawerNotifSection: 'Bildirimler',
     drawerNavSection: 'Sayfalar',
+    accMenuProfile: 'Profil & Avatar',
+    accMenuSecurity: 'Şifre & Güvenlik',
+    notifOff: 'Kapalı',
     backToTopLabel: 'Yukarı dön',
     toastThemeChanged: 'Tema:',
     toastLangChanged: 'Dil:',
@@ -358,6 +362,7 @@
     toastLoginError: 'Kayıtlı demo hesap bilgisiyle eşleşmedi.',
     toastSignedOut: 'Hesaptan çıkış yapıldı.',
     toastDeleted: 'Demo hesap kalıcı olarak silindi.',
+    toastNotifSaved: 'Bildirim tercihleri güncellendi.',
     toastNotifSent: 'GammaGames (GG): Block Master Beta indirmeye hazır!',
   };
 
@@ -409,7 +414,11 @@
     drawerGamePageLock: 'This game page keeps its own theme. Selected themes apply to main pages.',
     drawerLanguage: 'Language',
     drawerAccountSection: 'Account & Notifications',
+    drawerNotifSection: 'Notifications',
     drawerNavSection: 'Pages',
+    accMenuProfile: 'Profile & Avatar',
+    accMenuSecurity: 'Password & Security',
+    notifOff: 'Off',
     backToTopLabel: 'Back to top',
     toastThemeChanged: 'Theme:',
     toastLangChanged: 'Language:',
@@ -679,6 +688,7 @@
     toastLoginError: 'Credentials do not match the saved demo account.',
     toastSignedOut: 'Signed out.',
     toastDeleted: 'Demo account permanently deleted.',
+    toastNotifSaved: 'Notification preferences updated.',
     toastNotifSent: 'GammaGames (GG): Block Master Beta is ready to download!',
   };
 
