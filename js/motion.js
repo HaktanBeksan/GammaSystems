@@ -5,24 +5,12 @@
 
 (function () {
   const t = () => (window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k);
-  const prefersReduced =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TRANSITION_STORAGE_KEY = 'gamma_card_transition';
 
   /* ========================================================================
      1. Silky Inertial Smooth Scroll (Mouse Wheel + Smooth Anchor Glide)
      ======================================================================== */
   const smoothScrollApi = (function initSmoothScroll() {
-    if (prefersReduced) {
-      return {
-        scrollTo(target) {
-          const y = typeof target === 'number' ? target : getElementTargetY(target);
-          window.scrollTo(0, y);
-        },
-        sync() {},
-      };
-    }
-
     document.documentElement.classList.add('has-smooth-scroll');
 
     let currentY = window.scrollY || 0;
@@ -89,7 +77,7 @@
       lastTs = now;
 
       // Frame-rate independent exponential velvety damping (Lenis-like glide)
-      const alpha = 1 - Math.exp(-5.4 * dt);
+      const alpha = 1 - Math.exp(-5.0 * dt);
       currentY += (targetY - currentY) * alpha;
 
       if (Math.abs(targetY - currentY) < 0.35) {
@@ -126,8 +114,8 @@
         }
 
         // Clamp extreme wheel spikes so rapid mouse ticks glide gently
-        const clamped = Math.max(-210, Math.min(210, raw));
-        targetY = Math.max(0, Math.min(maxScrollY(), targetY + clamped * 1.06));
+        const clamped = Math.max(-220, Math.min(220, raw));
+        targetY = Math.max(0, Math.min(maxScrollY(), targetY + clamped * 1.15));
 
         if (!wheelRaf) {
           lastTs = 0;
@@ -244,9 +232,15 @@
       `;
     }
 
+    function buildIntroHref(href, targetType) {
+      if (!href || href.includes('#')) return href;
+      const sep = href.includes('?') ? '&' : '?';
+      return `${href}${sep}intro=${encodeURIComponent(targetType)}`;
+    }
+
     function launchCardTransition(sourceCard, targetType, href) {
       if (!href) return;
-      if (prefersReduced || isTransitioning) {
+      if (isTransitioning) {
         window.location.href = href;
         return;
       }
@@ -271,13 +265,15 @@
       document.body.appendChild(portal);
       document.documentElement.classList.add('is-card-exiting');
 
-      // Persist transition handoff so destination page renders matching full-screen splash immediately
+      // Persist transition handoff in BOTH sessionStorage and URL query (?intro=...) for https:// AND local file://
       try {
         sessionStorage.setItem(
           TRANSITION_STORAGE_KEY,
           JSON.stringify({ target: targetType, ts: Date.now() })
         );
       } catch { /* ignore */ }
+
+      const destHref = buildIntroHref(href, targetType);
 
       // Force layout before expanding to full screen
       void portal.offsetWidth;
@@ -287,7 +283,7 @@
       });
 
       setTimeout(() => {
-        window.location.href = href;
+        window.location.href = destHref;
       }, 880);
     }
 
@@ -370,14 +366,15 @@
     const stage = document.getElementById('page-intro-stage');
     if (!stage || !html.classList.contains('has-card-intro')) return;
 
-    // Consume the one-shot transition flag so manual reloads later open normally
+    // Consume one-shot transition flags so manual reloads later open normally
     try {
       sessionStorage.removeItem(TRANSITION_STORAGE_KEY);
     } catch { /* ignore */ }
-
-    if (prefersReduced) {
-      html.classList.remove('has-card-intro');
-      return;
+    if (window.location.search.includes('intro=') && history.replaceState) {
+      try {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        history.replaceState(null, '', cleanUrl);
+      } catch { /* ignore on strict file:// */ }
     }
 
     // Ensure arrival begins cleanly at the very top of the full-screen cover

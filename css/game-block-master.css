@@ -55,6 +55,10 @@
   border-bottom: 1px solid var(--border-hairline);
 }
 
+html.has-card-intro .bm-hero {
+  background: radial-gradient(circle at 72% 62%, #1A3362 0%, #0E1F3F 44%, #0B1528 76%);
+}
+
 .bm-hero-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
@@ -238,10 +242,11 @@
   padding: 28px 26px;
   box-shadow: var(--shadow-soft);
   transition:
-    transform 0.82s var(--ease-silk),
-    box-shadow 0.82s var(--ease-silk),
-    border-color 0.72s var(--ease-silk),
-    background-color 0.72s var(--ease-silk);
+    opacity 0.95s var(--ease-silk),
+    transform 0.85s var(--ease-silk),
+    box-shadow 0.85s var(--ease-silk),
+    border-color 0.75s var(--ease-silk),
+    background-color 0.75s var(--ease-silk);
 }
 .bm-update-card:hover {
   transition-delay: 0s;
@@ -278,10 +283,11 @@
   justify-content: space-between;
   gap: 20px;
   transition:
-    transform 0.82s var(--ease-silk),
-    box-shadow 0.82s var(--ease-silk),
-    background-color 0.72s var(--ease-silk),
-    border-color 0.72s var(--ease-silk);
+    opacity 0.95s var(--ease-silk),
+    transform 0.85s var(--ease-silk),
+    box-shadow 0.85s var(--ease-silk),
+    background-color 0.75s var(--ease-silk),
+    border-color 0.75s var(--ease-silk);
 }
 .bm-dl-card:hover {
   transition-delay: 0s;

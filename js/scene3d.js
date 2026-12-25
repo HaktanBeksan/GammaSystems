@@ -11,8 +11,7 @@
   const canvases = Array.from(document.querySelectorAll('canvas[data-scene]'));
   if (!canvases.length) return;
 
-  const prefersReduced =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReduced = false;
 
   // Unit cube geometry (8 vertices, 6 quad faces with outward winding)
   const CUBE_VERTS = [

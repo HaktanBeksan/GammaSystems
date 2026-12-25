@@ -8,9 +8,17 @@ GammaGames (GG) Web Sitesi — Hızlı Kullanım Rehberi
 - macOS:    SITE_AC.command (veya doğrudan index.html)
 - Linux:    SITE_AC.sh (veya doğrudan index.html)
 
-2. ÖNE ÇIKAN ÖZELLİKLER
+2. ÖNE ÇIKAN ÖZELLİKLER VE SON GÜNCELLEMELER
 ------------------------------------------------------------
 - Marka: GammaGames (kısaltma: GG)
+- Yumuşak, gecikmesiz kart hover geçişleri (Oyunlarımız, Sıradaki
+  Adımlarımız, Yaklaşımımız, Block Master güncelleme ve indirme kartları)
+- Büyük kartlardan tam ekran temalı sayfa geçişi: Ana sayfadaki Block
+  Master veya Sıradaki Adımlarımız kartlarına tıklayınca kendi tema
+  renginde tam ekran başlık açılır, aşağı kaydırdıkça sayfa bilgileri
+  akıcı şekilde gelir (üst menü sekmeleri normal hızlı açılır; hem canlı
+  web sitesinde hem yerel file:// ZIP klasöründe çalışır)
+- İvmeli yumuşak sayfa kaydırma (fare tekerleği ve sayfa içi bağlantılar)
 - Kutusuz, sayfa kaydırıldıkça şekil/yön/konum değiştiren 3D blok
   animasyonları (Anasayfa & Block Master)
 - Block Master sayfasında canlı etkileşimli BLAST 8x8, FALL ve 1v1

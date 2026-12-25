@@ -649,12 +649,6 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
 .reveal:not(.is-revealed-done).reveal-delay-2 { transition-delay: 0.16s; }
 .reveal.is-revealed-done { transition-delay: 0s; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
 /* ==========================================================================
    Compact, Non-Intrusive Ad / House-Promo Slot
    ========================================================================== */
@@ -675,13 +669,15 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
   box-shadow: var(--shadow-soft);
   animation: promoFade 0.72s var(--ease-silk) both;
   transition:
-    transform 0.82s var(--ease-silk),
-    box-shadow 0.82s var(--ease-silk),
+    opacity 0.9s var(--ease-silk),
+    transform 0.85s var(--ease-silk),
+    box-shadow 0.85s var(--ease-silk),
     border-color 0.72s var(--ease-silk);
 }
 
 .promo-slot-card:hover {
-  transform: translateY(-2.5px) scale(1.004);
+  transition-delay: 0s;
+  transform: translateY(-4px) scale(1.007);
   box-shadow: var(--shadow-card);
   border-color: var(--border-strong);
 }
@@ -1255,9 +1251,4 @@ html.has-card-intro.intro-done .page-intro-content {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gamma-card-portal,
-  .page-intro-stage { display: none !important; }
-  html.has-card-intro .page-intro-content { opacity: 1 !important; transform: none !important; }
-}
 
