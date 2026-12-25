@@ -29,7 +29,7 @@ GammaGames (GG) Web Sitesi — Hızlı Kullanım Rehberi
   Güncellemeleri, Yeni Oyunlarımız ve Firma Geleceği alt sekmeleri)
 - 11 dil desteği üst çubuktaki özel dil menüsünde (TR, EN, 中文, HI, ES,
   FR, AR-RTL, BN, PT, RU, UR-RTL)
-- Kompakt ve açılır/kapanır sağ ayarlar çekmecesi (Sistem Temaları,
+- Kompakt ve açılır/kapanır sağ ayarlar çekmecesi (10 Sistem Teması,
   Oyun Temaları ve Bildirimler akordeonları)
 - Hesap açma ve hesap ayarları (Profil & Avatar, Şifre & Güvenlik, Çıkış
   Yap / Hesabı Sil) üst menüdeki Hesap butonunun altında; hesap
@@ -42,6 +42,9 @@ GammaGames (GG) Web Sitesi — Hızlı Kullanım Rehberi
   (48px+ büyük tıklama alanları, hareketi azaltma, güçlü klavye odağı,
   büyük imleç, 1.2 sn bekleyerek tıklama) ve İşitme (canlı görsel
   altyazı çubuğu, görsel uyarı parlaması, uzun bildirim süresi)
-- Site içi anlık arama (Ctrl+K), rahatsız etmeyen döngülü reklam/vitrin
-  alanı ve Block Master Beta APK doğrudan indirme bağlantısı
+- Anasayfada sol ve sağ kenarlarda sadeliği koruyan, geleceğe hazır
+  reklam/vitrin alanları (harici reklam yokken oyun & stüdyo haberleri
+  ve özel görseller döner; tek tıkla gizlenebilir) + sayfa içi vitrin
+- Site içi anlık arama (Ctrl+K) ve Block Master Beta APK doğrudan
+  indirme bağlantısı
 ============================================================

@@ -957,7 +957,7 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
-  max-height: 220px;
+  max-height: 272px;
   overflow-y: auto;
 }
 
@@ -1210,6 +1210,317 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
 .promo-dot.active { background-color: var(--accent); transform: scale(1.25); }
+
+/* ==========================================================================
+   Minimal Editorial Left & Right Homepage Side Ad / Studio News Rails
+   Appears cleanly in desktop side margins (>= 1360px) — zero clutter/overlap!
+   ========================================================================== */
+
+.ad-rail {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  html[data-page='home'] main .container {
+    max-width: 1000px;
+  }
+
+  .ad-rail {
+    display: block;
+    position: fixed;
+    top: 96px;
+    width: 162px;
+    z-index: 60;
+    transition: opacity 0.36s var(--ease-silk), transform 0.36s var(--ease-silk);
+  }
+  .ad-rail.is-dismissed {
+    display: none;
+  }
+  .ad-rail-left {
+    inset-inline-start: 14px;
+  }
+  .ad-rail-right {
+    inset-inline-end: 14px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ad-rail {
+    width: 176px;
+  }
+  .ad-rail-left { inset-inline-start: 18px; }
+  .ad-rail-right { inset-inline-end: 18px; }
+}
+
+@media (min-width: 1600px) {
+  html[data-page='home'] main .container {
+    max-width: var(--container-max);
+  }
+  .ad-rail {
+    width: 192px;
+  }
+  .ad-rail-left { inset-inline-start: 24px; }
+  .ad-rail-right { inset-inline-end: 24px; }
+}
+
+.ad-rail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 11px;
+  border-radius: 18px;
+  background-color: var(--nav-bg);
+  backdrop-filter: saturate(170%) blur(18px);
+  -webkit-backdrop-filter: saturate(170%) blur(18px);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-soft);
+  animation: promoFade 0.55s var(--ease-silk) both;
+  transition:
+    border-color 0.36s var(--ease-silk),
+    box-shadow 0.42s var(--ease-silk),
+    transform 0.42s var(--ease-silk),
+    background-color 0.36s var(--ease-silk);
+}
+
+.ad-rail-card:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.ad-rail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ad-rail-kicker {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.rail-dismiss-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.rail-dismiss-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* Curated Mini Visual Artwork Header */
+.rail-art {
+  position: relative;
+  height: 86px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border-hairline);
+}
+
+.rail-art-bm {
+  background: radial-gradient(circle at 50% 35%, #1D3A73 0%, #0E1F3E 70%, #091326 100%);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+.rail-art-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 75% 20%, rgba(255, 94, 69, 0.24), transparent 55%);
+  pointer-events: none;
+}
+.rail-art-icon {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(4, 10, 24, 0.45);
+}
+
+.rail-art-demo {
+  background: linear-gradient(160deg, #10203E 0%, #0A1428 100%);
+  border-color: rgba(56, 189, 248, 0.2);
+}
+.rail-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 13px);
+  gap: 3px;
+}
+.rail-mini-grid span {
+  width: 13px;
+  height: 13px;
+  border-radius: 3.5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.rail-mini-grid span.empty {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.rail-art-online {
+  background: linear-gradient(155deg, #0D1E38 0%, #0A182B 100%);
+  border-color: rgba(24, 196, 121, 0.22);
+}
+
+.rail-art-studio,
+.rail-art-themes,
+.rail-art-a11y {
+  background-color: var(--bg-subtle);
+}
+
+.rail-art-gg {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-art-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rail-art-steps span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+}
+.rail-art-steps span.done { background-color: var(--text-primary); }
+.rail-art-steps span.active { background-color: var(--accent); transform: scale(1.2); }
+.rail-art-steps span.line { width: 16px; height: 2px; border-radius: 2px; }
+
+.rail-orbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rail-orbs span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-surface);
+  margin-inline-start: -5px;
+}
+.rail-orbs span:first-child { margin-inline-start: 0; }
+
+.rail-a11y-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-art-pill {
+  position: relative;
+  z-index: 1;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background-color: rgba(255, 94, 69, 0.22);
+  color: #FFE4DC;
+}
+.rail-pill-sky { background-color: rgba(56, 189, 248, 0.2); color: #E0F2FE; }
+.rail-pill-emerald { background-color: rgba(24, 196, 121, 0.22); color: #D1FAE5; }
+.rail-pill-neutral { background-color: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-hairline); }
+
+.ad-rail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ad-rail-tag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ad-rail-title {
+  font-size: 0.81rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.ad-rail-desc {
+  font-size: 0.72rem;
+  line-height: 1.44;
+  color: var(--text-secondary);
+}
+
+.ad-rail-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.ad-rail-cta {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.2s ease, transform 0.25s var(--ease-silk);
+}
+.ad-rail-cta:hover {
+  color: var(--accent-hover);
+  transform: translateX(2px);
+}
+
+.ad-rail-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rail-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.rail-dot.active {
+  background-color: var(--accent);
+  transform: scale(1.3);
+}
+
+.external-ad-img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
 
 /* ==========================================================================
    Modals (Search, Demo Account/Profile, Download Info) & Toast

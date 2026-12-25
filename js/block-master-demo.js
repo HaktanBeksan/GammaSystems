@@ -72,9 +72,10 @@
   }
 
   function paintBlock(x, y, sz, colOrIdx, flash) {
-    const cvdOn = Boolean(window.GAMMA_A11Y?.isCvdActive?.());
+    const cvdPaletteOn = Boolean(window.GAMMA_A11Y?.isCvdPaletteActive?.() ?? window.GAMMA_A11Y?.isCvdActive?.());
+    const cvdShapesOn = Boolean(window.GAMMA_A11Y?.isCvdShapesActive?.() ?? cvdPaletteOn);
     const idx = typeof colOrIdx === 'number' ? colOrIdx % COLORS.length : Math.max(0, COLORS.indexOf(colOrIdx));
-    const col = cvdOn ? CVD_COLORS[idx] : (typeof colOrIdx === 'number' ? COLORS[idx] : colOrIdx);
+    const col = cvdPaletteOn ? CVD_COLORS[idx] : (typeof colOrIdx === 'number' ? COLORS[idx] : colOrIdx);
     const pad = Math.max(1.2, sz * 0.055);
     const bs = sz - pad * 2;
     const rad = Math.max(3, bs * 0.24);
@@ -95,7 +96,7 @@
     ctx.fillStyle = 'rgba(255, 255, 255, 0.40)';
     ctx.fill();
 
-    if (cvdOn && bs >= 12) {
+    if (cvdShapesOn && bs >= 12) {
       paintCvdSymbol(bx + bs * 0.5, by + bs * 0.52, bs * 0.26, idx);
     }
 

@@ -206,6 +206,191 @@
   --shadow-dropdown: 0 24px 54px rgba(19, 37, 31, 0.10);
 }
 
+/* 6. Okyanus (Crisp Coastal Ocean Mist) */
+:root[data-site-theme='ocean']:not([data-page-theme]) {
+  --bg-page: #EFF6FA;
+  --bg-surface: #F9FCFE;
+  --bg-subtle: #E1EFF6;
+  --bg-elevated: #FFFFFF;
+  --bg-hero-grad: linear-gradient(180deg, #F9FCFE 0%, #EFF6FA 100%);
+
+  --nav-bg: rgba(239, 246, 250, 0.84);
+  --nav-bg-open: rgba(249, 252, 254, 0.98);
+  --dropdown-bg: rgba(249, 252, 254, 0.98);
+  --backdrop-dim: rgba(12, 34, 48, 0.22);
+
+  --text-primary: #0F2433;
+  --text-secondary: #3E5D73;
+  --text-tertiary: #6C8A9E;
+
+  --border-hairline: rgba(15, 36, 51, 0.09);
+  --border-strong: rgba(15, 36, 51, 0.16);
+
+  --accent: #0284C7;
+  --accent-hover: #0369A1;
+  --accent-soft: rgba(2, 132, 199, 0.11);
+
+  --btn-primary-bg: #0F2433;
+  --btn-primary-text: #F9FCFE;
+  --btn-primary-hover: #1C3A50;
+
+  --btn-secondary-bg: rgba(15, 36, 51, 0.055);
+  --btn-secondary-text: #0F2433;
+  --btn-secondary-hover: rgba(15, 36, 51, 0.10);
+
+  --shadow-soft: 0 4px 24px rgba(15, 36, 51, 0.05);
+  --shadow-card: 0 14px 36px rgba(15, 36, 51, 0.08);
+  --shadow-dropdown: 0 24px 54px rgba(15, 36, 51, 0.11);
+}
+
+/* 7. Günbatımı (Warm Sunset Sand Ivory) */
+:root[data-site-theme='sunset']:not([data-page-theme]) {
+  --bg-page: #FCF5EF;
+  --bg-surface: #FFFBF8;
+  --bg-subtle: #F4E7DC;
+  --bg-elevated: #FFFFFF;
+  --bg-hero-grad: linear-gradient(180deg, #FFFBF8 0%, #FCF5EF 100%);
+
+  --nav-bg: rgba(252, 245, 239, 0.84);
+  --nav-bg-open: rgba(255, 251, 248, 0.98);
+  --dropdown-bg: rgba(255, 251, 248, 0.98);
+  --backdrop-dim: rgba(42, 24, 16, 0.22);
+
+  --text-primary: #241914;
+  --text-secondary: #624D43;
+  --text-tertiary: #947D72;
+
+  --border-hairline: rgba(36, 25, 20, 0.09);
+  --border-strong: rgba(36, 25, 20, 0.16);
+
+  --accent: #D95B26;
+  --accent-hover: #C24D1C;
+  --accent-soft: rgba(217, 91, 38, 0.11);
+
+  --btn-primary-bg: #241914;
+  --btn-primary-text: #FFFBF8;
+  --btn-primary-hover: #3B2921;
+
+  --btn-secondary-bg: rgba(36, 25, 20, 0.055);
+  --btn-secondary-text: #241914;
+  --btn-secondary-hover: rgba(36, 25, 20, 0.10);
+
+  --shadow-soft: 0 4px 24px rgba(36, 25, 20, 0.05);
+  --shadow-card: 0 14px 36px rgba(36, 25, 20, 0.07);
+  --shadow-dropdown: 0 24px 54px rgba(36, 25, 20, 0.10);
+}
+
+/* 8. Kuvars Gülü (Editorial Rose Quartz) */
+:root[data-site-theme='rose']:not([data-page-theme]) {
+  --bg-page: #FAF2F5;
+  --bg-surface: #FFFBFD;
+  --bg-subtle: #F2E3E9;
+  --bg-elevated: #FFFFFF;
+  --bg-hero-grad: linear-gradient(180deg, #FFFBFD 0%, #FAF2F5 100%);
+
+  --nav-bg: rgba(250, 242, 245, 0.84);
+  --nav-bg-open: rgba(255, 251, 253, 0.98);
+  --dropdown-bg: rgba(255, 251, 253, 0.98);
+  --backdrop-dim: rgba(42, 18, 28, 0.22);
+
+  --text-primary: #26161C;
+  --text-secondary: #634853;
+  --text-tertiary: #947884;
+
+  --border-hairline: rgba(38, 22, 28, 0.09);
+  --border-strong: rgba(38, 22, 28, 0.16);
+
+  --accent: #C92A57;
+  --accent-hover: #B01E48;
+  --accent-soft: rgba(201, 42, 87, 0.10);
+
+  --btn-primary-bg: #26161C;
+  --btn-primary-text: #FFFBFD;
+  --btn-primary-hover: #3D242E;
+
+  --btn-secondary-bg: rgba(38, 22, 28, 0.055);
+  --btn-secondary-text: #26161C;
+  --btn-secondary-hover: rgba(38, 22, 28, 0.10);
+
+  --shadow-soft: 0 4px 24px rgba(38, 22, 28, 0.05);
+  --shadow-card: 0 14px 36px rgba(38, 22, 28, 0.07);
+  --shadow-dropdown: 0 24px 54px rgba(38, 22, 28, 0.10);
+}
+
+/* 9. Gece Moru (Velvet Midnight Violet) */
+:root[data-site-theme='midnight']:not([data-page-theme]) {
+  --bg-page: #0E0B1A;
+  --bg-surface: #161127;
+  --bg-subtle: #1E1835;
+  --bg-elevated: #261F42;
+  --bg-hero-grad: linear-gradient(180deg, #151028 0%, #0E0B1A 100%);
+
+  --nav-bg: rgba(14, 11, 26, 0.82);
+  --nav-bg-open: rgba(20, 15, 36, 0.98);
+  --dropdown-bg: rgba(20, 15, 36, 0.98);
+  --backdrop-dim: rgba(6, 4, 14, 0.60);
+
+  --text-primary: #F5F3FF;
+  --text-secondary: #B9AED9;
+  --text-tertiary: #7E73A3;
+
+  --border-hairline: rgba(221, 214, 254, 0.11);
+  --border-strong: rgba(221, 214, 254, 0.21);
+
+  --accent: #A78BFA;
+  --accent-hover: #C4B5FD;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+
+  --btn-primary-bg: #F5F3FF;
+  --btn-primary-text: #0E0B1A;
+  --btn-primary-hover: #FFFFFF;
+
+  --btn-secondary-bg: rgba(255, 255, 255, 0.08);
+  --btn-secondary-text: #F5F3FF;
+  --btn-secondary-hover: rgba(255, 255, 255, 0.15);
+
+  --shadow-soft: 0 6px 26px rgba(4, 2, 12, 0.40);
+  --shadow-card: 0 18px 46px rgba(4, 2, 12, 0.52);
+  --shadow-dropdown: 0 28px 64px rgba(4, 2, 12, 0.64);
+}
+
+/* 10. Köz Koyu (Matte Obsidian Amber) */
+:root[data-site-theme='ember']:not([data-page-theme]) {
+  --bg-page: #13100E;
+  --bg-surface: #1C1714;
+  --bg-subtle: #251F1B;
+  --bg-elevated: #2F2722;
+  --bg-hero-grad: linear-gradient(180deg, #1A1512 0%, #13100E 100%);
+
+  --nav-bg: rgba(19, 16, 14, 0.84);
+  --nav-bg-open: rgba(26, 21, 18, 0.98);
+  --dropdown-bg: rgba(26, 21, 18, 0.98);
+  --backdrop-dim: rgba(8, 6, 4, 0.60);
+
+  --text-primary: #FAF5EE;
+  --text-secondary: #C4B6A8;
+  --text-tertiary: #8A7C6E;
+
+  --border-hairline: rgba(250, 232, 210, 0.10);
+  --border-strong: rgba(250, 232, 210, 0.20);
+
+  --accent: #F59E0B;
+  --accent-hover: #FBBF24;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+
+  --btn-primary-bg: #FAF5EE;
+  --btn-primary-text: #13100E;
+  --btn-primary-hover: #FFFFFF;
+
+  --btn-secondary-bg: rgba(255, 255, 255, 0.08);
+  --btn-secondary-text: #FAF5EE;
+  --btn-secondary-hover: rgba(255, 255, 255, 0.15);
+
+  --shadow-soft: 0 6px 26px rgba(0, 0, 0, 0.40);
+  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.52);
+  --shadow-dropdown: 0 28px 64px rgba(0, 0, 0, 0.64);
+}
+
 /* Game Theme Applied to Main Site Pages Only: Block Master Palette */
 :root[data-site-theme='game-block-master']:not([data-page-theme]) {
   --bg-page: #0B1528;

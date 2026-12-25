@@ -397,11 +397,12 @@ html[data-a11y-scale='115'] { font-size: 115%; }
 html[data-a11y-scale='130'] { font-size: 130%; }
 html[data-a11y-scale='145'] { font-size: 145%; }
 
-/* High Contrast AAA — Light Themes */
-html[data-a11y-contrast='high'] {
+/* High Contrast AAA — Light Themes (beats tokens.css (0,3,0) specificity!) */
+:root:root:root[data-a11y-contrast='high'] {
   --bg-page: #FFFFFF;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F1F5F9;
+  --bg-elevated: #FFFFFF;
   --bg-hero-grad: #FFFFFF;
   --text-primary: #000000;
   --text-secondary: #111827;
@@ -411,19 +412,28 @@ html[data-a11y-contrast='high'] {
   --accent: #0038A8;
   --accent-hover: #00236B;
   --accent-soft: rgba(0, 56, 168, 0.14);
+  --accent-ink: #FFFFFF;
   --nav-bg: #FFFFFF;
+  --nav-bg-open: #FFFFFF;
   --dropdown-bg: #FFFFFF;
+  --btn-primary-bg: #000000;
+  --btn-primary-text: #FFFFFF;
+  --btn-secondary-bg: #F1F5F9;
+  --btn-secondary-text: #000000;
   --shadow-card: 0 0 0 2px #000000;
 }
 
 /* High Contrast AAA — Dark & Game Themes */
-html[data-a11y-contrast='high'][data-site-theme='dark'],
-html[data-a11y-contrast='high'][data-site-theme='nordic'],
-html[data-a11y-contrast='high'][data-site-theme='game-block-master'],
-html[data-a11y-contrast='high'][data-page-theme='block-master'] {
+:root:root:root[data-a11y-contrast='high'][data-site-theme='dark'],
+:root:root:root[data-a11y-contrast='high'][data-site-theme='nordic'],
+:root:root:root[data-a11y-contrast='high'][data-site-theme='midnight'],
+:root:root:root[data-a11y-contrast='high'][data-site-theme='ember'],
+:root:root:root[data-a11y-contrast='high'][data-site-theme='game-block-master'],
+:root:root:root[data-a11y-contrast='high'][data-page-theme='block-master'] {
   --bg-page: #000000;
   --bg-surface: #0A0F1C;
   --bg-subtle: #111A2E;
+  --bg-elevated: #141E36;
   --bg-hero-grad: #000000;
   --text-primary: #FFFFFF;
   --text-secondary: #F8FAFC;
@@ -433,9 +443,26 @@ html[data-a11y-contrast='high'][data-page-theme='block-master'] {
   --accent: #FFE066;
   --accent-hover: #FDE047;
   --accent-soft: rgba(255, 224, 102, 0.22);
+  --accent-ink: #000000;
   --nav-bg: #000000;
+  --nav-bg-open: #0A0F1C;
   --dropdown-bg: #0A0F1C;
+  --btn-primary-bg: #FFE066;
+  --btn-primary-text: #000000;
+  --btn-secondary-bg: #111A2E;
+  --btn-secondary-text: #FFFFFF;
   --shadow-card: 0 0 0 2px #FFFFFF;
+}
+
+/* Guarantee crisp dark ink on bright yellow accent fills in Dark High Contrast */
+html[data-a11y-contrast='high'] .a11y-seg-btn.active,
+html[data-a11y-contrast='high'] .a11y-fab.has-active .a11y-fab-icon,
+html[data-a11y-contrast='high'] .a11y-fab-badge,
+html[data-a11y-contrast='high'] .a11y-preset-btn.active .a11y-preset-ico,
+html[data-a11y-contrast='high'] .a11y-action-btn:hover,
+html[data-a11y-contrast='high'] .a11y-action-btn.is-speaking,
+html[data-a11y-contrast='high'] .lang-opt-btn.active {
+  color: var(--accent-ink, #FFFFFF) !important;
 }
 
 html[data-a11y-contrast='high'] .btn-primary,
@@ -444,6 +471,7 @@ html[data-a11y-contrast='high'] .pillar-card,
 html[data-a11y-contrast='high'] .compact-game-card,
 html[data-a11y-contrast='high'] .roadmap-callout,
 html[data-a11y-contrast='high'] .promo-slot-card,
+html[data-a11y-contrast='high'] .ad-rail-card,
 html[data-a11y-contrast='high'] .faq-item,
 html[data-a11y-contrast='high'] .drawer-acc-group {
   border-width: 2px !important;
@@ -489,6 +517,9 @@ html[data-a11y-guide='on'] .a11y-reading-guide {
   display: block;
 }
 
+/* Programmatic focus on <main> via Skip Link should not paint an unwanted box */
+main[tabindex='-1']:focus { outline: none; }
+
 /* TTS Speaking Highlight */
 .a11y-speaking-el {
   outline: 3px solid var(--accent) !important;
@@ -498,34 +529,42 @@ html[data-a11y-guide='on'] .a11y-reading-guide {
 
 /* ==========================================================================
    5. COLOR VISION DEFICIENCY (CVD) — Daltonization Filters + Non-Color Cues
-      Scoped to main content/chrome containers so position:fixed NEVER breaks!
+      Scoped to content/chrome containers so position:fixed NEVER breaks!
    ========================================================================== */
 
 html[data-a11y-cvd='protanopia'] main,
 html[data-a11y-cvd='protanopia'] .site-footer,
 html[data-a11y-cvd='protanopia'] .site-header,
-html[data-a11y-cvd='protanopia'] .nav-curtain {
+html[data-a11y-cvd='protanopia'] .nav-curtain,
+html[data-a11y-cvd='protanopia'] .ad-rail-card,
+html[data-a11y-cvd='protanopia'] .modal-card {
   filter: url(#gamma-cvd-protanopia);
 }
 
 html[data-a11y-cvd='deuteranopia'] main,
 html[data-a11y-cvd='deuteranopia'] .site-footer,
 html[data-a11y-cvd='deuteranopia'] .site-header,
-html[data-a11y-cvd='deuteranopia'] .nav-curtain {
+html[data-a11y-cvd='deuteranopia'] .nav-curtain,
+html[data-a11y-cvd='deuteranopia'] .ad-rail-card,
+html[data-a11y-cvd='deuteranopia'] .modal-card {
   filter: url(#gamma-cvd-deuteranopia);
 }
 
 html[data-a11y-cvd='tritanopia'] main,
 html[data-a11y-cvd='tritanopia'] .site-footer,
 html[data-a11y-cvd='tritanopia'] .site-header,
-html[data-a11y-cvd='tritanopia'] .nav-curtain {
+html[data-a11y-cvd='tritanopia'] .nav-curtain,
+html[data-a11y-cvd='tritanopia'] .ad-rail-card,
+html[data-a11y-cvd='tritanopia'] .modal-card {
   filter: url(#gamma-cvd-tritanopia);
 }
 
 html[data-a11y-cvd='monochrome'] main,
 html[data-a11y-cvd='monochrome'] .site-footer,
 html[data-a11y-cvd='monochrome'] .site-header,
-html[data-a11y-cvd='monochrome'] .nav-curtain {
+html[data-a11y-cvd='monochrome'] .nav-curtain,
+html[data-a11y-cvd='monochrome'] .ad-rail-card,
+html[data-a11y-cvd='monochrome'] .modal-card {
   filter: grayscale(100%) contrast(1.12);
 }
 
@@ -550,7 +589,7 @@ html[data-a11y-cvd-shapes='on'] .drawer-switch:checked::before {
   transform: translateY(-50%);
   font-size: 9px;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--accent-ink, #FFFFFF);
 }
 
 /* ==========================================================================
@@ -558,7 +597,7 @@ html[data-a11y-cvd-shapes='on'] .drawer-switch:checked::before {
       48px+ Large Hit Targets, Reduced Motion, Strong Focus, Large Cursor, Dwell
    ========================================================================== */
 
-html[data-a11y-targets='on'] button,
+html[data-a11y-targets='on'] button:not(.promo-dot):not(.rail-dot),
 html[data-a11y-targets='on'] a.btn,
 html[data-a11y-targets='on'] .nav-trigger,
 html[data-a11y-targets='on'] .nav-icon-btn,
@@ -576,6 +615,12 @@ html[data-a11y-targets='on'] input[type='search'],
 html[data-a11y-targets='on'] select {
   min-height: 48px !important;
   min-width: 48px;
+}
+html[data-a11y-targets='on'] .promo-dot,
+html[data-a11y-targets='on'] .rail-dot {
+  min-width: 24px !important;
+  min-height: 24px !important;
+  border-radius: 999px;
 }
 html[data-a11y-targets='on'] .a11y-fab,
 html[data-a11y-targets='on'] .back-top-btn {

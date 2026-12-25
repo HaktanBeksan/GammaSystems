@@ -106,7 +106,7 @@
     if (state.cvdMode !== 'none') html.setAttribute('data-a11y-cvd', state.cvdMode);
     else html.removeAttribute('data-a11y-cvd');
 
-    if (state.cvdShapes || state.cvdMode !== 'none') html.setAttribute('data-a11y-cvd-shapes', 'on');
+    if (state.cvdShapes) html.setAttribute('data-a11y-cvd-shapes', 'on');
     else html.removeAttribute('data-a11y-cvd-shapes');
 
     if (state.largeTargets) html.setAttribute('data-a11y-targets', 'on');
@@ -124,7 +124,7 @@
     if (state.longAlerts) html.setAttribute('data-a11y-long-alerts', 'on');
     else html.removeAttribute('data-a11y-long-alerts');
 
-    // Notify subscribers (scene3d, block-master-demo, etc.)
+    // Notify subscribers (scene3d, block-master-demo, ads-slot, etc.)
     listeners.forEach((fn) => {
       try { fn(state); } catch { /* ignore */ }
     });
@@ -180,15 +180,24 @@
   let flashTimer = null;
 
   function ensureHelperNodes() {
-    // 1. Skip-to-content link
+    // 1. Skip-to-content link (with programmatic <main> focus for keyboard users)
     const mainEl = document.querySelector('main');
-    if (mainEl && !mainEl.id) mainEl.id = 'main-content';
+    if (mainEl) {
+      if (!mainEl.id) mainEl.id = 'main-content';
+      if (!mainEl.hasAttribute('tabindex')) mainEl.setAttribute('tabindex', '-1');
+    }
     if (!document.getElementById('gamma-skip-link') && mainEl) {
       const skip = document.createElement('a');
       skip.id = 'gamma-skip-link';
       skip.className = 'gamma-skip-link';
       skip.href = `#${mainEl.id}`;
       skip.textContent = t('a11ySkipContent');
+      skip.addEventListener('click', (e) => {
+        e.preventDefault();
+        mainEl.focus({ preventScroll: false });
+        if (window.GAMMA_SCROLL) window.GAMMA_SCROLL.scrollTo(mainEl);
+        else mainEl.scrollIntoView();
+      });
       document.body.insertBefore(skip, document.body.firstChild);
     }
 
@@ -275,6 +284,13 @@
      Web Speech API Read-Aloud (Vision & Screen-Reader Assist)
      ======================================================================== */
   let lastSpokenEl = null;
+  let lastSpokenText = '';
+  let lastSpokenAt = 0;
+  let lastPointerDownAt = 0;
+
+  document.addEventListener('pointerdown', () => {
+    lastPointerDownAt = performance.now();
+  }, { passive: true, capture: true });
 
   function clearSpeakingHighlight() {
     if (lastSpokenEl) {
@@ -297,11 +313,16 @@
     }
   }
 
-  function speakText(text, highlightEl) {
+  function speakText(text, highlightEl, skipCaption) {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (!clean) return;
+    const now = performance.now();
+    if (clean === lastSpokenText && now - lastSpokenAt < 480) return;
+    lastSpokenText = clean;
+    lastSpokenAt = now;
+
     if (!('speechSynthesis' in window)) {
-      pushCaption(clean, 'TTS');
+      if (!skipCaption && state.visualCaptions) pushCaption(clean, 'TTS');
       return;
     }
     stopSpeaking();
@@ -327,7 +348,7 @@
       };
       window.speechSynthesis.speak(utter);
       updateReadBtnUI();
-      if (state.visualCaptions) pushCaption(clean.slice(0, 140), 'TTS');
+      if (!skipCaption && state.visualCaptions) pushCaption(clean.slice(0, 140), 'TTS');
     } catch { /* ignore */ }
   }
 
@@ -356,7 +377,7 @@
     if (fullText) speakText(fullText);
   }
 
-  // Click/Focus-to-Read listener
+  // Click/Focus-to-Read listener (deduped so pointer click never double-speaks!)
   document.addEventListener('click', (e) => {
     if (!state.clickToRead) return;
     if (e.target.closest('#gamma-a11y-panel, #gamma-a11y-fab')) return;
@@ -369,8 +390,10 @@
 
   document.addEventListener('focusin', (e) => {
     if (!state.clickToRead) return;
+    // Skip mouse-triggered focusin so click handles it cleanly without stuttering
+    if (performance.now() - lastPointerDownAt < 350) return;
     const el = e.target;
-    if (!el || el.closest?.('#gamma-a11y-panel')) return;
+    if (!el || el === document.querySelector('main') || el.closest?.('#gamma-a11y-panel')) return;
     const label = el.getAttribute?.('aria-label') || el.textContent || el.getAttribute?.('placeholder') || '';
     const trimmed = label.replace(/\s+/g, ' ').trim().slice(0, 160);
     if (trimmed) speakText(trimmed, el);
@@ -381,7 +404,8 @@
      ======================================================================== */
   const DWELL_MS = 1200;
   const DWELL_CIRC = 113.1;
-  const DWELL_SELECTOR = 'a[href], button:not([disabled]), input, select, label.drawer-notif-row, [role="button"], [role="menuitem"], .faq-question';
+  const DWELL_SELECTOR = 'label.drawer-notif-row, a[href], button:not([disabled]), select, input[type="checkbox"], input[type="radio"], [role="button"], [role="menuitem"], .faq-question';
+  const DWELL_TEXT_INPUT = 'input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea';
 
   let dwellTarget = null;
   let dwellStart = 0;
@@ -390,6 +414,15 @@
   let dwellCooldownUntil = 0;
   let pointerX = 0;
   let pointerY = 0;
+
+  function resolveDwellTarget(node) {
+    if (!node?.closest) return null;
+    const rowLabel = node.closest('label.drawer-notif-row');
+    if (rowLabel) return rowLabel;
+    const txtIn = node.closest(DWELL_TEXT_INPUT);
+    if (txtIn && document.activeElement !== txtIn) return txtIn;
+    return node.closest(DWELL_SELECTOR);
+  }
 
   function cancelDwell() {
     dwellTarget = null;
@@ -404,7 +437,7 @@
   }
 
   function dwellTick(now) {
-    if (!state.dwellClick || !dwellTarget) {
+    if (!state.dwellClick || !dwellTarget || !document.contains(dwellTarget)) {
       cancelDwell();
       return;
     }
@@ -420,9 +453,12 @@
     if (p >= 1) {
       const targetToClick = dwellTarget;
       dwellLastClicked = targetToClick;
-      dwellCooldownUntil = performance.now() + 950;
+      dwellCooldownUntil = performance.now() + 1000;
       cancelDwell();
-      try { targetToClick.click(); } catch { /* ignore */ }
+      try {
+        if (targetToClick.matches?.(DWELL_TEXT_INPUT)) targetToClick.focus();
+        else targetToClick.click();
+      } catch { /* ignore */ }
       return;
     }
     dwellRaf = requestAnimationFrame(dwellTick);
@@ -442,7 +478,7 @@
       return;
     }
 
-    const hit = e.target?.closest?.(DWELL_SELECTOR);
+    const hit = resolveDwellTarget(e.target);
     if (!hit) {
       cancelDwell();
       return;
@@ -543,6 +579,8 @@
   function renderUI() {
     injectSvgFilters();
     ensureHelperNodes();
+
+    const prevScrollTop = document.querySelector('#gamma-a11y-panel .a11y-scroll')?.scrollTop || 0;
 
     const skip = document.getElementById('gamma-skip-link');
     if (skip) skip.textContent = t('a11ySkipContent');
@@ -842,6 +880,11 @@
       </aside>
     `;
 
+    const nextScrollEl = document.querySelector('#gamma-a11y-panel .a11y-scroll');
+    if (nextScrollEl && prevScrollTop > 0) {
+      nextScrollEl.scrollTop = prevScrollTop;
+    }
+
     bindEvents();
   }
 
@@ -998,6 +1041,8 @@
     close: closePanel,
     getState: () => ({ ...state }),
     isReducedMotion: () => Boolean(state.reduceMotion),
+    isCvdPaletteActive: () => state.cvdMode !== 'none',
+    isCvdShapesActive: () => Boolean(state.cvdShapes),
     isCvdActive: () => state.cvdMode !== 'none' || Boolean(state.cvdShapes),
     getCvdMode: () => state.cvdMode,
     caption: pushCaption,
@@ -1007,7 +1052,7 @@
     onToast: (msg) => {
       if (state.visualCaptions) pushCaption(msg, t('a11yCcAlertTag'));
       if (state.visualFlash) triggerVisualFlash();
-      if (state.clickToRead) speakText(msg);
+      if (state.clickToRead) speakText(msg, null, true);
       return state.longAlerts ? 6500 : 2800;
     },
     onChange: (fn) => listeners.add(fn),

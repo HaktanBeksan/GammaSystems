@@ -14,19 +14,110 @@ window.GAMMA_CONFIG = {
     privacy: { email: 'gizlilik@gammagames.demo' },
   },
 
-  // Ana sayfa için 5 standart site teması (oyun sayfalarını etkilemez)
+  // Ana sayfa için 10 seçkin site teması (oyun sayfalarını etkilemez)
   siteThemes: [
     { id: 'light', nameKey: 'themeLight', dot: '#F5F5F7', accent: '#0071E3' },
     { id: 'dark', nameKey: 'themeDark', dot: '#131518', accent: '#2997FF' },
     { id: 'warm', nameKey: 'themeWarm', dot: '#EAE5DA', accent: '#0A66C2' },
     { id: 'nordic', nameKey: 'themeNordic', dot: '#0F1B2E', accent: '#38BDF8' },
     { id: 'sage', nameKey: 'themeSage', dot: '#DCE8E2', accent: '#0F766E' },
+    { id: 'ocean', nameKey: 'themeOcean', dot: '#E2F1F8', accent: '#0284C7' },
+    { id: 'sunset', nameKey: 'themeSunset', dot: '#F7E7DA', accent: '#D95B26' },
+    { id: 'rose', nameKey: 'themeRose', dot: '#F5E4EA', accent: '#C92A57' },
+    { id: 'midnight', nameKey: 'themeMidnight', dot: '#151026', accent: '#A78BFA' },
+    { id: 'ember', nameKey: 'themeEmber', dot: '#1D1814', accent: '#F59E0B' },
   ],
 
-  // Geleceğe hazır reklam / stüdyo vitrin döngüsü
+  // Geleceğe hazır reklam alanları (Anasayfa Sol/Sağ Şerit + Orta Vitrin)
+  // Gerçek harici reklam bağlandığında externalAds içindeki ilgili slot doldurulur;
+  // aksi halde site & oyunlar hakkında uyumlu görseller ve haberler yumuşakça döner.
   adSlots: {
     adNetworkEnabled: false,
-    rotationIntervalMs: 6500,
+    rotationIntervalMs: 7200,
+    externalAds: {
+      'home-left': null,
+      'home-right': null,
+      'home-mid': null,
+    },
+    leftRailSlides: [
+      {
+        id: 'rail-bm-beta',
+        visual: 'bm-beta',
+        badgeKey: 'adRailNewsGame',
+        titleKey: 'adRailBmBetaTitle',
+        descKey: 'adRailBmBetaDesc',
+        ctaKey: 'btnDirectDownload',
+        href: 'https://haktanbeksan.github.io/GammaSystems/downloads/BlockMaster-Beta.apk',
+        externalDownload: true,
+        downloadName: 'BlockMaster-Beta.apk',
+        iconPath: 'assets/images/block-master-icon.png',
+        accent: '#FF5E45',
+      },
+      {
+        id: 'rail-bm-demo',
+        visual: 'bm-demo',
+        badgeKey: 'adHouseFeature',
+        titleKey: 'adRailBmDemoTitle',
+        descKey: 'adRailBmDemoDesc',
+        ctaKey: 'btnLiveDemo',
+        href: 'games/block-master.html#canli-demo',
+        externalDownload: false,
+        iconPath: 'assets/images/block-master-icon.png',
+        accent: '#38BDF8',
+      },
+      {
+        id: 'rail-bm-online',
+        visual: 'bm-online',
+        badgeKey: 'adRailNewsUpdate',
+        titleKey: 'adRailBmOnlineTitle',
+        descKey: 'adRailBmOnlineDesc',
+        ctaKey: 'adRailBtnDetails',
+        href: 'games/block-master.html#guncellemeler',
+        externalDownload: false,
+        iconPath: '',
+        accent: '#18C479',
+      },
+    ],
+    rightRailSlides: [
+      {
+        id: 'rail-gg-roadmap',
+        visual: 'gg-roadmap',
+        badgeKey: 'adRailNewsStudio',
+        titleKey: 'adRailRoadmapTitle',
+        descKey: 'adRailRoadmapDesc',
+        ctaKey: 'adRailBtnDetails',
+        href: 'roadmap.html',
+        externalDownload: false,
+        iconPath: '',
+        accent: '#0071E3',
+      },
+      {
+        id: 'rail-gg-themes',
+        visual: 'gg-themes',
+        badgeKey: 'adRailNewsSite',
+        titleKey: 'adRailThemesTitle',
+        descKey: 'adRailThemesDesc',
+        ctaKey: 'adRailBtnThemes',
+        action: 'open-drawer',
+        href: '#',
+        externalDownload: false,
+        iconPath: '',
+        accent: '#A78BFA',
+      },
+      {
+        id: 'rail-gg-a11y',
+        visual: 'gg-a11y',
+        badgeKey: 'adRailNewsNew',
+        titleKey: 'adRailA11yTitle',
+        descKey: 'adRailA11yDesc',
+        ctaKey: 'adRailBtnExplore',
+        action: 'open-a11y',
+        href: '#',
+        externalDownload: false,
+        iconPath: '',
+        accent: '#0284C7',
+      },
+    ],
     houseSlides: [
       {
         id: 'bm-beta',

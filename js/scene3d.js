@@ -75,6 +75,28 @@
         shadow: 'rgba(4, 10, 24, 0.28)',
       };
     }
+    if (siteTheme === 'midnight') {
+      return {
+        isDark: true,
+        silver: ['#EDE9FE', '#9C8CC9', '#312554'],
+        glass: 'rgba(221, 214, 254, ',
+        glassStroke: 'rgba(237, 233, 254, 0.36)',
+        ceramic: ['#DDD6FE', '#7C6FA6', '#211A3A'],
+        accent: ['#A78BFA', '#8B5CF6', '#C4B5FD'],
+        shadow: 'rgba(6, 4, 16, 0.36)',
+      };
+    }
+    if (siteTheme === 'ember') {
+      return {
+        isDark: true,
+        silver: ['#F5EDE4', '#A89784', '#3B3128'],
+        glass: 'rgba(253, 230, 188, ',
+        glassStroke: 'rgba(255, 240, 214, 0.32)',
+        ceramic: ['#E5D8C9', '#8A7866', '#28211B'],
+        accent: ['#F59E0B', '#D97706', '#FBBF24'],
+        shadow: 'rgba(0, 0, 0, 0.38)',
+      };
+    }
     if (siteTheme === 'dark' || siteTheme === 'nordic') {
       return {
         isDark: true,
@@ -84,6 +106,39 @@
         ceramic: ['#CBD5E1', '#6B7280', '#1F242D'],
         accent: ['#60A5FA', '#94A3B8', '#38BDF8'],
         shadow: 'rgba(0, 0, 0, 0.32)',
+      };
+    }
+    if (siteTheme === 'ocean') {
+      return {
+        isDark: false,
+        silver: ['#F4FAFD', '#B0D0E2', '#648CA4'],
+        glass: 'rgba(214, 239, 252, ',
+        glassStroke: 'rgba(255, 255, 255, 0.82)',
+        ceramic: ['#FAFDFF', '#D1E6F2', '#82A7BE'],
+        accent: ['#0284C7', '#7DD3FC', '#94A3B8'],
+        shadow: 'rgba(15, 36, 51, 0.08)',
+      };
+    }
+    if (siteTheme === 'sunset') {
+      return {
+        isDark: false,
+        silver: ['#FFF9F4', '#DFC5B4', '#9A7967'],
+        glass: 'rgba(254, 233, 216, ',
+        glassStroke: 'rgba(255, 255, 255, 0.84)',
+        ceramic: ['#FFFCFA', '#EEDAC9', '#AD8C79'],
+        accent: ['#FDBA74', '#FB923C', '#E8D5C4'],
+        shadow: 'rgba(36, 25, 20, 0.08)',
+      };
+    }
+    if (siteTheme === 'rose') {
+      return {
+        isDark: false,
+        silver: ['#FFF8FA', '#DEC2CD', '#9B7585'],
+        glass: 'rgba(252, 228, 237, ',
+        glassStroke: 'rgba(255, 255, 255, 0.84)',
+        ceramic: ['#FFFBFD', '#EED7E0', '#B08999'],
+        accent: ['#FDA4AF', '#F472B6', '#EAD7DF'],
+        shadow: 'rgba(38, 22, 28, 0.08)',
       };
     }
     if (siteTheme === 'sage') {
