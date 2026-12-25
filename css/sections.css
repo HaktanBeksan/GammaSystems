@@ -104,9 +104,10 @@ main { padding-top: var(--nav-height); }
 .compact-game-card:hover,
 .compact-game-card:focus-within,
 .compact-game-card.is-expanded {
-  transform: translateY(-4px) scale(1.007);
-  box-shadow: 0 28px 60px rgba(10, 20, 44, 0.30);
-  border-color: rgba(56, 189, 248, 0.42);
+  transition-delay: 0s;
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 30px 64px rgba(10, 20, 44, 0.32);
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
 .compact-game-card:hover::before,
@@ -290,7 +291,8 @@ main { padding-top: var(--nav-height); }
 
 .roadmap-callout:hover,
 .roadmap-callout:focus-within {
-  transform: translateY(-4px) scale(1.006);
+  transition-delay: 0s;
+  transform: translateY(-5px) scale(1.01);
   box-shadow: var(--shadow-card);
   border-color: var(--border-strong);
 }
@@ -333,7 +335,8 @@ main { padding-top: var(--nav-height); }
 }
 
 .pillar-card:hover {
-  transform: translateY(-3px) scale(1.005);
+  transition-delay: 0s;
+  transform: translateY(-5px) scale(1.008);
   box-shadow: var(--shadow-card);
   border-color: var(--border-strong);
 }
@@ -424,7 +427,8 @@ main { padding-top: var(--nav-height); }
     background-color 0.72s var(--ease-silk);
 }
 .roadmap-card:hover {
-  transform: translateY(-3px) scale(1.005);
+  transition-delay: 0s;
+  transform: translateY(-5px) scale(1.008);
   box-shadow: var(--shadow-card);
   border-color: var(--border-strong);
 }
@@ -483,7 +487,8 @@ main { padding-top: var(--nav-height); }
     background-color 0.68s var(--ease-silk);
 }
 .slot-box:hover {
-  transform: translateY(-3px);
+  transition-delay: 0s;
+  transform: translateY(-4px);
   box-shadow: var(--shadow-soft);
   border-color: var(--border-strong);
   background-color: var(--bg-surface);
@@ -514,7 +519,8 @@ main { padding-top: var(--nav-height); }
     background-color 0.72s var(--ease-silk);
 }
 .contact-card:hover {
-  transform: translateY(-3px) scale(1.005);
+  transition-delay: 0s;
+  transform: translateY(-5px) scale(1.008);
   box-shadow: var(--shadow-card);
   border-color: var(--border-strong);
 }

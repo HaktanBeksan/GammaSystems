@@ -389,19 +389,19 @@
     const scrollCueBtn = document.getElementById('page-intro-scroll-btn');
 
     function updateIntroProgress() {
-      const stageH = stage.offsetHeight || window.innerHeight * 1.18;
+      const stageH = stage.offsetHeight || window.innerHeight;
       const y = window.scrollY || 0;
-      const fadeSpan = Math.max(240, stageH * 0.72);
+      const fadeSpan = Math.max(220, stageH * 0.62);
       const p = Math.max(0, Math.min(1, y / fadeSpan));
 
       // Content softly illuminates as user scrolls down out of the full-screen cover
-      const revStart = stageH * 0.14;
-      const revSpan = Math.max(220, stageH * 0.56);
+      const revStart = stageH * 0.08;
+      const revSpan = Math.max(200, stageH * 0.54);
       const rev = Math.max(0, Math.min(1, (y - revStart) / revSpan));
 
       html.style.setProperty('--intro-p', p.toFixed(4));
       html.style.setProperty('--intro-reveal', rev.toFixed(4));
-      html.classList.toggle('intro-scrolled', y > 28);
+      html.classList.toggle('intro-scrolled', y > 24);
       html.classList.toggle('intro-done', rev >= 0.995);
     }
 
@@ -411,7 +411,7 @@
 
     scrollCueBtn?.addEventListener('click', () => {
       const targetY = Math.max(0, stage.offsetHeight - 54);
-      smoothScrollApi.scrollTo(targetY, 1080);
+      smoothScrollApi.scrollTo(targetY, 1020);
     });
   })();
 
@@ -424,16 +424,21 @@
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
+            const target = entry.target;
+            target.classList.add('is-visible');
+            // Clear entrance delay once visible so hover transitions respond with zero lag
+            setTimeout(() => target.classList.add('is-revealed-done'), 1150);
+            io.unobserve(target);
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -12px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 90px 0px' }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+    revealEls.forEach((el) => {
+      el.classList.add('is-visible', 'is-revealed-done');
+    });
   }
 
   /* ========================================================================
