@@ -27,8 +27,11 @@ GammaGames (GG) Web Sitesi — Hızlı Kullanım Rehberi
   çevrimiçi çok oyunculu, yeni oyun modları ve geliştirmeler)
 - Üst menüde Yardım'ın yanında Sıradaki Adımlarımız (Oyun
   Güncellemeleri, Yeni Oyunlarımız ve Firma Geleceği alt sekmeleri)
-- 11 dil desteği (TR, EN, 中文, HI, ES, FR, AR-RTL, BN, PT, RU, UR-RTL)
-- Sağ üst açılır menüde 5 ana site teması + ana sayfa için Oyun Temaları
+- 11 dil desteği üst çubuktaki özel dil menüsünde (TR, EN, 中文, HI, ES,
+  FR, AR-RTL, BN, PT, RU, UR-RTL)
+- Kompakt ve açılır/kapanır sağ ayarlar çekmecesi (Sistem Temaları ve
+  altında Oyun Temaları akordeonları + tek satır Hesap & Bildirimler)
+- İnce üst kaydırma ilerleme çubuğu ve yumuşak "Yukarı dön" butonu
 - Site içi anlık arama (Ctrl+K), demo hesap/profil/bildirim/hesap silme,
   rahatsız etmeyen döngülü reklam/vitrin alanı ve Block Master Beta APK
   doğrudan indirme bağlantısı

@@ -76,8 +76,8 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
       lastTs = now;
 
-      // Frame-rate independent exponential velvety damping (Lenis-like glide)
-      const alpha = 1 - Math.exp(-5.0 * dt);
+      // Frame-rate independent exponential silky damping (responsive & smooth)
+      const alpha = 1 - Math.exp(-6.6 * dt);
       currentY += (targetY - currentY) * alpha;
 
       if (Math.abs(targetY - currentY) < 0.35) {
@@ -115,7 +115,7 @@
 
         // Clamp extreme wheel spikes so rapid mouse ticks glide gently
         const clamped = Math.max(-220, Math.min(220, raw));
-        targetY = Math.max(0, Math.min(maxScrollY(), targetY + clamped * 1.15));
+        targetY = Math.max(0, Math.min(maxScrollY(), targetY + clamped * 1.12));
 
         if (!wheelRaf) {
           lastTs = 0;
@@ -137,7 +137,7 @@
       }
     }, { passive: true });
 
-    function scrollTo(target, durationMs = 940) {
+    function scrollTo(target, durationMs = 740) {
       cancelProgrammatic();
       stopWheelLoop();
 
@@ -179,7 +179,7 @@
       const targetEl = document.querySelector(hash);
       if (!targetEl) return;
       e.preventDefault();
-      scrollTo(targetEl, 920);
+      scrollTo(targetEl, 720);
       if (history.replaceState) {
         try { history.replaceState(null, '', hash); } catch { /* ignore */ }
       }
@@ -189,6 +189,51 @@
   })();
 
   window.GAMMA_SCROLL = smoothScrollApi;
+
+  /* ========================================================================
+     1b. Top Scroll Progress Hairline & Floating Back-to-Top Pill
+     ======================================================================== */
+  (function initScrollChrome() {
+    let backBtn = document.getElementById('gamma-back-top');
+    if (!backBtn) {
+      backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.id = 'gamma-back-top';
+      backBtn.className = 'back-top-btn';
+      backBtn.setAttribute('aria-label', t()('backToTopLabel'));
+      backBtn.setAttribute('title', t()('backToTopLabel'));
+      backBtn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6"/>
+        </svg>
+      `;
+      document.body.appendChild(backBtn);
+      backBtn.addEventListener('click', () => {
+        smoothScrollApi.scrollTo(0, 720);
+      });
+    }
+
+    function syncBackBtnLabel() {
+      const lbl = t()('backToTopLabel');
+      backBtn.setAttribute('aria-label', lbl);
+      backBtn.setAttribute('title', lbl);
+    }
+    if (window.GAMMA_I18N) window.GAMMA_I18N.onChange(syncBackBtnLabel);
+
+    function updateScrollChrome() {
+      const doc = document.documentElement;
+      const maxY = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const y = window.scrollY || 0;
+      const ratio = Math.max(0, Math.min(1, y / maxY));
+      const fill = document.getElementById('scroll-progress-fill');
+      if (fill) fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      backBtn.classList.toggle('is-visible', y > 460);
+    }
+
+    updateScrollChrome();
+    window.addEventListener('scroll', updateScrollChrome, { passive: true });
+    window.addEventListener('resize', updateScrollChrome, { passive: true });
+  })();
 
   /* ========================================================================
      2. Large-Card Full-Screen Portal Transitions (Main/Card Boxes Only!)
@@ -284,7 +329,7 @@
 
       setTimeout(() => {
         window.location.href = destHref;
-      }, 880);
+      }, 660);
     }
 
     document.addEventListener('click', (e) => {
@@ -408,7 +453,7 @@
 
     scrollCueBtn?.addEventListener('click', () => {
       const targetY = Math.max(0, stage.offsetHeight - 54);
-      smoothScrollApi.scrollTo(targetY, 1020);
+      smoothScrollApi.scrollTo(targetY, 780);
     });
   })();
 
@@ -424,7 +469,7 @@
             const target = entry.target;
             target.classList.add('is-visible');
             // Clear entrance delay once visible so hover transitions respond with zero lag
-            setTimeout(() => target.classList.add('is-revealed-done'), 1150);
+            setTimeout(() => target.classList.add('is-revealed-done'), 820);
             io.unobserve(target);
           }
         });
