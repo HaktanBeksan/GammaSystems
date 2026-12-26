@@ -492,7 +492,13 @@ html[data-a11y-contrast='high'] a {
 }
 html[data-a11y-contrast='high'] .ad-rail-scrim,
 html[data-a11y-contrast='high'] .promo-bg-scrim {
-  background: rgba(0, 0, 0, 0.8) !important;
+  background: rgba(0, 0, 0, 0.84) !important;
+}
+html[data-a11y-contrast='high'] .ad-rail-title,
+html[data-a11y-contrast='high'] .promo-slot-title {
+  background: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  color: #FFFFFF !important;
 }
 
 /* Readable Spacing (Dyslexia & Low-Vision Friendly Typography) */
