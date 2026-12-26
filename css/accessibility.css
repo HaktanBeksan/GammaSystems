@@ -461,7 +461,14 @@ html[data-a11y-contrast='high'] .a11y-fab-badge,
 html[data-a11y-contrast='high'] .a11y-preset-btn.active .a11y-preset-ico,
 html[data-a11y-contrast='high'] .a11y-action-btn:hover,
 html[data-a11y-contrast='high'] .a11y-action-btn.is-speaking,
-html[data-a11y-contrast='high'] .lang-opt-btn.active {
+html[data-a11y-contrast='high'] .lang-opt-btn.active,
+html[data-a11y-contrast='high'] .notif-filter-btn.active,
+html[data-a11y-contrast='high'] .nav-notif-badge,
+html[data-a11y-contrast='high'] .acc-pop-badge,
+html[data-a11y-contrast='high'] .topic-add-btn,
+html[data-a11y-contrast='high'] .topic-added-pill.has-items,
+html[data-a11y-contrast='high'] .tfilter-btn.active,
+html[data-a11y-contrast='high'] .ctab-btn.active .ctab-count {
   color: var(--accent-ink, #FFFFFF) !important;
 }
 
@@ -473,7 +480,10 @@ html[data-a11y-contrast='high'] .roadmap-callout,
 html[data-a11y-contrast='high'] .promo-slot-wrap,
 html[data-a11y-contrast='high'] .ad-rail,
 html[data-a11y-contrast='high'] .faq-item,
-html[data-a11y-contrast='high'] .drawer-acc-group {
+html[data-a11y-contrast='high'] .drawer-acc-group,
+html[data-a11y-contrast='high'] .fb-step-block,
+html[data-a11y-contrast='high'] .ticket-card,
+html[data-a11y-contrast='high'] .ads-opt-card {
   border-width: 2px !important;
 }
 html[data-a11y-contrast='high'] a {

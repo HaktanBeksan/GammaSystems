@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr" data-root="./" data-page="contact" data-site-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim &amp; Talepler — GammaGames (GG)</title>
+  <meta name="description" content="GammaGames (GG) iletişim merkezi: Destek, Hata Bildirimi, Çoklu Konu Öneri Formu, Reklam Seçenekleri ve Talepler takibi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='14' fill='%23FFFFFF' letter-spacing='-1'%3EGG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css?v=20261225-10" />
+  <link rel="stylesheet" href="./css/base.css?v=20261225-10" />
+  <link rel="stylesheet" href="./css/sections.css?v=20261225-10" />
+  <link rel="stylesheet" href="./css/contact.css?v=20261225-10" />
+  <link rel="stylesheet" href="./css/accessibility.css?v=20261225-10" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main id="main-content">
+    <!-- CONTACT HERO & SECTION SWITCHER -->
+    <section class="page-hero contact-hero">
+      <div class="container">
+        <div class="section-head hero-enter" style="margin-bottom:0">
+          <div class="eyebrow" data-i18n="contactPageEyebrow">İletişim Merkezi</div>
+          <h1 class="display-title" data-i18n="contactPageTitle">Bize ulaşın, geliştirin, takip edin.</h1>
+          <p class="lead-copy" data-i18n="contactPageLead">
+            Hata bildirin, oyun veya site bölümleri için görselli öneriler gönderin, destek veya reklam başvurusu oluşturun ve tüm kayıtlarınızı Talepler bölümünden takip edin.
+          </p>
+
+          <div class="contact-tabs" id="contact-tabs" role="tablist" aria-label="İletişim bölümleri">
+            <button type="button" role="tab" aria-selected="true" class="ctab-btn active" data-ctab="feedback" id="ctab-feedback">
+              <span data-i18n="navContactFeedback">Önerileriniz &amp; Hatalar</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ctab-btn" data-ctab="support" id="ctab-support">
+              <span data-i18n="navContactSupport">Destek</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ctab-btn" data-ctab="ads" id="ctab-ads">
+              <span data-i18n="navContactAds">Reklam Seçenekleri</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ctab-btn" data-ctab="tickets" id="ctab-tickets">
+              <span data-i18n="navContactTickets">Talepler</span>
+              <span class="ctab-count" id="tickets-tab-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PANEL 1: ÖNERİLERİNİZ & HATALAR (Interactive Multi-Step Builder)
+         ================================================================ -->
+    <section class="contact-panel is-active" id="panel-feedback" data-cpanel="feedback" role="tabpanel" aria-labelledby="ctab-feedback">
+      <div class="container-narrow">
+        <div class="fb-shell" id="geri-bildirim">
+          <!-- STEP 1: HATA MI, ÖNERİ Mİ? -->
+          <div class="fb-step-block">
+            <div class="fb-step-head">
+              <span class="fb-step-num">1</span>
+              <div>
+                <h2 class="fb-step-title" data-i18n="fbStep1Title">Ne iletmek istiyorsunuz?</h2>
+                <p class="fb-step-sub" data-i18n="fbStep1Sub">Önce bildirim türünü seçin; form seçiminize göre şekillenir.</p>
+              </div>
+            </div>
+
+            <div class="choice-grid-2" id="fb-type-grid">
+              <button type="button" class="choice-card" data-fb-type="bug" id="fb-pick-bug" aria-pressed="false">
+                <span class="choice-icon choice-icon-bug" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 2l1.88 1.88M14.12 3.88L16 2"/>
+                    <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/>
+                    <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6Z"/>
+                    <path d="M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/>
+                  </svg>
+                </span>
+                <span class="choice-body">
+                  <strong data-i18n="fbTypeBug">Hata Bildir</strong>
+                  <span data-i18n="fbTypeBugDesc">Karşılaştığınız sorunu sohbet kutusunda anlatın ve ekran görüntüsü ekleyin.</span>
+                  <span class="choice-limit-chip" data-i18n="fbBugLimitBadge">Maks. 200 karakter</span>
+                </span>
+              </button>
+
+              <button type="button" class="choice-card" data-fb-type="suggestion" id="fb-pick-suggestion" aria-pressed="false">
+                <span class="choice-icon choice-icon-sugg" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                    <path d="M9 18h6M10 22h4"/>
+                  </svg>
+                </span>
+                <span class="choice-body">
+                  <strong data-i18n="fbTypeSuggestion">Öneri Gönder</strong>
+                  <span data-i18n="fbTypeSuggestionDesc">İlgili bölümleri + ile ekleyin; her konu için ayrı öneri kutusu ve görsel alanı açılır.</span>
+                  <span class="choice-limit-chip" data-i18n="fbSuggLimitBadge">Konu başı maks. 100 karakter</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: SİTE Mİ, OYUN MU? (+ OYUN LİSTESİ) -->
+          <div class="fb-step-block is-hidden" id="fb-step-target">
+            <div class="fb-step-head">
+              <span class="fb-step-num">2</span>
+              <div>
+                <h2 class="fb-step-title" data-i18n="fbStep2Title">Hangi alan hakkında?</h2>
+                <p class="fb-step-sub" data-i18n="fbStep2Sub">Web sitemiz veya aktif oyunlarımız arasından seçim yapın.</p>
+              </div>
+            </div>
+
+            <div class="choice-grid-2" id="fb-target-grid">
+              <button type="button" class="choice-card choice-card-compact" data-fb-target="site" id="fb-pick-site" aria-pressed="false">
+                <span class="choice-icon choice-icon-site" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                    <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18Z"/>
+                  </svg>
+                </span>
+                <span class="choice-body">
+                  <strong data-i18n="fbTargetSite">Web Sitesi</strong>
+                  <span data-i18n="fbTargetSiteDesc">Anasayfa, temalar, dil, erişilebilirlik, hesap ve site araçları.</span>
+                </span>
+              </button>
+
+              <button type="button" class="choice-card choice-card-compact" data-fb-target="game" id="fb-pick-game" aria-pressed="false">
+                <span class="choice-icon choice-icon-game" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="7" width="18" height="10" rx="5"/>
+                    <path d="M7.5 12h3M9 10.5v3"/>
+                    <circle cx="15.5" cy="11" r="0.8" fill="currentColor"/>
+                    <circle cx="17.5" cy="13" r="0.8" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="choice-body">
+                  <strong data-i18n="fbTargetGame">Oyun</strong>
+                  <span data-i18n="fbTargetGameDesc">Aktif oyunlarımızı listeleyin ve ilgili oyunu seçin.</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- ACTIVE GAMES PICKER (SHOWN ONLY WHEN 'OYUN' IS SELECTED) -->
+            <div class="fb-game-picker is-hidden" id="fb-game-picker">
+              <div class="fb-sub-label" data-i18n="fbPickGameLabel">Mevcut Oyunlarımızdan Birini Seçin</div>
+              <div class="fb-game-grid" id="fb-game-list"></div>
+            </div>
+          </div>
+
+          <!-- STEP 3A: BUG CHAT COMPOSER (200 CHARS + IMAGE ATTACHMENT) -->
+          <form id="fb-main-form" novalidate>
+            <div class="fb-step-block is-hidden" id="fb-bug-stage">
+              <div class="fb-step-head">
+                <span class="fb-step-num">3</span>
+                <div>
+                  <h2 class="fb-step-title" data-i18n="fbBugStageTitle">Hata Detayları</h2>
+                  <p class="fb-step-sub" data-i18n="fbBugStageSub">Yaşadığınız sorunu kısaca yazın ve varsa ilgili ekran görüntüsünü ekleyin.</p>
+                </div>
+              </div>
+
+              <div class="chat-composer" id="fb-bug-composer">
+                <div class="chat-composer-head">
+                  <span class="chat-target-pill" id="fb-bug-target-label">Block Master (Beta)</span>
+                  <span class="char-counter" id="fb-bug-counter">0 / 200</span>
+                </div>
+                <textarea
+                  id="fb-bug-text"
+                  class="chat-textarea"
+                  maxlength="200"
+                  rows="4"
+                  data-i18n-placeholder="fbBugPlaceholder"
+                  placeholder="Karşılaştığınız hatayı adım adım, en fazla 200 karakterle anlatın..."
+                ></textarea>
+                <div class="chat-attach-preview is-hidden" id="fb-bug-attach-preview"></div>
+                <div class="chat-composer-bar">
+                  <input type="file" id="fb-bug-img-input" accept="image/*" hidden />
+                  <button type="button" class="attach-img-btn" id="fb-bug-img-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3"/>
+                      <circle cx="8.5" cy="8.5" r="1.5"/>
+                      <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span data-i18n="fbAttachImg">Resim Ekle</span>
+                  </button>
+                  <span class="chat-limit-note" data-i18n="fbBugLimitHint">Maks. 200 karakter • JPG/PNG/WebP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3B: COMPREHENSIVE MULTI-TOPIC SUGGESTION BUILDER (DROPDOWN + PLUS BUTTON + 100 CHARS/TOPIC + IMAGE/TOPIC) -->
+            <div class="fb-step-block is-hidden" id="fb-sugg-stage">
+              <div class="fb-step-head">
+                <span class="fb-step-num">3</span>
+                <div>
+                  <h2 class="fb-step-title" data-i18n="fbSuggStageTitle">Öneri Konuları &amp; Kayıt Bölümü</h2>
+                  <p class="fb-step-sub" data-i18n="fbSuggStageSub">Açılır menüden ilgili bölümlerin yanındaki + butonuna basarak konu ekleyin. Her konu için ayrı sohbet kutusu (100 karakter) ve resim alanı açılır.</p>
+                </div>
+              </div>
+
+              <div class="topic-dropdown-wrap" id="fb-topic-dd-wrap">
+                <button
+                  type="button"
+                  class="topic-dd-trigger"
+                  id="fb-topic-dd-btn"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="topic-dd-trigger-left">
+                    <span class="chat-target-pill" id="fb-sugg-target-label">Block Master (Beta)</span>
+                    <span id="fb-topic-dd-placeholder" data-i18n="fbTopicDdPlaceholder">Bölüm seçin ve + ile ekleyin...</span>
+                  </span>
+                  <span class="topic-dd-trigger-right">
+                    <span class="topic-added-pill" id="fb-topic-count-pill">0</span>
+                    <svg class="topic-dd-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <div class="topic-dd-menu" id="fb-topic-dd-menu" role="listbox" aria-hidden="true"></div>
+              </div>
+
+              <div class="sugg-topics-list" id="fb-sugg-topics-list"></div>
+            </div>
+
+            <!-- STEP 4: CONTACT & PLATFORM / PHONE MODEL DETAILS -->
+            <div class="fb-step-block is-hidden" id="fb-contact-stage">
+              <div class="fb-step-head">
+                <span class="fb-step-num">4</span>
+                <div>
+                  <h2 class="fb-step-title" data-i18n="fbStep4Title">İletişim &amp; Cihaz Bilgileriniz</h2>
+                  <p class="fb-step-sub" data-i18n="fbStep4Sub">Size dönüş yapabilmemiz ve cihaz uyumluluğunu inceleyebilmemiz için temel bilgilerinizi girin.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fb-name" data-i18n="formName">Adınız</label>
+                  <input id="fb-name" name="name" type="text" required maxlength="60" data-i18n-placeholder="fbNamePlaceholder" placeholder="Adınız Soyadınız" />
+                </div>
+                <div class="field">
+                  <label for="fb-email" data-i18n="formEmail">E-posta Adresiniz</label>
+                  <input id="fb-email" name="email" type="email" required maxlength="90" placeholder="ornek@eposta.com" />
+                </div>
+
+                <div class="field">
+                  <label data-i18n="fbPlatformLabel">Platform (Android / iOS)</label>
+                  <div class="platform-toggle" id="fb-platform-toggle" role="radiogroup" aria-label="Platform">
+                    <button type="button" class="platform-btn" data-fb-platform="Android" id="fb-plat-android" role="radio" aria-checked="false">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17.6 9.48l1.84-3.18a.49.49 0 0 0-.18-.67.5.5 0 0 0-.68.18l-1.86 3.22a11.35 11.35 0 0 0-9.44 0L5.42 5.81a.5.5 0 0 0-.68-.18.49.49 0 0 0-.18.67L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52ZM7 14.5a1 1 0 1 1 1-1 1 1 0 0 1-1 1Zm10 0a1 1 0 1 1 1-1 1 1 0 0 1-1 1Z"/>
+                      </svg>
+                      <span>Android</span>
+                    </button>
+                    <button type="button" class="platform-btn" data-fb-platform="iOS" id="fb-plat-ios" role="radio" aria-checked="false">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83ZM15.96 6.33c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.16.65-2.86 1.48-.62.72-1.17 1.9-1.02 3.03 1.1.09 2.2-.55 2.87-1.36Z"/>
+                      </svg>
+                      <span>iOS</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="fb-phone-model">
+                    <span data-i18n="fbPhoneModelLabel">Telefon Modeli</span>
+                    <span class="optional-tag" data-i18n="fbOptionalTag">(İsteğe bağlı)</span>
+                  </label>
+                  <input
+                    id="fb-phone-model"
+                    name="phoneModel"
+                    type="text"
+                    maxlength="60"
+                    data-i18n-placeholder="fbPhoneModelPlaceholder"
+                    placeholder="Örn: Samsung Galaxy S24, iPhone 15..."
+                  />
+                </div>
+              </div>
+
+              <div class="form-footer fb-submit-footer">
+                <span class="form-disclaimer" data-i18n="fbLocalNote">Kayıt tarayıcınızda güvenle saklanır ve Talepler bölümünden anında görüntülenir.</span>
+                <button type="submit" class="btn btn-primary" id="fb-submit-btn" data-i18n="fbSubmitBtn">Gönder ve Kaydet</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PANEL 2: DESTEK
+         ================================================================ -->
+    <section class="contact-panel" id="panel-support" data-cpanel="support" role="tabpanel" aria-labelledby="ctab-support">
+      <div class="container">
+        <div class="section-head" id="destek">
+          <div class="eyebrow" data-i18n="navContactSupport">Destek</div>
+          <h2 class="section-title" data-i18n="supSecTitle">Oyuncu &amp; Site Desteği</h2>
+          <p class="lead-copy" data-i18n="supSecLead">
+            Doğrudan iletişim kanallarımız (demo) veya hızlı destek kaydı formuyla bize ulaşabilirsiniz.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <div class="demo-note-label" data-i18n="demoBadge">Demo E-posta</div>
+              <h3 class="card-title" style="margin-top:6px" data-i18n="contactSupTitle">Oyuncu Desteği</h3>
+              <a class="contact-email" href="mailto:destek@gammagames.demo">destek@gammagames.demo</a>
+              <p class="body-copy" style="margin-top:10px;font-size:0.88rem" data-i18n="contactSupDesc">Teknik destek, hesap ve kurulum soruları için demo adres.</p>
+            </div>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="destek@gammagames.demo" data-i18n="btnCopy">Kopyala</button>
+              <a href="mailto:destek@gammagames.demo" class="btn btn-primary btn-sm" data-i18n="btnEmail">E-posta Yaz</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="demo-note-label" data-i18n="demoBadge">Demo E-posta</div>
+              <h3 class="card-title" style="margin-top:6px" data-i18n="contactGenTitle">Genel İletişim</h3>
+              <a class="contact-email" href="mailto:iletisim@gammagames.demo">iletisim@gammagames.demo</a>
+              <p class="body-copy" style="margin-top:10px;font-size:0.88rem" data-i18n="contactGenDesc">Stüdyo ve genel iş birliği soruları için geçici demo adres.</p>
+            </div>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="iletisim@gammagames.demo" data-i18n="btnCopy">Kopyala</button>
+              <a href="mailto:iletisim@gammagames.demo" class="btn btn-primary btn-sm" data-i18n="btnEmail">E-posta Yaz</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="demo-note-label" data-i18n="navHelp">Yardım</div>
+              <h3 class="card-title" style="margin-top:6px" data-i18n="navFaq">Sıkça Sorulan Sorular</h3>
+              <p class="body-copy" style="margin-top:10px;font-size:0.88rem" data-i18n="supFaqCardDesc">Block Master Beta kurulumu, 1v1 modu, veri sıfırlama ve gizlilik yanıtları.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="./help.html#sss" class="btn btn-secondary btn-sm" data-i18n="navFaq">Sıkça Sorulan Sorular</a>
+              <a href="./privacy-policy.html" class="btn btn-primary btn-sm" data-i18n="navPrivacy">Gizlilik Politikası</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-form-card" style="margin-top:34px">
+          <div class="eyebrow" data-i18n="supFormEyebrow">Hızlı Destek Kaydı</div>
+          <h3 class="section-title" style="font-size:1.55rem;margin-bottom:8px" data-i18n="supFormTitle">Destek Talebi Oluştur</h3>
+          <p class="body-copy" style="margin-bottom:22px" data-i18n="supFormDesc">
+            Oluşturduğunuz kayıt Talepler sekmesinde saklanır ve yanıt geldiğinde oradan takip edilebilir.
+          </p>
+
+          <form id="contact-support-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cs-name" data-i18n="formName">Adınız</label>
+                <input id="cs-name" type="text" required maxlength="60" data-i18n-placeholder="fbNamePlaceholder" placeholder="Adınız Soyadınız" />
+              </div>
+              <div class="field">
+                <label for="cs-email" data-i18n="formEmail">E-posta Adresiniz</label>
+                <input id="cs-email" type="email" required maxlength="90" placeholder="ornek@eposta.com" />
+              </div>
+              <div class="field">
+                <label data-i18n="fbPlatformLabel">Platform (Android / iOS)</label>
+                <div class="platform-toggle" id="cs-platform-toggle" role="radiogroup" aria-label="Platform">
+                  <button type="button" class="platform-btn active" data-cs-platform="Android" role="radio" aria-checked="true">Android</button>
+                  <button type="button" class="platform-btn" data-cs-platform="iOS" role="radio" aria-checked="false">iOS</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cs-phone">
+                  <span data-i18n="fbPhoneModelLabel">Telefon Modeli</span>
+                  <span class="optional-tag" data-i18n="fbOptionalTag">(İsteğe bağlı)</span>
+                </label>
+                <input id="cs-phone" type="text" maxlength="60" data-i18n-placeholder="fbPhoneModelPlaceholder" placeholder="Örn: Samsung Galaxy S24, iPhone 15..." />
+              </div>
+              <div class="field full">
+                <label for="cs-topic" data-i18n="formTopic">Konu</label>
+                <select id="cs-topic">
+                  <option value="Block Master (Beta)">Block Master (Beta)</option>
+                  <option value="1v1 / Çok Oyunculu">1v1 / Çok Oyunculu</option>
+                  <option value="Hesap &amp; Bildirimler">Hesap &amp; Bildirimler</option>
+                  <option value="Gizlilik &amp; Veri">Gizlilik &amp; Veri</option>
+                  <option value="Genel Destek">GammaGames (GG) — Genel Destek</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="cs-msg" data-i18n="formMsg">Mesajınız</label>
+                <textarea id="cs-msg" required maxlength="500" data-i18n-placeholder="supMsgPlaceholder" placeholder="Destek talebinizi kısaca açıklayın..."></textarea>
+              </div>
+            </div>
+            <div class="form-footer">
+              <span class="form-disclaimer" data-i18n="fbLocalNote">Kayıt tarayıcınızda güvenle saklanır ve Talepler bölümünden anında görüntülenir.</span>
+              <button type="submit" class="btn btn-primary" id="cs-submit-btn" data-i18n="supSubmitBtn">Destek Talebi Gönder</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PANEL 3: REKLAM SEÇENEKLERİ
+         ================================================================ -->
+    <section class="contact-panel" id="panel-ads" data-cpanel="ads" role="tabpanel" aria-labelledby="ctab-ads">
+      <div class="container">
+        <div class="section-head" id="reklam">
+          <div class="eyebrow" data-i18n="navContactAds">Reklam Seçenekleri</div>
+          <h2 class="section-title" data-i18n="adsSecTitle">GammaGames Reklam &amp; Sponsorluk Alanları</h2>
+          <p class="lead-copy" data-i18n="adsSecLead">
+            Sitenin sade tasarım dilini bozmadan yüksek görünürlük sunan, aktif reklam yuvalarımız hakkında bilgi alın ve başvuru oluşturun.
+          </p>
+        </div>
+
+        <div class="ads-options-grid">
+          <article class="ads-opt-card">
+            <span class="ads-opt-tag" data-i18n="adsOpt1Tag">Anasayfa • Masaüstü</span>
+            <h3 data-i18n="adsOpt1Title">Tam Boy Yan Reklam Şeritleri</h3>
+            <p data-i18n="adsOpt1Desc">Anasayfanın sol ve sağ kenarlarında üst menü altından tabana kadar kesintisiz uzanan dikey reklam sütunları.</p>
+          </article>
+          <article class="ads-opt-card">
+            <span class="ads-opt-tag" data-i18n="adsOpt2Tag">Anasayfa • Tüm Cihazlar</span>
+            <h3 data-i18n="adsOpt2Title">Tam Genişlik Yatay Vitrin Bandı</h3>
+            <p data-i18n="adsOpt2Desc">Oyunlarımız ve Standartlarımız bölümleri arasında tam genişlikte konumlanan, yüksek okunurluklu yatay banner alanı.</p>
+          </article>
+          <article class="ads-opt-card">
+            <span class="ads-opt-tag" data-i18n="adsOpt3Tag">Özel İş Birliği</span>
+            <h3 data-i18n="adsOpt3Title">Oyun &amp; Etkinlik Sponsorluğu</h3>
+            <p data-i18n="adsOpt3Desc">Block Master yeni güncellemeleri, çevrimiçi turnuva duyuruları ve stüdyo lansmanlarına özel marka iş birlikleri.</p>
+          </article>
+        </div>
+
+        <div class="support-form-card" style="margin-top:34px">
+          <div class="eyebrow" data-i18n="adsFormEyebrow">Reklam Başvurusu</div>
+          <h3 class="section-title" style="font-size:1.55rem;margin-bottom:8px" data-i18n="adsFormTitle">Kampanya &amp; Alan Talebi Oluştur</h3>
+          <p class="body-copy" style="margin-bottom:22px" data-i18n="adsFormDesc">
+            İlgilendiğiniz reklam yerleşimini seçerek başvurunuzu iletin; kaydınız Talepler bölümüne eklenir.
+          </p>
+
+          <form id="contact-ads-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ca-name" data-i18n="adsFormBrand">Adınız / Marka Adı</label>
+                <input id="ca-name" type="text" required maxlength="70" placeholder="Adınız veya Şirket / Marka" />
+              </div>
+              <div class="field">
+                <label for="ca-email" data-i18n="formEmail">E-posta Adresiniz</label>
+                <input id="ca-email" type="email" required maxlength="90" placeholder="reklam@marka.com" />
+              </div>
+              <div class="field full">
+                <label for="ca-slot" data-i18n="adsFormPlacement">İlgilenilen Reklam Alanı</label>
+                <select id="ca-slot">
+                  <option value="Tam Boy Yan Reklam Şeritleri (Sol / Sağ)">Tam Boy Yan Reklam Şeritleri (Sol / Sağ)</option>
+                  <option value="Tam Genişlik Yatay Vitrin Bandı">Tam Genişlik Yatay Vitrin Bandı</option>
+                  <option value="Oyun &amp; Etkinlik Sponsorluğu">Oyun &amp; Etkinlik Sponsorluğu</option>
+                  <option value="Özel Paket / Çoklu Yerleşim">Özel Paket / Çoklu Yerleşim</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="ca-msg" data-i18n="adsFormDetails">Kampanya Detayları</label>
+                <textarea id="ca-msg" required maxlength="500" data-i18n-placeholder="adsMsgPlaceholder" placeholder="Hedef tarihler, yerleşim tercihi veya kampanya notlarınızı yazın..."></textarea>
+              </div>
+            </div>
+            <div class="form-footer">
+              <span class="form-disclaimer" data-i18n="adsDemoNote">Demo iletişim: iletisim@gammagames.demo • Kayıtlar Talepler sekmesinde görüntülenir.</span>
+              <button type="submit" class="btn btn-primary" id="ca-submit-btn" data-i18n="adsSubmitBtn">Reklam Talebi Gönder</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PANEL 4: TALEPLER (Submitted Bugs, Suggestions, Support & Replies)
+         ================================================================ -->
+    <section class="contact-panel" id="panel-tickets" data-cpanel="tickets" role="tabpanel" aria-labelledby="ctab-tickets">
+      <div class="container-narrow">
+        <div class="tickets-header" id="talepler">
+          <div>
+            <div class="eyebrow" data-i18n="navContactTickets">Talepler</div>
+            <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:6px" data-i18n="ticketsTitle">Gönderilen Kayıtlar &amp; Yanıtlar</h2>
+            <p class="body-copy" data-i18n="ticketsLead">
+              Gönderdiğiniz tüm hata bildirimleri, çoklu konu önerileri, destek ve reklam formları ile gelen yanıtları buradan görüntüleyebilirsiniz.
+            </p>
+          </div>
+          <div class="tickets-filter-bar" id="tickets-filter-bar" role="tablist" aria-label="Talep filtresi">
+            <button type="button" class="tfilter-btn active" data-tfilter="all" data-i18n="nsFilterAll">Tümü</button>
+            <button type="button" class="tfilter-btn" data-tfilter="bug" data-i18n="ticketsFilterBugs">Hatalar</button>
+            <button type="button" class="tfilter-btn" data-tfilter="suggestion" data-i18n="ticketsFilterSuggs">Öneriler</button>
+            <button type="button" class="tfilter-btn" data-tfilter="support" data-i18n="navContactSupport">Destek</button>
+            <button type="button" class="tfilter-btn" data-tfilter="ads" data-i18n="ticketsFilterAds">Reklam</button>
+          </div>
+        </div>
+
+        <div class="tickets-list" id="tickets-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- IMAGE LIGHTBOX MODAL FOR VIEWING ATTACHED SCREENSHOTS -->
+  <div class="modal-overlay" id="gamma-img-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close lightbox-close" id="lightbox-close-btn" aria-label="Kapat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="lightbox-img" src="" alt="Eklenen görsel önizlemesi" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="./js/site-config.js?v=20261225-10"></script>
+  <script src="./js/i18n.js?v=20261225-10"></script>
+  <script src="./js/account.js?v=20261225-10"></script>
+  <script src="./js/search.js?v=20261225-10"></script>
+  <script src="./js/nav.js?v=20261225-10"></script>
+  <script src="./js/accessibility.js?v=20261225-10"></script>
+  <script src="./js/contact.js?v=20261225-10"></script>
+  <script src="./js/motion.js?v=20261225-10"></script>
+</body>
+</html>

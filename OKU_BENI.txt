@@ -42,9 +42,19 @@ GammaGames (GG) Web Sitesi — Hızlı Kullanım Rehberi
   (48px+ büyük tıklama alanları, hareketi azaltma, güçlü klavye odağı,
   büyük imleç, 1.2 sn bekleyerek tıklama) ve İşitme (canlı görsel
   altyazı çubuğu, görsel uyarı parlaması, uzun bildirim süresi)
-- Anasayfada sol ve sağ kenarlarda sadeliği koruyan, geleceğe hazır
-  reklam/vitrin alanları (harici reklam yokken oyun & stüdyo haberleri
-  ve özel görseller döner; tek tıkla gizlenebilir) + sayfa içi vitrin
+- Anasayfada sol ve sağ kenarlarda standart tam boy (üst menü altından
+  tabana kadar) reklam/vitrin şeritleri + sayfa içi tam genişlik bandı
+- Üst menüde İletişim sekmesi (Destek, Önerileriniz & Hatalar, Reklam
+  Seçenekleri ve Talepler):
+  * Hata Bildir (200 karakter sınır, site veya oyun seçimi, sohbet kutusu
+    ve görsel ekleme)
+  * Öneri Gönder (konu başı 100 karakter sınır, ilgili bölümler açılır
+    menüsü + her seçenek yanında + ekleme butonu, eklenen her konu için
+    ayrı mini sohbet kutusu ve görsel ekleme)
+  * Ad, e-posta, Android/iOS platform seçimi ve isteğe bağlı telefon modeli
+  * Talepler bölümü: gönderilen tüm kayıtlar, görseller ve ekip yanıtları
+- Üst menüde kayıtlı kullanıcılar için Bildirimler sekmesi (web sitesi ve
+  oyun gelişmeleri; giriş yapmamış kullanıcılara Giriş Yap uyarısı)
 - Site içi anlık arama (Ctrl+K) ve Block Master Beta APK doğrudan
   indirme bağlantısı
 ============================================================

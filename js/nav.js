@@ -129,6 +129,8 @@
 
   let drawerOpen = false;
   let langMenuOpen = false;
+  let notifMenuOpen = false;
+  let notifFilter = 'all';
   let accountMenuOpen = false;
   let suppressNavRerender = false;
   const drawerAccState = {
@@ -182,6 +184,13 @@
       : { newGames: true, updates: true, roadmap: true };
     const activeNotifCount = [notifs.newGames, notifs.updates, notifs.roadmap].filter(Boolean).length;
     const notifBadgeText = activeNotifCount > 0 ? `${activeNotifCount}/3` : t('notifOff');
+    const feedItems = signedIn && window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.getNotificationFeed() : [];
+    const unreadCount = signedIn && window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.getUnreadCount() : 0;
+    const filteredFeed = feedItems.filter((item) => {
+      if (notifFilter === 'game') return item.category === 'game';
+      if (notifFilter === 'site') return item.category === 'site' || item.category === 'ticket';
+      return true;
+    });
     const activeThemeMeta = getActiveThemeMeta(t);
 
     const renderGamesCards = (prefix) =>
@@ -230,6 +239,11 @@
                 <li class="nav-item">
                   <a href="${resolvePath('help.html')}" class="nav-trigger ${currentPage === 'help' ? 'is-current' : ''}" data-dropdown="help" aria-expanded="false" id="tab-help">
                     ${t('navHelp')} ${chevronSvg}
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="${resolvePath('contact.html')}" class="nav-trigger ${currentPage === 'contact' ? 'is-current' : ''}" data-dropdown="contact" aria-expanded="false" id="tab-contact">
+                    ${t('navContact')} ${chevronSvg}
                   </a>
                 </li>
                 <li class="nav-item">
@@ -292,6 +306,77 @@
                 </div>
               </div>
 
+              <!-- DEDICATED NOTIFICATIONS TAB / POPOVER (SHOWS UPDATES FOR REGISTERED USERS, SIGN-IN GATE FOR GUESTS) -->
+              <div class="nav-notif-wrap" id="nav-notif-wrap">
+                <button
+                  type="button"
+                  class="nav-icon-btn nav-notif-btn ${notifMenuOpen ? 'is-open' : ''}"
+                  id="nav-notif-btn"
+                  aria-label="${t('drawerNotifSection')}"
+                  aria-haspopup="menu"
+                  aria-expanded="${notifMenuOpen}"
+                  title="${t('drawerNotifSection')}"
+                >
+                  ${bellIconSvg}
+                  ${signedIn && unreadCount > 0 ? `<span class="nav-notif-badge" id="nav-notif-badge">${unreadCount > 9 ? '9+' : unreadCount}</span>` : ''}
+                </button>
+
+                <div
+                  class="notif-popover ${notifMenuOpen ? 'is-open' : ''}"
+                  id="notif-popover"
+                  role="region"
+                  aria-label="${t('drawerNotifSection')}"
+                  aria-hidden="${!notifMenuOpen}"
+                >
+                  ${
+                    !signedIn
+                      ? `<div class="notif-guest-box" id="notif-guest-box">
+                          <div class="notif-guest-icon">${bellIconSvg}</div>
+                          <div class="notif-guest-title">${t('notifGuestTitle')}</div>
+                          <p class="notif-guest-desc">${t('notifGuestDesc')}</p>
+                          <div class="notif-guest-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="notif-guest-signin-btn">${t('notifGuestCta')}</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="notif-guest-register-btn">${t('accTabRegister')}</button>
+                          </div>
+                        </div>`
+                      : `<div class="notif-pop-head">
+                          <div class="notif-pop-title-row">
+                            <span>${t('drawerNotifSection')}</span>
+                            ${unreadCount > 0 ? `<span class="notif-unread-pill">${unreadCount}</span>` : ''}
+                          </div>
+                          ${unreadCount > 0 ? `<button type="button" class="notif-mark-all-btn" id="notif-mark-all-btn">${t('notifMarkAllRead')}</button>` : ''}
+                        </div>
+                        <div class="notif-filter-row" role="tablist">
+                          <button type="button" role="tab" aria-selected="${notifFilter === 'all'}" class="notif-filter-btn ${notifFilter === 'all' ? 'active' : ''}" data-notif-filter="all">${t('nsFilterAll')}</button>
+                          <button type="button" role="tab" aria-selected="${notifFilter === 'game'}" class="notif-filter-btn ${notifFilter === 'game' ? 'active' : ''}" data-notif-filter="game">${t('navGames')}</button>
+                          <button type="button" role="tab" aria-selected="${notifFilter === 'site'}" class="notif-filter-btn ${notifFilter === 'site' ? 'active' : ''}" data-notif-filter="site">${t('notifTabSite')}</button>
+                        </div>
+                        <div class="notif-feed-list" id="notif-feed-list">
+                          ${
+                            filteredFeed.length
+                              ? filteredFeed
+                                  .map(
+                                    (item) => `
+                                <button type="button" class="notif-feed-item ${item.read ? 'is-read' : 'is-unread'}" data-notif-id="${escHtml(item.id)}" data-notif-href="${escHtml(item.href || '')}" data-notif-action="${escHtml(item.action || '')}">
+                                  <span class="notif-feed-dot" aria-hidden="true"></span>
+                                  <span class="notif-feed-body">
+                                    <span class="notif-feed-meta">
+                                      <span class="notif-feed-tag tag-${escHtml(item.category || 'site')}">${escHtml(item.tag || '')}</span>
+                                      ${item.dateLabel ? `<span class="notif-feed-date">${escHtml(item.dateLabel)}</span>` : ''}
+                                    </span>
+                                    <span class="notif-feed-title">${escHtml(item.title)}</span>
+                                    <span class="notif-feed-desc">${escHtml(item.desc)}</span>
+                                  </span>
+                                </button>`
+                                  )
+                                  .join('')
+                              : `<div class="notif-feed-empty">${t('notifEmpty')}</div>`
+                          }
+                        </div>`
+                  }
+                </div>
+              </div>
+
               <!-- TOP-BAR ACCOUNT BUTTON (OPENS AUTH WHEN SIGNED OUT, DROPDOWN ACCOUNT SETTINGS WHEN SIGNED IN) -->
               <div class="nav-account-wrap" id="nav-account-wrap">
                 <button
@@ -332,6 +417,11 @@
                           <button type="button" class="acc-pop-item" role="menuitem" id="acc-pop-security">
                             <span class="acc-pop-icon">${shieldIconSvg}</span>
                             <span>${t('accMenuSecurity')}</span>
+                          </button>
+                          <button type="button" class="acc-pop-item" role="menuitem" id="acc-pop-notifs">
+                            <span class="acc-pop-icon">${bellIconSvg}</span>
+                            <span>${t('drawerNotifSection')}</span>
+                            ${unreadCount > 0 ? `<span class="acc-pop-badge">${unreadCount}</span>` : ''}
                           </button>
                           <div class="acc-pop-divider"></div>
                           <button type="button" class="acc-pop-item acc-pop-danger" role="menuitem" id="acc-pop-signout">
@@ -442,7 +532,7 @@
                 <ul class="dd-list">
                   <li><a class="dd-link-lg" href="${resolvePath('help.html')}">${t('navHelpCenter')}</a></li>
                   <li><a class="dd-link-lg" href="${resolvePath('help.html#sss')}">${t('navFaq')}</a></li>
-                  <li><a class="dd-link-lg" href="${resolvePath('help.html#iletisim')}">${t('navContact')}</a></li>
+                  <li><a class="dd-link-lg" href="${resolvePath('contact.html')}">${t('navContact')}</a></li>
                 </ul>
               </div>
               <div>
@@ -456,6 +546,33 @@
                 <div class="dd-note-box">
                   <div class="dd-note-title">${t('ddSupportNoteTitle')}</div>
                   <div class="dd-note-text">${cfg.contacts.support.email}<br/>${t('ddSupportNoteDesc')}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- İLETİŞİM -->
+            <div class="dropdown-panel" data-panel="contact">
+              <div>
+                <div class="dd-col-label">${t('navContact')}</div>
+                <ul class="dd-list">
+                  <li><a class="dd-link-lg" href="${resolvePath('contact.html#destek')}" id="dd-contact-support">${t('navContactSupport')}</a></li>
+                  <li><a class="dd-link-lg" href="${resolvePath('contact.html#geri-bildirim')}" id="dd-contact-feedback">${t('navContactFeedback')}</a></li>
+                  <li><a class="dd-link-lg" href="${resolvePath('contact.html#reklam')}" id="dd-contact-ads">${t('navContactAds')}</a></li>
+                  <li><a class="dd-link-lg" href="${resolvePath('contact.html#talepler')}" id="dd-contact-tickets">${t('navContactTickets')}</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="dd-col-label">${t('navQuickAccess')}</div>
+                <ul class="dd-list">
+                  <li><a class="dd-link-sm" href="${resolvePath('contact.html#hata-bildir')}">${t('fbTypeBug')}</a></li>
+                  <li><a class="dd-link-sm" href="${resolvePath('contact.html#oneri-gonder')}">${t('fbTypeSuggestion')}</a></li>
+                  <li><a class="dd-link-sm" href="${resolvePath('contact.html#talepler')}">${t('ticketsNavCta')}</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="dd-note-box">
+                  <div class="dd-note-title">${t('ddContactNoteTitle')}</div>
+                  <div class="dd-note-text">${t('ddContactNoteDesc')}</div>
                 </div>
               </div>
             </div>
@@ -516,6 +633,11 @@
                     <a href="${resolvePath('games/block-master.html')}">Block Master (Beta)</a>
                     <a href="${resolvePath('about.html')}">${t('navAbout')}</a>
                     <a href="${resolvePath('help.html')}">${t('navHelp')}</a>
+                    <a href="${resolvePath('contact.html')}">${t('navContact')}</a>
+                    <a class="drawer-sub-link" href="${resolvePath('contact.html#destek')}">&rsaquo; ${t('navContactSupport')}</a>
+                    <a class="drawer-sub-link" href="${resolvePath('contact.html#geri-bildirim')}">&rsaquo; ${t('navContactFeedback')}</a>
+                    <a class="drawer-sub-link" href="${resolvePath('contact.html#reklam')}">&rsaquo; ${t('navContactAds')}</a>
+                    <a class="drawer-sub-link" href="${resolvePath('contact.html#talepler')}">&rsaquo; ${t('navContactTickets')}</a>
                     <a href="${resolvePath('roadmap.html')}">${t('navNextSteps')}</a>
                     <a class="drawer-sub-link" href="${resolvePath('roadmap.html#oyun-guncellemeleri')}">&rsaquo; ${t('nsSubUpdates')}</a>
                     <a class="drawer-sub-link" href="${resolvePath('roadmap.html#yeni-oyunlarimiz')}">&rsaquo; ${t('nsSubNewGames')}</a>
@@ -691,11 +813,13 @@
                 </ul>
               </div>
               <div>
-                <div class="footer-col-title">${t('navHelp')}</div>
+                <div class="footer-col-title">${t('navHelp')} &amp; ${t('navContact')}</div>
                 <ul class="footer-links">
                   <li><a href="${resolvePath('about.html')}">${t('navAbout')}</a></li>
                   <li><a href="${resolvePath('help.html#sss')}">${t('navFaq')}</a></li>
-                  <li><a href="${resolvePath('help.html#iletisim')}">${t('navContact')}</a></li>
+                  <li><a href="${resolvePath('contact.html#geri-bildirim')}">${t('navContactFeedback')}</a></li>
+                  <li><a href="${resolvePath('contact.html#reklam')}">${t('navContactAds')}</a></li>
+                  <li><a href="${resolvePath('contact.html#talepler')}">${t('navContactTickets')}</a></li>
                   <li><a href="${resolvePath('privacy-policy.html')}">${t('navPrivacy')}</a></li>
                 </ul>
               </div>
@@ -711,6 +835,7 @@
   }
 
   function openLangMenu() {
+    closeNotifMenu();
     closeAccountMenu();
     langMenuOpen = true;
     document.getElementById('lang-popover')?.classList.add('is-open');
@@ -727,8 +852,29 @@
     document.getElementById('nav-lang-btn')?.setAttribute('aria-expanded', 'false');
   }
 
+  function openNotifMenu() {
+    closeLangMenu();
+    closeAccountMenu();
+    closeDrawer();
+    window.GAMMA_A11Y?.close?.();
+    notifMenuOpen = true;
+    document.getElementById('notif-popover')?.classList.add('is-open');
+    document.getElementById('notif-popover')?.setAttribute('aria-hidden', 'false');
+    document.getElementById('nav-notif-btn')?.classList.add('is-open');
+    document.getElementById('nav-notif-btn')?.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeNotifMenu() {
+    notifMenuOpen = false;
+    document.getElementById('notif-popover')?.classList.remove('is-open');
+    document.getElementById('notif-popover')?.setAttribute('aria-hidden', 'true');
+    document.getElementById('nav-notif-btn')?.classList.remove('is-open');
+    document.getElementById('nav-notif-btn')?.setAttribute('aria-expanded', 'false');
+  }
+
   function openAccountMenu() {
     closeLangMenu();
+    closeNotifMenu();
     accountMenuOpen = true;
     document.getElementById('account-popover')?.classList.add('is-open');
     document.getElementById('account-popover')?.setAttribute('aria-hidden', 'false');
@@ -746,6 +892,7 @@
 
   function openDrawer() {
     closeLangMenu();
+    closeNotifMenu();
     closeAccountMenu();
     window.GAMMA_A11Y?.close?.();
     drawerOpen = true;
@@ -777,6 +924,7 @@
 
     function openMenu(name) {
       closeLangMenu();
+      closeNotifMenu();
       closeAccountMenu();
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       if (activeMenu === name) return;
@@ -828,6 +976,7 @@
     document.getElementById('nav-search-btn')?.addEventListener('click', () => {
       closeMenu();
       closeLangMenu();
+      closeNotifMenu();
       closeAccountMenu();
       closeDrawer();
       window.GAMMA_SEARCH?.open();
@@ -836,6 +985,7 @@
     document.getElementById('nav-lang-btn')?.addEventListener('click', (e) => {
       e.stopPropagation();
       closeMenu();
+      closeNotifMenu();
       closeAccountMenu();
       closeDrawer();
       if (langMenuOpen) closeLangMenu();
@@ -846,10 +996,69 @@
       e.stopPropagation();
     });
 
+    document.getElementById('nav-notif-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeMenu();
+      closeLangMenu();
+      closeAccountMenu();
+      closeDrawer();
+      if (notifMenuOpen) closeNotifMenu();
+      else openNotifMenu();
+    });
+
+    document.getElementById('notif-popover')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    document.getElementById('notif-guest-signin-btn')?.addEventListener('click', () => {
+      closeNotifMenu();
+      window.GAMMA_ACCOUNT?.open('login');
+    });
+
+    document.getElementById('notif-guest-register-btn')?.addEventListener('click', () => {
+      closeNotifMenu();
+      window.GAMMA_ACCOUNT?.open('register');
+    });
+
+    document.getElementById('notif-mark-all-btn')?.addEventListener('click', () => {
+      window.GAMMA_ACCOUNT?.markAllNotificationsRead();
+    });
+
+    document.querySelectorAll('[data-notif-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-notif-filter') || 'all';
+        if (notifFilter === next) return;
+        notifFilter = next;
+        renderNavAndFooter();
+      });
+    });
+
+    document.querySelectorAll('.notif-feed-item[data-notif-id]').forEach((itemBtn) => {
+      itemBtn.addEventListener('click', () => {
+        const id = itemBtn.getAttribute('data-notif-id');
+        const href = itemBtn.getAttribute('data-notif-href') || '';
+        const action = itemBtn.getAttribute('data-notif-action') || '';
+        closeNotifMenu();
+        if (id) window.GAMMA_ACCOUNT?.markNotificationRead(id);
+        if (action === 'open-a11y') {
+          window.GAMMA_A11Y?.open();
+        } else if (action === 'open-drawer') {
+          openDrawer();
+        } else if (href) {
+          const targetUrl = resolvePath(href);
+          window.location.href = targetUrl;
+          if (currentPage === 'contact' && href.startsWith('contact.html')) {
+            setTimeout(() => window.GAMMA_CONTACT?.activateHash?.(), 20);
+          }
+        }
+      });
+    });
+
     document.getElementById('nav-account-btn')?.addEventListener('click', (e) => {
       e.stopPropagation();
       closeMenu();
       closeLangMenu();
+      closeNotifMenu();
       closeDrawer();
       const curAcc = window.GAMMA_ACCOUNT ? window.GAMMA_ACCOUNT.get() : null;
       if (curAcc && curAcc.signedIn) {
@@ -874,6 +1083,11 @@
       window.GAMMA_ACCOUNT?.open('security');
     });
 
+    document.getElementById('acc-pop-notifs')?.addEventListener('click', () => {
+      closeAccountMenu();
+      openNotifMenu();
+    });
+
     document.getElementById('acc-pop-signout')?.addEventListener('click', () => {
       closeAccountMenu();
       window.GAMMA_ACCOUNT?.signOut();
@@ -882,6 +1096,7 @@
     document.getElementById('nav-drawer-toggle')?.addEventListener('click', () => {
       closeMenu();
       closeLangMenu();
+      closeNotifMenu();
       closeAccountMenu();
       if (drawerOpen) closeDrawer();
       else openDrawer();
@@ -967,6 +1182,9 @@
     if (langMenuOpen && !e.target.closest('#nav-lang-wrap')) {
       closeLangMenu();
     }
+    if (notifMenuOpen && !e.target.closest('#nav-notif-wrap')) {
+      closeNotifMenu();
+    }
     if (accountMenuOpen && !e.target.closest('#nav-account-wrap')) {
       closeAccountMenu();
     }
@@ -976,6 +1194,7 @@
     if (e.key === 'Escape') {
       closeDrawer();
       closeLangMenu();
+      closeNotifMenu();
       closeAccountMenu();
     }
   });
@@ -985,5 +1204,14 @@
   if (window.GAMMA_I18N) window.GAMMA_I18N.onChange(renderNavAndFooter);
   if (window.GAMMA_ACCOUNT) window.GAMMA_ACCOUNT.onChange(renderNavAndFooter);
 
-  window.GAMMA_NAV = { openDrawer, closeDrawer, openLangMenu, closeLangMenu, openAccountMenu, closeAccountMenu };
+  window.GAMMA_NAV = {
+    openDrawer,
+    closeDrawer,
+    openLangMenu,
+    closeLangMenu,
+    openNotifMenu,
+    closeNotifMenu,
+    openAccountMenu,
+    closeAccountMenu,
+  };
 })();

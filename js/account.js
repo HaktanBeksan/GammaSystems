@@ -479,6 +479,8 @@
     confirmingDelete = false;
     if (initialTab === 'profile' || initialTab === 'security') {
       activeSettingsTab = initialTab;
+    } else if (initialTab === 'login' || initialTab === 'register') {
+      activeAuthTab = initialTab;
     }
     renderModalContent();
     const overlay = document.getElementById('gamma-account-modal');
@@ -504,6 +506,143 @@
     });
   }
 
+  const FEED_READ_KEY = 'gammagames_notif_read_v1';
+  const CUSTOM_FEED_KEY = 'gammagames_custom_notifs_v1';
+
+  function loadReadIds() {
+    try {
+      const raw = localStorage.getItem(FEED_READ_KEY);
+      return raw ? new Set(JSON.parse(raw)) : new Set();
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveReadIds(set) {
+    try {
+      localStorage.setItem(FEED_READ_KEY, JSON.stringify(Array.from(set)));
+    } catch { /* ignore */ }
+  }
+
+  function loadCustomFeed() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_FEED_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCustomFeed(items) {
+    try {
+      localStorage.setItem(CUSTOM_FEED_KEY, JSON.stringify(items.slice(0, 25)));
+    } catch { /* ignore */ }
+  }
+
+  function pushFeedNotification(entry) {
+    if (!entry || !entry.title) return;
+    const list = loadCustomFeed();
+    const id = entry.id || `custom-${Date.now()}`;
+    list.unshift({
+      id,
+      category: entry.category || 'site',
+      prefKey: entry.prefKey || 'updates',
+      title: entry.title,
+      desc: entry.desc || '',
+      href: entry.href || '',
+      action: entry.action || '',
+      dateLabel: entry.dateLabel || '',
+      isCustom: true,
+    });
+    saveCustomFeed(list);
+    notify();
+  }
+
+  function getBuiltInFeed() {
+    const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
+    return [
+      {
+        id: 'feed-bm-beta',
+        category: 'game',
+        prefKey: 'updates',
+        title: t('notifFeedBmBetaTitle'),
+        desc: t('notifFeedBmBetaDesc'),
+        href: 'games/block-master.html#indir',
+        tag: t('notifTagGame'),
+      },
+      {
+        id: 'feed-bm-online',
+        category: 'game',
+        prefKey: 'updates',
+        title: t('notifFeedBmOnlineTitle'),
+        desc: t('notifFeedBmOnlineDesc'),
+        href: 'games/block-master.html#guncellemeler',
+        tag: t('notifTagGame'),
+      },
+      {
+        id: 'feed-site-contact',
+        category: 'site',
+        prefKey: 'roadmap',
+        title: t('notifFeedContactTitle'),
+        desc: t('notifFeedContactDesc'),
+        href: 'contact.html#geri-bildirim',
+        tag: t('notifTagSite'),
+      },
+      {
+        id: 'feed-site-a11y',
+        category: 'site',
+        prefKey: 'roadmap',
+        title: t('notifFeedA11yTitle'),
+        desc: t('notifFeedA11yDesc'),
+        action: 'open-a11y',
+        tag: t('notifTagSite'),
+      },
+      {
+        id: 'feed-site-themes',
+        category: 'site',
+        prefKey: 'newGames',
+        title: t('notifFeedThemesTitle'),
+        desc: t('notifFeedThemesDesc'),
+        action: 'open-drawer',
+        tag: t('notifTagSite'),
+      },
+    ];
+  }
+
+  function getNotificationFeed() {
+    const readSet = loadReadIds();
+    const t = window.GAMMA_I18N ? window.GAMMA_I18N.t : (k) => k;
+    const custom = loadCustomFeed().map((item) => ({
+      ...item,
+      tag: item.category === 'game' ? t('notifTagGame') : item.category === 'ticket' ? t('notifTagTicket') : t('notifTagSite'),
+    }));
+    const all = [...custom, ...getBuiltInFeed()];
+    return all.map((item) => ({ ...item, read: readSet.has(item.id) }));
+  }
+
+  function getUnreadCount() {
+    const acc = loadAccount();
+    if (!acc || !acc.signedIn) return 0;
+    return getNotificationFeed().filter((i) => !i.read).length;
+  }
+
+  function markNotificationRead(id) {
+    if (!id) return;
+    const readSet = loadReadIds();
+    if (!readSet.has(id)) {
+      readSet.add(id);
+      saveReadIds(readSet);
+      notify();
+    }
+  }
+
+  function markAllNotificationsRead() {
+    const readSet = loadReadIds();
+    getNotificationFeed().forEach((i) => readSet.add(i.id));
+    saveReadIds(readSet);
+    notify();
+  }
+
   window.GAMMA_ACCOUNT = {
     open: openAccount,
     close: closeAccount,
@@ -512,6 +651,11 @@
     getNotifications: loadNotifications,
     setNotification,
     sendTestNotification,
+    getNotificationFeed,
+    getUnreadCount,
+    markNotificationRead,
+    markAllNotificationsRead,
+    pushFeedNotification,
     renderAvatarHtml,
     onChange: (fn) => listeners.add(fn),
   };

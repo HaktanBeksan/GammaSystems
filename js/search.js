@@ -75,9 +75,37 @@
       {
         title: t('contactTitle'),
         desc: 'iletisim@gammagames.demo • destek@gammagames.demo',
-        tag: t('navHelp'),
-        href: resolvePath('help.html#iletisim'),
+        tag: t('navContact'),
+        href: resolvePath('contact.html#destek'),
         keywords: 'iletişim mail e-posta destek demo',
+      },
+      {
+        title: t('navContactFeedback'),
+        desc: t('fbLead'),
+        tag: t('navContact'),
+        href: resolvePath('contact.html#geri-bildirim'),
+        keywords: 'hata bildir bug öneri suggestion geri bildirim resim ekran görüntüsü ios android',
+      },
+      {
+        title: t('navContactAds'),
+        desc: t('adsSecLead'),
+        tag: t('navContact'),
+        href: resolvePath('contact.html#reklam'),
+        keywords: 'reklam sponsorluk iş birliği banner skyscraper advertising',
+      },
+      {
+        title: t('navContactTickets'),
+        desc: t('ticketsLead'),
+        tag: t('navContact'),
+        href: resolvePath('contact.html#talepler'),
+        keywords: 'talepler kayıtlar cevap yanıt destek kaydı ticket',
+      },
+      {
+        title: t('drawerNotifSection'),
+        desc: t('notifSearchDesc'),
+        tag: t('drawerNotifSection'),
+        action: 'open-notifs',
+        keywords: 'bildirimler gelişmeler haberler duyurular notifications updates',
       },
       {
         title: t('navPrivacy'),
@@ -195,6 +223,7 @@
           const act = btn.getAttribute('data-search-action');
           closeSearch();
           if (act === 'open-account' && window.GAMMA_ACCOUNT) window.GAMMA_ACCOUNT.open();
+          if (act === 'open-notifs' && window.GAMMA_NAV) window.GAMMA_NAV.openNotifMenu();
           if (act === 'open-drawer' && window.GAMMA_NAV) window.GAMMA_NAV.openDrawer();
           if (act === 'open-lang' && window.GAMMA_NAV) window.GAMMA_NAV.openLangMenu();
           if (act === 'open-a11y' && window.GAMMA_A11Y) window.GAMMA_A11Y.open();

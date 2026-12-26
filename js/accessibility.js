@@ -556,6 +556,7 @@
   function openPanel() {
     window.GAMMA_NAV?.closeDrawer?.();
     window.GAMMA_NAV?.closeLangMenu?.();
+    window.GAMMA_NAV?.closeNotifMenu?.();
     window.GAMMA_NAV?.closeAccountMenu?.();
     panelOpen = true;
     document.getElementById('gamma-a11y-panel')?.classList.add('is-open');
