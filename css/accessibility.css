@@ -490,6 +490,10 @@ html[data-a11y-contrast='high'] a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+html[data-a11y-contrast='high'] .ad-rail-scrim,
+html[data-a11y-contrast='high'] .promo-bg-scrim {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
 
 /* Readable Spacing (Dyslexia & Low-Vision Friendly Typography) */
 html[data-a11y-spacing='on'] body {
