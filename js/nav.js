@@ -456,6 +456,7 @@
                 <ul class="dd-list">
                   <li><a class="dd-link-lg" href="${resolvePath('index.html')}">${t('navOverview')}</a></li>
                   <li><a class="dd-link-lg" href="${resolvePath('index.html#oyunlarimiz')}">${t('navFeatured')}</a></li>
+                  <li><a class="dd-link-lg" href="${resolvePath('index.html#bilgilendirme')}">${t('newsSectionEyebrow')}</a></li>
                   <li><a class="dd-link-lg" href="${resolvePath('index.html#yaklasim')}">${t('navApproach')}</a></li>
                 </ul>
               </div>

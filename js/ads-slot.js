@@ -607,20 +607,28 @@
   });
 
   /* ========================================================================
-     3. Seamless Full-Width Panoramic Living Horizontal Banner (Directly Clickable)
+     3. Editorial News, Announcements & Site Briefing Hub ([data-newsroom-mount])
+        Pure informational section (NOT an ad): filters + living 60fps 3D
+        featured briefing stage + interactive story selector strip below.
      ======================================================================== */
-  const slots = Array.from(document.querySelectorAll('[data-ad-slot]'));
-  const slides = adCfg.houseSlides || [];
+  const newsMounts = Array.from(document.querySelectorAll('[data-newsroom-mount]'));
+  const newsCfg = window.GAMMA_CONFIG?.newsroom;
+  const allNewsItems = newsCfg?.items || [];
+  const NEWS_ROTATE_MS = newsCfg?.rotationIntervalMs || 8200;
 
-  slots.forEach((slotEl) => {
-    const slotKey = slotEl.getAttribute('data-ad-slot') || 'home-mid';
-    const externalAd = adCfg.adNetworkEnabled ? adCfg.externalAds?.[slotKey] : null;
-    if (!externalAd && !slides.length) return;
+  newsMounts.forEach((mountEl) => {
+    if (!allNewsItems.length) return;
 
+    let filterCat = 'all'; // 'all' | 'news' | 'site'
     let idx = 0;
     let paused = false;
     let timer = null;
     let currentCanvasInst = null;
+
+    function getVisibleItems() {
+      if (filterCat === 'all') return allNewsItems;
+      return allNewsItems.filter((item) => item.category === filterCat);
+    }
 
     function cleanupCanvas() {
       if (currentCanvasInst) {
@@ -629,109 +637,181 @@
       }
     }
 
-    function render() {
+    function renderNewsroom() {
       cleanupCanvas();
-      if (externalAd) {
-        slotEl.innerHTML = renderExternalAd(externalAd, false);
-        return;
-      }
+      const items = getVisibleItems();
+      if (!items.length) return;
+      if (idx >= items.length) idx = 0;
 
-      const slide = slides[idx % slides.length];
-      const href = resolvePath(slide.href);
-      const imgSrc = slide.imagePath ? resolvePath(slide.imagePath) : '';
-      const imgPos = slide.imagePos || 'center center';
-      const slideMode = slide.id === 'bm-demo' ? 'bm-demo' : slide.id === 'gg-next' ? 'gg-roadmap' : 'bm-beta';
-      const slideTitle = t(slide.titleKey);
-      const slideCta = t(slide.ctaKey);
+      const active = items[idx];
+      const href = resolvePath(active.href);
+      const isAction = Boolean(active.action);
+      const imgSrc = active.imagePath ? resolvePath(active.imagePath) : '';
+      const imgPos = active.imagePos || 'center center';
+      const titleText = t(active.titleKey);
+      const descText = t(active.descKey);
+      const cueText = t(active.cueKey);
 
-      const transitionTarget = slide.externalDownload
-        ? ''
-        : slide.href.includes('block-master') && !slide.href.includes('#')
-          ? 'data-card-transition="block-master"'
-          : slide.href.includes('roadmap') && !slide.href.includes('#')
-            ? 'data-card-transition="roadmap"'
-            : '';
+      const transitionTarget =
+        isAction
+          ? ''
+          : active.href.includes('block-master') && !active.href.includes('#')
+            ? 'data-card-transition="block-master"'
+            : active.href.includes('roadmap') && !active.href.includes('#')
+              ? 'data-card-transition="roadmap"'
+              : '';
 
-      slotEl.innerHTML = `
-        <div class="promo-slot-banner" data-promo-slide="${slide.id}" style="--rot-ms:${ROTATE_MS}ms">
-          <a
-            href="${href}"
-            ${transitionTarget}
-            ${slide.externalDownload ? `download="${slide.downloadName || 'BlockMaster-Beta.apk'}" rel="noopener noreferrer"` : ''}
-            class="promo-banner-hit"
-            aria-label="${slideTitle} — ${slideCta}"
-          >
-            ${imgSrc ? `<img src="${imgSrc}" alt="" class="promo-bg-img" style="object-position:${imgPos}" aria-hidden="true" />` : ''}
-            <canvas class="ad-live-canvas" aria-hidden="true"></canvas>
-            <div class="promo-bg-scrim" aria-hidden="true"></div>
-            <div class="container promo-slot-card">
-              <div class="promo-slot-copy">
-                <div class="promo-slot-meta" style="--slide-accent:${slide.accent}">
-                  <span class="promo-slot-badge">${t('adBadge')}</span>
-                  <span class="promo-meta-dot" aria-hidden="true">&middot;</span>
-                  <span class="promo-slot-subtag">${t(slide.badgeKey)}</span>
-                </div>
-                <div class="promo-slot-title">${slideTitle}</div>
-                <div class="promo-slot-desc">${t(slide.descKey)}</div>
-                <div class="ad-inline-cue promo-inline-cue" style="--slide-accent:${slide.accent}">
-                  <span>${slideCta}</span>
-                  <svg class="ad-cue-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-              </div>
+      const stageInnerHtml = `
+        ${imgSrc ? `<img src="${imgSrc}" alt="" class="promo-bg-img" style="object-position:${imgPos}" aria-hidden="true" />` : ''}
+        <canvas class="ad-live-canvas" aria-hidden="true"></canvas>
+        <div class="promo-bg-scrim news-hero-scrim" aria-hidden="true"></div>
+        <div class="container news-hero-inner">
+          <div class="news-hero-copy">
+            <div class="news-hero-meta" style="--slide-accent:${active.accent}">
+              <span class="ad-tag-bar" aria-hidden="true"></span>
+              <span class="news-hero-tag">${t(active.tagKey)}</span>
+              <span class="promo-meta-dot" aria-hidden="true">&middot;</span>
+              <span class="news-hero-status">${t(active.statusKey)}</span>
             </div>
-            <div class="ad-foreground-sheen" aria-hidden="true"></div>
-          </a>
-          <div class="promo-progress" role="tablist" aria-label="Vitrin slaytları">
-            ${slides
+            <h3 class="news-hero-title">${titleText}</h3>
+            <p class="news-hero-desc">${descText}</p>
+            <div class="ad-inline-cue news-inline-cue" style="--slide-accent:${active.accent}">
+              <span>${cueText}</span>
+              <svg class="ad-cue-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="ad-foreground-sheen" aria-hidden="true"></div>
+      `;
+
+      const hitHtml = isAction
+        ? `<button type="button" class="news-hero-hit" data-news-action="${active.action}" aria-label="${titleText} — ${cueText}">${stageInnerHtml}</button>`
+        : `<a href="${href}" ${transitionTarget} class="news-hero-hit" aria-label="${titleText} — ${cueText}">${stageInnerHtml}</a>`;
+
+      mountEl.innerHTML = `
+        <div class="container">
+          <div class="newsroom-head">
+            <div>
+              <div class="eyebrow">${t('newsSectionEyebrow')}</div>
+              <h2 class="newsroom-heading">${t('newsSectionTitle')}</h2>
+            </div>
+            <div class="news-filter-pills" role="tablist" aria-label="${t('newsSectionEyebrow')}">
+              <button type="button" role="tab" aria-selected="${filterCat === 'all'}" class="news-filter-pill ${filterCat === 'all' ? 'active' : ''}" data-news-filter="all">${t('nsFilterAll')}</button>
+              <button type="button" role="tab" aria-selected="${filterCat === 'news'}" class="news-filter-pill ${filterCat === 'news' ? 'active' : ''}" data-news-filter="news">${t('newsFilterNews')}</button>
+              <button type="button" role="tab" aria-selected="${filterCat === 'site'}" class="news-filter-pill ${filterCat === 'site' ? 'active' : ''}" data-news-filter="site">${t('newsFilterSite')}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-hero-stage" data-news-slide="${active.id}" style="--rot-ms:${NEWS_ROTATE_MS}ms">
+          ${hitHtml}
+          <div class="news-nav-controls" aria-label="${t('newsSectionEyebrow')}">
+            <button type="button" class="news-nav-btn" data-news-dir="-1" aria-label="${t('newsPrevLabel')}" title="${t('newsPrevLabel')}">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="news-nav-counter">${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}</span>
+            <button type="button" class="news-nav-btn" data-news-dir="1" aria-label="${t('newsNextLabel')}" title="${t('newsNextLabel')}">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="news-story-strip" role="tablist" aria-label="${t('newsSectionEyebrow')}">
+            ${items
               .map(
-                (_, i) =>
-                  `<button type="button" class="promo-seg ${i === idx ? 'active' : ''}" data-slide-idx="${i}" aria-label="Slayt ${i + 1}"><span></span></button>`
+                (item, i) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${i === idx}"
+                class="news-story-tab ${i === idx ? 'is-active' : ''}"
+                data-news-pick="${i}"
+                style="--slide-accent:${item.accent};--rot-ms:${NEWS_ROTATE_MS}ms"
+              >
+                <span class="news-tab-progress" aria-hidden="true"><span></span></span>
+                <span class="news-tab-meta">
+                  <span class="news-tab-tag">${t(item.tagKey)}</span>
+                  <span class="news-tab-idx">${String(i + 1).padStart(2, '0')}</span>
+                </span>
+                <span class="news-tab-title">${t(item.shortTitleKey)}</span>
+              </button>`
               )
               .join('')}
           </div>
         </div>
       `;
 
-      const bannerEl = slotEl.querySelector('.promo-slot-banner');
-      attachParallax(bannerEl);
-      currentCanvasInst = registerCanvas(slotEl.querySelector('.ad-live-canvas'), slideMode, true, bannerEl);
+      const stageEl = mountEl.querySelector('.news-hero-stage');
+      attachParallax(stageEl);
+      currentCanvasInst = registerCanvas(mountEl.querySelector('.ad-live-canvas'), active.visual, true, stageEl);
 
-      slotEl.querySelectorAll('[data-slide-idx]').forEach((seg) => {
-        seg.addEventListener('click', (e) => {
-          e.stopPropagation();
-          idx = Number(seg.getAttribute('data-slide-idx')) || 0;
-          render();
-          resetTimer();
+      mountEl.querySelectorAll('[data-news-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-news-filter') || 'all';
+          if (filterCat === next) return;
+          filterCat = next;
+          idx = 0;
+          renderNewsroom();
+          resetNewsTimer();
         });
+      });
+
+      mountEl.querySelectorAll('[data-news-pick]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          idx = Number(tab.getAttribute('data-news-pick')) || 0;
+          renderNewsroom();
+          resetNewsTimer();
+        });
+      });
+
+      mountEl.querySelectorAll('[data-news-dir]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const dir = Number(btn.getAttribute('data-news-dir')) || 1;
+          const total = getVisibleItems().length;
+          idx = (idx + dir + total) % total;
+          renderNewsroom();
+          resetNewsTimer();
+        });
+      });
+
+      mountEl.querySelector('[data-news-action]')?.addEventListener('click', (e) => {
+        const act = e.currentTarget.getAttribute('data-news-action');
+        if (act === 'open-drawer') window.GAMMA_NAV?.openDrawer?.();
+        if (act === 'open-a11y') window.GAMMA_A11Y?.open?.();
       });
     }
 
-    function resetTimer() {
+    function resetNewsTimer() {
       if (timer) clearInterval(timer);
-      if (externalAd) return;
       timer = setInterval(() => {
         if (paused || window.GAMMA_A11Y?.isReducedMotion?.()) return;
-        idx = (idx + 1) % slides.length;
-        render();
-      }, ROTATE_MS);
+        const total = getVisibleItems().length;
+        if (total <= 1) return;
+        idx = (idx + 1) % total;
+        renderNewsroom();
+      }, NEWS_ROTATE_MS);
     }
 
-    slotEl.addEventListener('mouseenter', () => {
+    mountEl.addEventListener('mouseenter', () => {
       paused = true;
-      slotEl.classList.add('is-paused');
+      mountEl.classList.add('is-paused');
     });
-    slotEl.addEventListener('mouseleave', () => {
+    mountEl.addEventListener('mouseleave', () => {
       paused = false;
-      slotEl.classList.remove('is-paused');
+      mountEl.classList.remove('is-paused');
     });
+    mountEl.addEventListener('focusin', () => { paused = true; });
+    mountEl.addEventListener('focusout', () => { paused = false; });
 
-    render();
-    resetTimer();
+    renderNewsroom();
+    resetNewsTimer();
 
     if (window.GAMMA_I18N) {
-      window.GAMMA_I18N.onChange(render);
+      window.GAMMA_I18N.onChange(renderNewsroom);
     }
   });
 })();

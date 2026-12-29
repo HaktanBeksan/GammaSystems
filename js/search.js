@@ -24,6 +24,13 @@
         keywords: 'canlı demo oyna blast fall 1v1 önizleme oynanış',
       },
       {
+        title: t('newsSectionEyebrow'),
+        desc: t('newsSectionTitle'),
+        tag: t('navHome'),
+        href: resolvePath('index.html#bilgilendirme'),
+        keywords: 'haberler bilgilendirme duyuru güncelleme rehber newsroom briefing',
+      },
+      {
         title: `${t('dlDirectTitle')} — ${t('btnDirectDownload')}`,
         desc: t('dlDirectDesc'),
         tag: t('navDownloads'),
